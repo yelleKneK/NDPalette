@@ -1,0 +1,30 @@
+Package: palettesND
+Type: Package
+Title: Notre Dame Color Palettes for R
+Version: 0.1.0
+Date: 2026-05-31
+Authors@R: c(person("Ken", "Kelley", role = c("aut", "cre"),
+                    email = "kkelley@nd.edu",
+                    comment = c(ORCID = "0000-0002-4756-8360")))
+Description: Provides the University of Notre Dame brand colors as
+    qualitative palettes together with 'ggplot2' discrete color and
+    fill scales. The default palette uses the six Notre Dame brand
+    colors that read clearly on a white background and expands to the
+    Tableau 10 palette when more than six colors are needed,
+    interpolating beyond ten. Colorblind-safe Okabe-Ito and Tableau
+    palettes are also provided. Colors follow the official University
+    branding guidelines
+    (<https://onmessage.nd.edu/university-branding/colors/>).
+Imports: grDevices,
+         utils
+Suggests: ggplot2 (>= 3.4.0),
+          knitr,
+          rmarkdown,
+          testthat (>= 3.0.0)
+Depends: R (>= 4.0.0)
+URL: https://kenkelley.org, https://github.com/yelleKneK/palettesND
+BugReports: https://github.com/yelleKneK/palettesND/issues
+License: GPL (>= 3)
+Encoding: UTF-8
+Config/testthat/edition: 3
+RoxygenNote: 7.3.2

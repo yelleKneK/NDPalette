@@ -1,0 +1,6 @@
+^README\.Rmd$
+^\.git$
+^\.gitignore$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$

@@ -1,0 +1,107 @@
+---
+output:
+  github_document:
+    html_preview: false
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# palettesND
+
+`palettesND` provides the official University of Notre Dame brand colors
+as qualitative palettes, together with `ggplot2` color and fill scales.
+The default palette uses the six Notre Dame brand colors that read
+clearly on a white background and expands to the Tableau 10 palette when
+more than six colors are needed.
+
+## Installation
+
+```{r, eval = FALSE}
+# install.packages("remotes")
+remotes::install_github("yelleKneK/palettesND")
+```
+
+## The Notre Dame palette
+
+The default `"nd"` palette is the six Notre Dame brand data colors, in
+white-safe priority order:
+
+```{r swatch, fig.height = 1.4, fig.width = 8}
+library(palettesND)
+
+cols <- nd_palette(6)
+labs <- c("ND Blue", "Bright Gold", "Green",
+          "Bright Blue", "Metallic Gold", "Dark Sky Blue")
+txt  <- c("white", "black", "white", "white", "black", "black")
+
+op <- par(mar = c(0, 0, 0, 0))
+image(seq_along(cols), 1, as.matrix(seq_along(cols)),
+      col = cols, axes = FALSE, xlab = "", ylab = "")
+text(seq_along(cols), 1.15, labs, col = txt, cex = 0.9)
+text(seq_along(cols), 0.85, cols, col = txt, cex = 0.8)
+par(op)
+```
+
+## Usage
+
+In a `ggplot2` plot, add the scale; it maps the grouping levels to the
+Notre Dame colors automatically:
+
+```{r, eval = FALSE}
+library(ggplot2)
+
+ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species)) +
+  geom_point() +
+  scale_colour_nd()
+
+ggplot(mtcars, aes(factor(cyl), fill = factor(cyl))) +
+  geom_bar() +
+  scale_fill_nd()
+```
+
+Outside `ggplot2`, ask `nd_palette()` for the hex vector and use it
+anywhere that accepts colors:
+
+```{r barplot, fig.height = 3, fig.width = 8}
+nd_palette(3)
+barplot(c(3, 5, 2), col = nd_palette(3))
+```
+
+Seven or more colors pivot to the Tableau 10 palette, interpolating past
+ten:
+
+```{r}
+nd_palette(8)
+```
+
+Two alternative palettes are also available: `"tableau"` and the
+colorblind-safe `"okabe_ito"`.
+
+```{r}
+nd_palette(5, palette = "okabe_ito")
+```
+
+The fixed anchors are exported as `nd_palettes` for tools (for example
+[paletteer](https://emilhvitfeldt.github.io/paletteer/)) and for users
+who want the raw values:
+
+```{r}
+nd_palettes$nd
+```
+
+## Color choices
+
+The palette deliberately excludes four Notre Dame brand colors that read
+poorly as data colors on a white background: Warm White, Light Warm
+White, Medium Sky Blue, and Light Sky Blue. Among the sky blues only
+Dark Sky Blue is admissible. Colors follow the official
+[University branding guidelines](https://onmessage.nd.edu/university-branding/colors/).
