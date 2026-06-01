@@ -18,12 +18,12 @@ scale_colour_nd(reverse = FALSE, ...)
 \arguments{
 \item{n}{Number of colors to return. A single positive integer. When
 \code{NULL} (the default), the palette's canonical anchor set is
-returned: the six Notre Dame colors for \code{"nd"}, the ten Tableau
-colors for \code{"tableau"}, and the eight Okabe-Ito colors for
-\code{"okabe_ito"}.}
+returned: the thirteen Notre Dame colors for \code{"nd"}, the eight
+Okabe-Ito colors for \code{"okabe_ito"}, and the seven former
+colors for \code{"former"}.}
 
 \item{palette}{Character string naming the palette. One of
-\code{"nd"} (the default), \code{"tableau"}, or \code{"okabe_ito"}.
+\code{"nd"} (the default), \code{"okabe_ito"}, or \code{"former"}.
 The aliases \code{"ND"} and \code{"notre_dame"} are accepted for
 \code{"nd"}.}
 
@@ -42,44 +42,64 @@ For \code{nd_palette}, a character vector of \code{n}
 \description{
 Returns \code{n} colors from a named qualitative palette, and supplies
 the matching \pkg{ggplot2} discrete color and fill scales. The default
-palette, \code{"nd"}, is built from the official University of Notre
-Dame brand colors. All functions are exported so the same colors are
-available in any \pkg{ggplot2} or base graphics call.
+palette, \code{"nd"}, approximates the University of Notre Dame brand
+colors. All functions are exported so the same colors are available in
+any \pkg{ggplot2} or base graphics call.
 }
 \details{
-\strong{The Notre Dame palette.} The \code{"nd"} colors are drawn from
-the official University of Notre Dame brand palette: ND Blue (navy,
-\code{#0c2340}), Bright Gold (\code{#d39f10}), Green (\code{#0a843d}),
-Bright Blue (\code{#1c4f8f}), ND Metallic Gold (\code{#ae9142}), and
-Dark Sky Blue (\code{#c1cddd}). Brand colors that read poorly as data
+\strong{The Notre Dame palette.} The \code{"nd"} colors approximate
+the University of Notre Dame brand palette and are ordered as a
+qualitative data palette. The first six are leading brand colors:
+ND Blue (navy, \code{#0c2340}), Bright Gold (\code{#d39f10}), Green
+(\code{#0a843d}), Bright Blue (\code{#1c4f8f}), Metallic Gold
+(\code{#ae9142}), and Dark Sky Blue (\code{#c1cddd}). Of these, ND Blue
+and Metallic Gold are the University's two current primaries and the
+other four are secondary brand colors; \code{\link{nd_colors}} carries
+the brand and role labels for the full set. Because six
+categories are often too few, the palette then extends through seven
+former Notre Dame brand colors (cyan, maroon, purple, light olive,
+dark olive, pale yellow, and a near-black): historical brand colors,
+no longer in the current brand guide, kept to widen the set of
+distinguishable categories. They are also available on their own as
+\code{palette = "former"}. Their inclusion widens the categorical
+palette and is not a statement about current branding; a color such
+as purple appearing here should not be read as a current, primary, or
+signature Notre Dame color. Brand colors that read poorly as data
 colors on a white background are deliberately excluded and can never
-be returned: the warm whites and the lighter sky-blue tints. Among the
-sky blues only the darkest is admissible.
+be returned: the warm whites and the lighter sky-blue tints (exported
+separately as \code{\link{nd_tints}}). Among the sky blues only the
+darkest is admissible.
 
-\strong{The six-or-fewer rule.} A qualitative palette of a few crisp,
-well-separated hues serves most plots well, but readability degrades
-as more colors are forced from a small branded set. So \code{"nd"}
-uses the Notre Dame colors when six or fewer are needed and pivots to
-the ten-color Tableau palette when seven or more are needed. Past ten
-colors the Tableau anchors are interpolated with
-\code{\link[grDevices]{colorRampPalette}}. The \code{"tableau"} and
-\code{"okabe_ito"} palettes always draw from their own anchors.
+\strong{Ordering and interpolation.} The colors are ordered so that a
+palette of a few categories uses crisp, well-separated hues, with new
+hues (teal, maroon, purple) introduced early as the count grows. A
+request for \code{n} colors returns the first \code{n} anchors; when
+\code{n} exceeds the available anchors the set is interpolated with
+\code{\link[grDevices]{colorRampPalette}}. The \code{"okabe_ito"} and
+\code{"former"} palettes draw from their own anchors (eight and
+seven) and interpolate likewise.
 
 \strong{ggplot2 scales.} \code{scale_color_nd()} and
 \code{scale_fill_nd()} apply the \code{"nd"} palette to the
 \code{colour} and \code{fill} aesthetics of a \pkg{ggplot2} plot.
 \code{scale_colour_nd()} is a British-spelling alias of
-\code{scale_color_nd()}.
+\code{scale_color_nd()}. To use the \code{"okabe_ito"} or
+\code{"former"} colors in a plot, pass them to
+\code{\link[ggplot2]{scale_color_manual}}, for example
+\code{scale_color_manual(values = nd_palette(palette = "okabe_ito"))}.
 }
 \examples{
 # Two groups: Notre Dame navy and bright gold.
 nd_palette(2)
 
-# The full six-color Notre Dame set.
+# The six leading Notre Dame brand colors.
 nd_palette(6)
 
-# Seven or more colors pivot to Tableau.
+# Seven or more colors continue into the former Notre Dame colors.
 nd_palette(8)
+
+# The seven former Notre Dame colors on their own.
+nd_palette(palette = "former")
 
 # An alternative palette, reversed.
 nd_palette(3, palette = "okabe_ito", reverse = TRUE)
@@ -103,7 +123,11 @@ Okabe, M., & Ito, K. (2008). \emph{Color universal design (CUD): How
   people}. \url{https://jfly.uni-koeln.de/color/}
 }
 \seealso{
-\code{\link{nd_palettes}}
+\code{\link{nd_colors}} for the full color table with brand
+  and role labels and \code{\link{nd_color}} to pull colors from it by
+  name, \code{\link{nd_palettes}} for the raw anchors,
+  \code{\link{nd_tints}} for the near-white brand tints, and
+  \code{\link{show_palette}} to preview a palette.
 }
 \author{
 Ken Kelley \email{kkelley@nd.edu}

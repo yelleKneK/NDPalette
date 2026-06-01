@@ -17,11 +17,14 @@ knitr::opts_chunk$set(
 
 # palettesND
 
-`palettesND` provides the official University of Notre Dame brand colors
-as qualitative palettes, together with `ggplot2` color and fill scales.
-The default palette uses the six Notre Dame brand colors that read
-clearly on a white background and expands to the Tableau 10 palette when
-more than six colors are needed.
+`palettesND` provides color palettes that approximate the University of
+Notre Dame brand colors, together with `ggplot2` color and fill scales.
+In my opinion these are nice colors that work well for statistical
+graphics. The default palette leads with six Notre Dame brand colors
+that read clearly on a white background and extends through seven former
+Notre Dame colors, interpolating when more colors are needed than the
+brand supplies. This is an independent project and is not affiliated with
+or endorsed by the University.
 
 ## Installation
 
@@ -30,9 +33,15 @@ more than six colors are needed.
 remotes::install_github("yelleKneK/palettesND")
 ```
 
+A gallery of the palettes with `ggplot2` examples (one through ten
+groups, common chart types, the alternative palettes, the brand tints,
+and theming) is in the package vignette. Run `vignette("palettesND")`, or
+read
+[`vignettes/palettesND.Rmd`](vignettes/palettesND.Rmd).
+
 ## The Notre Dame palette
 
-The default `"nd"` palette is the six Notre Dame brand data colors, in
+The default `"nd"` palette begins with six Notre Dame brand colors, in
 white-safe priority order:
 
 ```{r swatch, fig.height = 1.4, fig.width = 8}
@@ -49,6 +58,22 @@ image(seq_along(cols), 1, as.matrix(seq_along(cols)),
 text(seq_along(cols), 1.15, labs, col = txt, cex = 0.9)
 text(seq_along(cols), 0.85, cols, col = txt, cex = 0.8)
 par(op)
+```
+
+Beyond six, it continues through the seven former Notre Dame brand colors,
+thirteen in all. `show_palette()` previews the whole thing (it defaults
+to the full Notre Dame palette):
+
+```{r full, fig.height = 1.7, fig.width = 9}
+show_palette()
+```
+
+Each color has a readable name, too. Passing a character vector to the
+`labels` argument prints those names on the swatches in place of the hex
+values (`nd_colors` is the full table of names, hex values, and roles):
+
+```{r full-named, fig.height = 1.7, fig.width = 9}
+show_palette(nd_palette(), labels = nd_colors$name[1:13])
 ```
 
 ## Usage
@@ -76,15 +101,14 @@ nd_palette(3)
 barplot(c(3, 5, 2), col = nd_palette(3))
 ```
 
-Seven or more colors pivot to the Tableau 10 palette, interpolating past
-ten:
+Past the first six, the palette continues into the former Notre Dame
+colors, interpolating beyond the thirteen anchors:
 
 ```{r}
 nd_palette(8)
 ```
 
-Two alternative palettes are also available: `"tableau"` and the
-colorblind-safe `"okabe_ito"`.
+A colorblind-safe `"okabe_ito"` palette is also available:
 
 ```{r}
 nd_palette(5, palette = "okabe_ito")
@@ -98,10 +122,69 @@ who want the raw values:
 nd_palettes$nd
 ```
 
+## Finding a color by name
+
+Every color the package knows about is catalogued in `nd_colors`, a data
+frame that labels each color with its brand (University or Athletics) and
+its role (primary, secondary, former, tint, or neutral). `nd_color()`
+pulls hex values out of that table by name or by role, which is handier
+than a palette name when you want one or two specific colors:
+
+```{r}
+nd_color("navy", "green")
+nd_color(role = "former")
+```
+
+The table also carries the Notre Dame Athletics colors for reference.
+Athletics is a separate brand system: it shares ND Blue with the
+University, pairs it with a warmer Standard Dome Gold and a metallic gold
+that has no sanctioned digital value (its hex is `NA`), and uses an Irish
+Green a single Pantone step from the University green. The Athletics
+colors are reference only and never enter `nd_palette()` or the scales.
+
+```{r}
+nd_colors
+```
+
+## Former Notre Dame colors
+
+The seven colors past the first six are former Notre Dame brand
+colors: historical brand colors no longer in the current brand guide.
+They are approximate, legacy colors, included only to extend the palette
+past six, and are not part of the current Notre Dame brand. A color such
+as purple appearing in this set should not be read as a current,
+primary, or signature Notre Dame color. They round out the default
+`"nd"` palette beyond six, and they are also available on their own:
+
+```{r former, fig.height = 1.4, fig.width = 8}
+nd_palette(palette = "former")
+show_palette(nd_palette(palette = "former"))
+```
+
+## Brand tints
+
+Four Notre Dame brand tints are too light to read as data on a white
+background, so `nd_palette()` never returns them. They remain useful
+brand colors away from the data layer, exported as `nd_tints` for panel
+backgrounds, fills behind text, and the light end of a sequential ramp
+running from a pale tint to a dark brand color:
+
+```{r tints, fig.height = 1.7, fig.width = 8}
+nd_tints
+
+ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
+                                      nd_palette(1)))(7)
+show_palette(ramp)
+```
+
 ## Color choices
 
-The palette deliberately excludes four Notre Dame brand colors that read
-poorly as data colors on a white background: Warm White, Light Warm
-White, Medium Sky Blue, and Light Sky Blue. Among the sky blues only
-Dark Sky Blue is admissible. Colors follow the official
+The default palette deliberately excludes four Notre Dame brand colors
+that read poorly as data colors on a white background: Warm White, Light
+Warm White, Medium Sky Blue, and Light Sky Blue. Among the sky blues only
+Dark Sky Blue is admissible as a data color. Those four tints are not
+discarded; they are exported as `nd_tints` for backgrounds and ramps (see
+above). The thirteen data colors are the six leading brand colors and the
+seven former Notre Dame brand colors; past thirteen the set is
+interpolated. The colors approximate those in the
 [University branding guidelines](https://onmessage.nd.edu/university-branding/colors/).

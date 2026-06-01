@@ -1,4 +1,4 @@
-test_that("nd_palette() returns Notre Dame colors for n <= 6", {
+test_that("nd_palette() returns the Notre Dame primaries for n <= 6", {
   expect_equal(nd_palette(1), "#0c2340")
   expect_equal(nd_palette(2), c("#0c2340", "#d39f10"))
   expect_equal(nd_palette(4),
@@ -8,35 +8,50 @@ test_that("nd_palette() returns Notre Dame colors for n <= 6", {
                  "#ae9142", "#c1cddd"))
 })
 
-test_that("nd_palette() pivots to Tableau for n >= 7", {
-  p7 <- nd_palette(7)
-  expect_length(p7, 7L)
-  expect_equal(p7[1], "#4E79A7")                 # first Tableau color
-  expect_false(any(p7 %in% nd_palette(6)))       # no ND colors leak in
-  expect_length(nd_palette(10), 10L)
+test_that("nd_palette() extends into the former Notre Dame colors", {
+  # The primaries are preserved, not replaced, as the count grows.
+  expect_equal(nd_palette(8)[1:6], nd_palette(6))
+  # Position 7 is the first former Notre Dame color (cyan).
+  expect_equal(nd_palette(7)[7], "#36deb8")
+  expect_equal(nd_palette(13)[7:13],
+               c("#36deb8", "#4c1c2a", "#342551", "#a8a600",
+                 "#456300", "#e3e361", "#1e1a13"))
 })
 
-test_that("nd_palette() interpolates beyond the Tableau anchors", {
-  expect_length(nd_palette(14), 14L)             # more than 10 anchors
-  expect_true(all(grepl("^#[0-9A-Fa-f]{6}$", nd_palette(14))))
+test_that("nd_palette() finishes with the near-black at the thirteenth anchor", {
+  expect_equal(nd_palette(13)[13], "#1e1a13")
+  expect_length(nd_palette(13), 13L)
+  expect_equal(nd_palette(13), nd_palettes$nd)
+})
+
+test_that("nd_palette() interpolates beyond the thirteen anchors", {
+  expect_length(nd_palette(20), 20L)
+  expect_true(all(grepl("^#[0-9A-Fa-f]{6}$", nd_palette(20))))
 })
 
 test_that("nd_palette() with NULL returns the canonical anchor set", {
-  expect_equal(nd_palette(), nd_palette(6))            # six ND colors
+  expect_equal(nd_palette(), nd_palette(13))          # thirteen ND colors
   expect_equal(nd_palette(), nd_palettes$nd)
-  expect_length(nd_palette(palette = "tableau"), 10L)
   expect_length(nd_palette(palette = "okabe_ito"), 8L)
 })
 
-test_that("nd_palette() never emits excluded brand colors", {
-  # Warm White, Light Warm White, Medium Sky Blue, Light Sky Blue must
-  # never appear as data colors on a white background.
-  excluded <- c("#efe9d9", "#f8f4ec", "#e1e8f2", "#edf2f9")
+test_that("nd_palette() never emits excluded or non-brand colors", {
+  # Near-white brand tints, the dropped legacy near-whites and grays, the
+  # web primaries, and the legacy near-duplicates of the ND primaries
+  # must never appear as data colors.
+  excluded <- toupper(c(
+    "#efe9d9", "#f8f4ec", "#e1e8f2", "#edf2f9",  # warm whites, light sky blues
+    "#e6e8fa", "#ebebeb",                        # silver, gray92 (near-white)
+    "#808080", "#a8acb5",                        # grey, aluminum
+    "#ff0000", "#0000ff", "#008000",             # web red, blue, green
+    "#cc0000", "#687b96", "#ccbe70",             # personal colors removed from nd
+    "#2c5196", "#191970", "#009900", "#b8860b"   # near-duplicates of primaries
+  ))
   emitted <- unlist(lapply(1:40, function(k)
     c(nd_palette(k),
-      nd_palette(k, "tableau"),
-      nd_palette(k, "okabe_ito"))))
-  expect_false(any(tolower(emitted) %in% excluded))
+      nd_palette(k, "okabe_ito"),
+      nd_palette(k, "former"))))
+  expect_false(any(toupper(emitted) %in% excluded))
 })
 
 test_that("nd_palette() admits Dark Sky Blue as the sixth color", {
@@ -47,7 +62,7 @@ test_that("nd_palette() admits Dark Sky Blue as the sixth color", {
 
 test_that("nd_palette() honors reverse", {
   expect_equal(nd_palette(2, reverse = TRUE), c("#d39f10", "#0c2340"))
-  expect_equal(nd_palette(6, reverse = TRUE), rev(nd_palette(6)))
+  expect_equal(nd_palette(13, reverse = TRUE), rev(nd_palette(13)))
   expect_equal(nd_palette(reverse = TRUE), rev(nd_palette()))
 })
 
@@ -56,10 +71,14 @@ test_that("nd_palette() accepts the ND / notre_dame aliases", {
   expect_identical(nd_palette(3, "notre_dame"), nd_palette(3, "nd"))
 })
 
-test_that("nd_palette() selects alternative palettes", {
-  expect_equal(nd_palette(2, "tableau"), c("#4E79A7", "#E15759"))
+test_that("nd_palette() selects the Okabe-Ito palette", {
   expect_equal(nd_palette(3, "okabe_ito"),
                c("#0072B2", "#D55E00", "#009E73"))
+})
+
+test_that("nd_palette() no longer offers the Tableau palette", {
+  expect_error(nd_palette(2, "tableau"), "Unknown 'palette'")
+  expect_false("tableau" %in% names(nd_palettes))
 })
 
 test_that("nd_palette() validates its arguments", {
@@ -73,8 +92,52 @@ test_that("nd_palette() validates its arguments", {
 })
 
 test_that("nd_palettes is the three fixed anchor vectors", {
-  expect_named(nd_palettes, c("nd", "tableau", "okabe_ito"))
-  expect_length(nd_palettes$nd, 6L)
-  expect_length(nd_palettes$tableau, 10L)
+  expect_named(nd_palettes, c("nd", "okabe_ito", "former"))
+  expect_length(nd_palettes$nd, 13L)
   expect_length(nd_palettes$okabe_ito, 8L)
+  expect_length(nd_palettes$former, 7L)
+})
+
+test_that("nd_palette() selects the former Notre Dame colors", {
+  ft <- c("#36deb8", "#4c1c2a", "#342551", "#a8a600",
+          "#456300", "#e3e361", "#1e1a13")
+  expect_equal(nd_palette(palette = "former"), ft)
+  expect_equal(nd_palette(7, "former"), ft)
+  expect_length(nd_palette(palette = "former"), 7L)
+  expect_equal(nd_palette(3, "former"), ft[1:3])
+  # The former Notre Dame colors are exactly positions 7:13 of nd.
+  expect_equal(nd_palette(palette = "former"), nd_palette(13)[7:13])
+  expect_equal(nd_palette(palette = "former"),
+               nd_palettes$former)
+  # The old "former_tertiary" / "former-tertiary" names no longer resolve.
+  expect_error(nd_palette(3, "former_tertiary"), "Unknown 'palette'")
+  expect_error(nd_palette(3, "former-tertiary"), "Unknown 'palette'")
+})
+
+test_that("nd_palette() interpolates the former Notre Dame colors beyond seven", {
+  expect_length(nd_palette(12, "former"), 12L)
+  expect_true(all(grepl("^#[0-9A-Fa-f]{6}$",
+                        nd_palette(12, "former"))))
+})
+
+test_that("nd_palette() honors reverse for the former Notre Dame colors", {
+  expect_equal(nd_palette(7, "former", reverse = TRUE),
+               rev(nd_palette(7, "former")))
+})
+
+test_that("nd_tints is the four near-white brand tints", {
+  expect_length(nd_tints, 4L)
+  expect_named(nd_tints,
+               c("warm_white", "light_warm_white",
+                 "medium_sky_blue", "light_sky_blue"))
+  expect_equal(unname(nd_tints),
+               c("#efe9d9", "#f8f4ec", "#e1e8f2", "#edf2f9"))
+})
+
+test_that("nd_tints colors are never emitted by nd_palette()", {
+  emitted <- unlist(lapply(1:40, function(k)
+    c(nd_palette(k),
+      nd_palette(k, "okabe_ito"),
+      nd_palette(k, "former"))))
+  expect_false(any(toupper(emitted) %in% toupper(unname(nd_tints))))
 })

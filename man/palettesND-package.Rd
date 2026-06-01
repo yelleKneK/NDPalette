@@ -6,7 +6,7 @@
 \alias{palettesND-package}
 \title{palettesND: Notre Dame Color Palettes for R}
 \description{
-Provides the University of Notre Dame brand colors as qualitative palettes together with 'ggplot2' discrete color and fill scales. The default palette uses the six Notre Dame brand colors that read clearly on a white background and expands to the Tableau 10 palette when more than six colors are needed, interpolating beyond ten. Colorblind-safe Okabe-Ito and Tableau palettes are also provided. Colors follow the official University branding guidelines (\url{https://onmessage.nd.edu/university-branding/colors/}).
+Provides color palettes that approximate the University of Notre Dame brand colors, together with 'ggplot2' discrete color and fill scales. The default palette leads with six Notre Dame brand colors that read clearly on a white background and extends through seven former Notre Dame brand colors, interpolating when more colors are needed than the brand supplies. A colorblind-safe Okabe-Ito palette, the former colors as a standalone palette, the four near-white brand tints for backgrounds and sequential ramps, a reference table of every color with brand and role labels, and a palette-preview helper are also provided. The colors approximate those described in the University's branding guidelines (\url{https://onmessage.nd.edu/university-branding/colors/}).
 }
 \seealso{
 Useful links:

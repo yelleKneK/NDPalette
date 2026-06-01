@@ -1,0 +1,477 @@
+---
+title: "Notre Dame Color Palettes"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Notre Dame Color Palettes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.align = "center",
+  fig.width = 7,
+  fig.height = 4.5,
+  dpi = 96,
+  out.width = "100%"
+)
+
+library(palettesND)
+
+# This vignette is a ggplot2 demonstration. If ggplot2 is not installed,
+# the figures are skipped rather than raising an error.
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+if (has_ggplot2) {
+  library(ggplot2)
+  # Pair the brand colors with a light built-in theme throughout (see the
+  # "Pairing with a light theme" section below).
+  theme_set(theme_minimal(base_size = 12))
+}
+knitr::opts_chunk$set(eval = has_ggplot2)
+```
+
+`palettesND` provides color palettes that approximate the University of
+Notre Dame brand colors, together with `ggplot2` color and fill scales.
+In my opinion these are nice colors that work well for statistical
+graphics. The colors come back as plain hexadecimal strings, so they work
+anywhere that accepts a color: a `ggplot2` scale, a base graphics call, a
+`plotly` chart, a table, or a figure rendered outside R. This vignette
+previews the palettes, shows each color with its name, then walks through
+coloring one group up to ten with `ggplot2` and a gallery of common chart
+types. It is an independent project, not affiliated with or endorsed by
+the University.
+
+```{r load, eval = TRUE}
+library(palettesND)
+```
+
+# The default Notre Dame palette
+
+The default `"nd"` palette leads with the six Notre Dame brand colors
+that read clearly on a white background, then extends through seven
+former Notre Dame brand colors, thirteen anchors in all. `show_palette()`
+previews the whole set (it defaults to the full palette):
+
+```{r full, eval = TRUE, fig.height = 1.8, fig.width = 9}
+show_palette()
+```
+
+Every color also has a readable name. The card below lists the thirteen
+data colors with their names and hexadecimal values, so a color can be
+matched to its label at a glance:
+
+```{r named-card, fig.height = 5, fig.width = 6.5}
+named <- nd_colors[nd_colors$role %in% c("primary", "secondary", "former"), ]
+named$pos <- rev(seq_len(nrow(named)))
+
+ggplot(named, aes(x = 0, y = pos)) +
+  geom_tile(aes(fill = hex), width = 0.5, height = 0.82) +
+  geom_text(aes(x = 0.32, label = paste0(name, "  (", hex, ")")),
+            hjust = 0, size = 3.1) +
+  scale_fill_identity() +
+  coord_cartesian(xlim = c(-0.3, 4), clip = "off") +
+  labs(x = NULL, y = NULL) +
+  theme_void()
+```
+
+`show_palette()` can also print those names on the swatches themselves, in
+place of the hex values, by passing a character vector to `labels`:
+
+```{r named-swatch, eval = TRUE, fig.height = 1.8, fig.width = 9}
+show_palette(nd_palette(), labels = nd_colors$name[1:13])
+```
+
+The raw anchors are exported as `nd_palettes` for tools and for users who
+want the hexadecimal values directly:
+
+```{r anchors, eval = TRUE}
+nd_palettes$nd
+```
+
+`nd_palette(n)` returns the first `n` of these. Because the colors are
+taken in a fixed order, asking for five groups always yields the same
+five colors, and those five are the first five of any larger request:
+
+```{r small-requests, eval = TRUE}
+nd_palette(2)
+nd_palette(5)
+```
+
+# From one group to ten
+
+As the number of groups grows, the palette adds one color at a time. The
+staircase below shows exactly which colors `nd_palette(n)` returns for
+`n` running from one to ten: each row is one value of `n`, read left to
+right.
+
+```{r ladder, fig.height = 5}
+ladder <- do.call(rbind, lapply(1:10, function(k) {
+  data.frame(n = k, position = seq_len(k), hex = nd_palette(k))
+}))
+ladder$n <- factor(ladder$n, levels = 10:1)
+
+ggplot(ladder, aes(position, n, fill = hex)) +
+  geom_tile(color = "white", linewidth = 1.2) +
+  scale_fill_identity() +
+  scale_x_continuous(breaks = 1:10, position = "top") +
+  coord_equal() +
+  labs(x = "color position", y = "number of groups (n)") +
+  theme(panel.grid = element_blank())
+```
+
+The same progression, drawn as `ggplot2` bar charts colored with
+`scale_fill_nd()`. Each panel is a plot of `n` groups, so the panels show
+the palette at work for one through ten categories:
+
+```{r facets, fig.height = 4.5}
+bars <- do.call(rbind, lapply(1:10, function(k) {
+  data.frame(n = k, position = seq_len(k))
+}))
+bars$value <- 2 + sin(bars$position)
+bars$group <- factor(bars$position, levels = 1:10)
+bars$panel <- factor(paste0("n = ", bars$n), levels = paste0("n = ", 1:10))
+
+ggplot(bars, aes(group, value, fill = group)) +
+  geom_col(width = 0.85) +
+  facet_wrap(~ panel, nrow = 2, scales = "free_x") +
+  scale_fill_nd() +
+  labs(x = NULL, y = NULL) +
+  theme(legend.position = "none",
+        axis.text = element_blank(),
+        panel.grid = element_blank())
+```
+
+The first four colors (ND Blue, Bright Gold, Green, Bright Blue) are the
+most strongly separated, so two-, three-, and four-group plots read
+cleanly. Past six groups the palette draws on the former Notre Dame colors,
+which introduce teal, maroon, and purple to keep neighboring categories
+distinct. Two of those, maroon and purple, are dark, so for a plot with
+many small or thin marks (a fine line chart, a dense scatter) it is worth
+checking that adjacent groups stay legible, and reaching for the
+colorblind-safe `"okabe_ito"` palette (below) when separation matters
+more than brand fidelity.
+
+# The scales in practice
+
+`scale_color_nd()` and `scale_fill_nd()` drop into a `ggplot2` plot and
+map the grouping levels to the Notre Dame colors automatically.
+`scale_colour_nd()` is the British-spelling alias.
+
+Two and three groups, on the color aesthetic:
+
+```{r iris, fig.height = 4.5}
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2.5, alpha = 0.9) +
+  scale_color_nd() +
+  labs(title = "Three groups", x = "sepal length", y = "petal length",
+       color = "species")
+```
+
+Three groups, on the fill aesthetic:
+
+```{r mtcars, fig.height = 4.5}
+ggplot(mtcars, aes(factor(cyl), fill = factor(cyl))) +
+  geom_bar(width = 0.7) +
+  scale_fill_nd() +
+  labs(title = "Three groups", x = "cylinders", y = "count",
+       fill = "cylinders")
+```
+
+Five groups, the case the brand palette is happiest with (five crisp,
+well-separated colors):
+
+```{r diamonds, fig.height = 4.5}
+ggplot(diamonds, aes(cut, fill = cut)) +
+  geom_bar() +
+  scale_fill_nd() +
+  labs(title = "Five groups", x = "cut", y = "count") +
+  theme(legend.position = "none")
+```
+
+Six groups:
+
+```{r sprays, fig.height = 4.5}
+ggplot(InsectSprays, aes(spray, count, fill = spray)) +
+  geom_boxplot() +
+  scale_fill_nd() +
+  labs(title = "Six groups", x = "spray", y = "count") +
+  theme(legend.position = "none")
+```
+
+To reverse the color order, pass `reverse = TRUE` to the scale:
+
+```{r reverse, fig.height = 4.5}
+ggplot(mtcars, aes(factor(cyl), fill = factor(cyl))) +
+  geom_bar(width = 0.7) +
+  scale_fill_nd(reverse = TRUE) +
+  labs(x = "cylinders", y = "count", fill = "cylinders") +
+  theme(legend.position = "none")
+```
+
+# A gallery of plot types
+
+The same scales drop into the chart types people reach for most often.
+Every example below uses a built-in R dataset, so each one runs without
+any extra data.
+
+A line chart with one series per group suits five groups well, the count
+the brand palette is happiest with:
+
+```{r lines, fig.height = 4.5}
+ggplot(Orange, aes(age, circumference, color = Tree)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_color_nd() +
+  labs(title = "Five series, as lines", x = "age (days)",
+       y = "trunk circumference (mm)", color = "tree")
+```
+
+Grouped (dodged) bars color a second factor with `scale_fill_nd()`:
+
+```{r grouped-bars, fig.height = 4.5}
+ggplot(warpbreaks, aes(tension, breaks, fill = wool)) +
+  geom_bar(stat = "summary", fun = "mean", position = "dodge",
+           width = 0.7) +
+  scale_fill_nd() +
+  labs(title = "Grouped bars", x = "tension", y = "mean breaks",
+       fill = "wool")
+```
+
+Overlapping densities put the palette on a filled area, where a little
+transparency keeps the groups readable:
+
+```{r density, fig.height = 4.5}
+ggplot(ToothGrowth, aes(len, fill = factor(dose))) +
+  geom_density(alpha = 0.6) +
+  scale_fill_nd() +
+  labs(title = "Overlapping densities", x = "tooth length", y = "density",
+       fill = "dose")
+```
+
+A scatter plot with a fitted line per group pairs `geom_smooth()` with
+`scale_color_nd()`:
+
+```{r fitted-lines, fig.height = 4.5}
+ggplot(ChickWeight, aes(Time, weight, color = Diet)) +
+  geom_point(size = 1.6, alpha = 0.5) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  scale_color_nd() +
+  labs(title = "Fitted lines by group", x = "time (days)",
+       y = "weight (g)", color = "diet")
+```
+
+A stacked bar normalized to proportions (`position = "fill"`) shows how a
+second factor divides each category, a common way to read composition:
+
+```{r stacked-fill, fig.height = 4.5}
+hair_eye <- as.data.frame(HairEyeColor)
+ggplot(hair_eye, aes(Hair, Freq, fill = Eye)) +
+  geom_col(position = "fill") +
+  scale_fill_nd() +
+  labs(title = "Stacked proportions", x = "hair color", y = "proportion",
+       fill = "eye color")
+```
+
+# Finding a color by name and role
+
+The palettes above cover most plotting needs, but sometimes you want one
+specific brand color, or you want to see the whole set at once with a
+note on what each color is. `nd_colors` is that catalog: one row per
+color, labeled with its brand (University or Athletics) and its role
+(primary, secondary, former, tint, or neutral).
+
+```{r colors-table, eval = TRUE}
+nd_colors
+```
+
+`nd_color()` pulls hex values out of that table by name or by role, which
+is easier than going through a palette name when you only want a color or
+two:
+
+```{r color-by-name, eval = TRUE}
+nd_color("navy", "green")        # two colors by name
+nd_color(role = "former")        # a whole role group
+```
+
+Because the result is a plain character vector of hexadecimal strings, it
+drops straight into a manual scale, a base graphics call, or anywhere
+else a color is expected:
+
+```{r color-manual, fig.height = 4.5}
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2.5, alpha = 0.9) +
+  scale_color_manual(values = nd_color("navy", "bright_gold", "green")) +
+  labs(title = "Picked by name", x = "sepal length", y = "petal length",
+       color = "species")
+```
+
+The table also carries the Notre Dame Athletics colors for reference.
+Athletics is a separate brand system: it shares ND Blue with the
+University, pairs it with a warmer Standard Dome Gold and a metallic gold
+that has no sanctioned digital value (so its hex is `NA`), and uses an
+Irish Green a single Pantone step from the University green. These
+Athletics colors are reference only and never enter `nd_palette()` or the
+scales.
+
+```{r colors-athletics, eval = TRUE}
+nd_colors[nd_colors$brand == "athletics", c("name", "hex", "pms")]
+```
+
+# Other palettes
+
+## Former Notre Dame colors
+
+The seven colors past the six leading brand colors are former Notre Dame
+brand colors: historical brand colors no longer in the current brand
+guide. They are approximate, legacy colors, included here only to extend
+the categorical palette past six, and are not part of the current Notre
+Dame brand. A color such as purple appearing in this set should not be
+read as a current, primary, or signature Notre Dame color. They round
+out the default palette beyond six, and they are also available on their
+own:
+
+```{r former-swatch, eval = TRUE, fig.height = 1.6, fig.width = 8}
+nd_palette(palette = "former")
+show_palette(nd_palette(palette = "former"))
+```
+
+Selectable palettes other than `"nd"` are not wired into the
+`scale_*_nd()` functions; reach them through `scale_fill_manual()` or
+`scale_color_manual()`:
+
+```{r former-plot, fig.height = 4.5}
+ggplot(InsectSprays, aes(spray, count, fill = spray)) +
+  geom_boxplot() +
+  scale_fill_manual(values = nd_palette(palette = "former")) +
+  labs(title = "Former Notre Dame palette", x = "spray", y = "count") +
+  theme(legend.position = "none")
+```
+
+## Okabe-Ito (colorblind-safe)
+
+When categorical separation or colorblind safety matters more than brand
+fidelity, the eight-color Okabe-Ito palette is available:
+
+```{r okabe-swatch, eval = TRUE, fig.height = 1.6, fig.width = 8}
+show_palette(nd_palette(palette = "okabe_ito"))
+```
+
+```{r okabe-plot, fig.height = 4.5}
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = nd_palette(palette = "okabe_ito")) +
+  labs(title = "Okabe-Ito (colorblind-safe)", x = "sepal length",
+       y = "petal length", color = "species")
+```
+
+# Brand tints, backgrounds, and sequential ramps
+
+Four Notre Dame brand tints are too light to read as data on a white
+background, so `nd_palette()` never returns them. They remain useful away
+from the data layer and are exported as `nd_tints`:
+
+```{r tints, eval = TRUE}
+nd_tints
+```
+
+A tint makes a quiet panel background behind a single brand color:
+
+```{r tint-bg, fig.height = 4.5}
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(color = nd_palette(1), size = 2.5) +
+  labs(title = "A tint as a panel background", x = "weight", y = "mpg") +
+  theme(panel.background = element_rect(fill = nd_tints[["light_sky_blue"]],
+                                        color = NA))
+```
+
+Warm White (`#efe9d9`) is the warm counterpart: a soft cream that works as
+a full-page background behind dark brand colors, for the look of ink on
+warm paper. Set it on both `panel.background` and `plot.background`:
+
+```{r warm-white-bg, fig.height = 4.5}
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(color = nd_palette(1), size = 2.5) +
+  labs(title = "Warm White as a full background", x = "weight", y = "mpg") +
+  theme(
+    panel.background = element_rect(fill = nd_tints[["warm_white"]],
+                                    color = NA),
+    plot.background  = element_rect(fill = nd_tints[["warm_white"]],
+                                    color = NA)
+  )
+```
+
+A tint also makes a natural light end for a sequential ramp running to a
+dark brand color, for a continuous (rather than categorical) fill:
+
+```{r ramp, eval = TRUE, fig.height = 1.6, fig.width = 8}
+ramp <- grDevices::colorRampPalette(
+  c(nd_tints[["light_sky_blue"]], nd_palette(1)))(7)
+show_palette(ramp)
+```
+
+```{r ramp-plot, fig.height = 4.5}
+ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
+  geom_raster() +
+  scale_fill_gradientn(colors = ramp) +
+  labs(title = "A sequential brand ramp", x = "waiting", y = "eruptions")
+```
+
+# Pairing with a light theme
+
+`palettesND` is a color system, not a full visual theme: it does not ship
+a `theme_nd()`. The brand colors pair best with a light built-in
+`ggplot2` theme, which keeps the figure background white or near-white so
+the colors carry the meaning. This vignette sets `theme_minimal()` once at
+the top with `theme_set(theme_minimal(base_size = 12))`, and every figure
+above inherits it.
+
+`theme_light()` and `theme_bw()` are good light alternatives:
+
+```{r theme-light, fig.height = 4.5}
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2.5) +
+  scale_color_nd() +
+  labs(x = "sepal length", y = "petal length", color = "species") +
+  theme_light(base_size = 12)
+```
+
+# A note on fonts
+
+Notre Dame's brand typefaces are licensed and cannot be redistributed in
+an R package, so `palettesND` ships colors only, never fonts. You can,
+however, approximate the feel of the brand typography with free, openly
+licensed fonts and `ggplot2`'s `base_family` argument. Montserrat is a
+geometric sans in a similar spirit to the brand sans, and Zilla Slab or
+Roboto Slab is a slab serif in a similar spirit to the brand display
+face. These are independent open-source typefaces chosen to evoke a
+comparable look, not the Notre Dame brand fonts; any branded use must
+follow the University's brand guidelines.
+
+The recipe below uses the `showtext` and `sysfonts` packages to pull two
+free fonts from Google Fonts and render them. It is shown for reference
+and is not run when this vignette is built (it would require those two
+packages and a network connection).
+
+```{r fonts, eval = FALSE}
+# install.packages(c("showtext", "sysfonts"))
+library(showtext)
+sysfonts::font_add_google("Montserrat", "nd_sans")  # geometric sans
+sysfonts::font_add_google("Zilla Slab", "nd_slab")  # slab serif
+showtext_auto()
+
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2.5) +
+  scale_color_nd() +
+  labs(title = "Notre Dame colors with a free, ND-evoking font",
+       x = "sepal length", y = "petal length", color = "species") +
+  theme_minimal(base_family = "nd_sans") +
+  theme(plot.title = element_text(family = "nd_slab", face = "bold"))
+```
+
+If you already have a free font installed on your system, the
+`systemfonts` package can register it by name without a download, and the
+same `base_family` argument then applies it.

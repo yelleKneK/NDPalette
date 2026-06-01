@@ -6,24 +6,34 @@
 \title{Notre Dame color palettes}
 \format{
 A named list of three character vectors of hexadecimal color
-  strings, of lengths 6, 10, and 8.
+  strings, of lengths 13 (\code{nd}), 8 (\code{okabe_ito}), and 7
+  (\code{former}).
 }
 \usage{
 nd_palettes
 }
 \description{
-The three fixed anchor palettes that back \code{\link{nd_palette}}:
-the six Notre Dame brand data colors (\code{nd}), the ten-color
-Tableau 10 palette (\code{tableau}), and the eight-color Okabe-Ito
-colorblind-safe palette (\code{okabe_ito}). This object is exported
-so other tools (for example \pkg{paletteer}) and users who want the
-raw hexadecimal anchors have a stable object to read.
+The fixed anchor palettes that back \code{\link{nd_palette}}: the
+thirteen-color Notre Dame data palette (\code{nd}), the eight-color
+Okabe-Ito colorblind-safe palette (\code{okabe_ito}), and the seven
+former Notre Dame brand colors (\code{former}). This object is
+exported so other tools (for example \pkg{paletteer}) and users who
+want the raw hexadecimal anchors have a stable object to read.
+}
+\details{
+The \code{former} entry holds historical Notre Dame brand colors that
+are no longer in the current brand guide. They make up colors seven
+through thirteen of the \code{nd} palette and are also selectable on
+their own with \code{nd_palette(palette = "former")}.
 }
 \examples{
 nd_palettes$nd
+nd_palettes$former
 
 }
 \seealso{
-\code{\link{nd_palette}}
+\code{\link{nd_palette}} for the palette engine,
+  \code{\link{nd_colors}} for the full color table with role labels,
+  and \code{\link{nd_tints}} for the near-white brand tints.
 }
 \keyword{datasets}
