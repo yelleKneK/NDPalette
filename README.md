@@ -1,28 +1,31 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# palettesND
+# NDPalette
 
-`palettesND` provides color palettes that approximate the University of
+`NDPalette` provides color palettes that approximate the University of
 Notre Dame brand colors, together with `ggplot2` color and fill scales.
-In my opinion these are nice colors that work well for statistical
-graphics. The default palette leads with six Notre Dame brand colors
-that read clearly on a white background and extends through seven former
-Notre Dame colors, interpolating when more colors are needed than the
-brand supplies. This is an independent project and is not affiliated
-with or endorsed by the University.
+These colors are well suited to statistical visualization and
+psychometric analysis: the white-safe ordering keeps groups legible in
+plots of data, and the near-white-to-navy ramps suit continuous
+quantities such as correlations and factor loadings. The default palette
+leads with six Notre Dame brand colors that read clearly on a white
+background and extends through seven former Notre Dame colors,
+interpolating when more colors are needed than the brand supplies. This
+is an independent project and is not affiliated with or endorsed by the
+University.
 
 ## Installation
 
 ``` r
 # install.packages("remotes")
-remotes::install_github("yelleKneK/palettesND")
+remotes::install_github("yelleKneK/NDPalette")
 ```
 
 A gallery of the palettes with `ggplot2` examples (one through ten
 groups, common chart types, the alternative palettes, the brand tints,
-and theming) is in the package vignette. Run `vignette("palettesND")`,
-or read [`vignettes/palettesND.Rmd`](vignettes/palettesND.Rmd).
+and theming) is in the package vignette. Run `vignette("NDPalette")`, or
+read [`vignettes/NDPalette.Rmd`](vignettes/NDPalette.Rmd).
 
 ## The Notre Dame palette
 
@@ -30,7 +33,7 @@ The default `"nd"` palette begins with six Notre Dame brand colors, in
 white-safe priority order:
 
 ``` r
-library(palettesND)
+library(NDPalette)
 
 cols <- nd_palette(6)
 labs <- c("ND Blue", "Bright Gold", "Green",
@@ -124,9 +127,36 @@ nd_palettes$nd
 #>  [8] "#4c1c2a" "#342551" "#a8a600" "#456300" "#e3e361" "#1e1a13"
 ```
 
+## Statistical and psychometric visualization
+
+These colors are meant for plots of data. A two-group fill maps to ND
+Blue and Bright Gold, which suits the figures that recur in psychometric
+work, such as a chart of standardized factor loadings:
+
+``` r
+loadings <- matrix(
+  c(.74, .18, .69, .12, .78, .24, .81, .07,
+    .22, .71, .15, .79, .09, .66, .25, .80),
+  nrow = 2,
+  dimnames = list(c("Verbal", "Quantitative"), paste0("Item ", 1:8)))
+
+barplot(loadings, beside = TRUE, col = nd_palette(2), border = NA,
+        ylab = "standardized loading", xlab = "item",
+        main = "Factor loadings", legend.text = rownames(loadings),
+        args.legend = list(bty = "n"))
+```
+
+<img src="man/figures/README-loadings-1.png" width="100%" />
+
+The package vignette carries the idea further with `ggplot2`: a
+correlation heatmap that ramps from a near-white tint to navy for a
+matrix of item intercorrelations, and a set of item characteristic
+curves that gives each item one of the well-separated brand colors. Run
+`vignette("NDPalette")` for those.
+
 ## Finding a color by name
 
-Every color the package knows about is catalogued in `nd_colors`, a data
+Every color the package knows about is cataloged in `nd_colors`, a data
 frame that labels each color with its brand (University or Athletics)
 and its role (primary, secondary, former, tint, or neutral).
 `nd_color()` pulls hex values out of that table by name or by role,
@@ -247,3 +277,15 @@ not discarded; they are exported as `nd_tints` for backgrounds and ramps
 and the seven former Notre Dame brand colors; past thirteen the set is
 interpolated. The colors approximate those in the [University branding
 guidelines](https://onmessage.nd.edu/university-branding/colors/).
+
+## Related color tools
+
+`NDPalette` is a small, single-purpose palette package. For general
+color-palette machinery, see Emil Hvitfeldt’s
+[palettes](https://cran.r-project.org/package=palettes) package and the
+companion
+[r-color-palettes](https://github.com/EmilHvitfeldt/r-color-palettes)
+gallery, which catalogs many palette packages for R. `NDPalette` is
+distinct in focusing on one institution’s colors, curated and ordered
+for statistical visualization and psychometric analysis rather than as a
+general framework.

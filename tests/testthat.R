@@ -1,4 +1,4 @@
 library(testthat)
-library(palettesND)
+library(NDPalette)
 
-test_check("palettesND")
+test_check("NDPalette")

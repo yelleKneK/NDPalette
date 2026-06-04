@@ -1,4 +1,4 @@
-# palettesND 0.1.0
+# NDPalette 0.1.0
 
 * Initial version.
 

@@ -155,7 +155,7 @@ nd_tints <- .nd_tints_colors
 
 #' Notre Dame colors with brand and role labels
 #'
-#' A reference table of the Notre Dame colors that \pkg{palettesND}
+#' A reference table of the Notre Dame colors that \pkg{NDPalette}
 #' approximates, each labeled with the brand system it belongs to
 #' (University or Athletics) and its role within that system. Where
 #' \code{\link{nd_palette}} is a curated, white-safe data palette,

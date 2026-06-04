@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
   out.width = "100%"
 )
 
-library(palettesND)
+library(NDPalette)
 
 # This vignette is a ggplot2 demonstration. If ggplot2 is not installed,
 # the figures are skipped rather than raising an error.
@@ -34,19 +34,22 @@ if (has_ggplot2) {
 knitr::opts_chunk$set(eval = has_ggplot2)
 ```
 
-`palettesND` provides color palettes that approximate the University of
+`NDPalette` provides color palettes that approximate the University of
 Notre Dame brand colors, together with `ggplot2` color and fill scales.
-In my opinion these are nice colors that work well for statistical
-graphics. The colors come back as plain hexadecimal strings, so they work
-anywhere that accepts a color: a `ggplot2` scale, a base graphics call, a
-`plotly` chart, a table, or a figure rendered outside R. This vignette
-previews the palettes, shows each color with its name, then walks through
-coloring one group up to ten with `ggplot2` and a gallery of common chart
-types. It is an independent project, not affiliated with or endorsed by
-the University.
+These colors are well suited to statistical visualization and
+psychometric analysis: the white-safe ordering keeps groups legible in
+plots of data, and the near-white-to-navy ramps suit continuous
+quantities such as correlations and factor loadings. The colors come back
+as plain hexadecimal strings, so they work anywhere that accepts a color:
+a `ggplot2` scale, a base graphics call, a `plotly` chart, a table, or a
+figure rendered outside R. This vignette previews the palettes, shows each
+color with its name, walks through coloring one group up to ten with
+`ggplot2` and a gallery of common chart types, and closes with a set of
+statistical and psychometric figures. It is an independent project, not
+affiliated with or endorsed by the University.
 
 ```{r load, eval = TRUE}
-library(palettesND)
+library(NDPalette)
 ```
 
 # The default Notre Dame palette
@@ -276,6 +279,83 @@ ggplot(hair_eye, aes(Hair, Freq, fill = Eye)) +
        fill = "eye color")
 ```
 
+# Statistical and psychometric visualization
+
+The brand colors are built for plots of data, and they fit the figures
+that recur in statistical and psychometric work especially well. Three
+examples follow: a sequential ramp for a correlation matrix, a two-group
+fill for factor loadings, and a several-color scale for item
+characteristic curves.
+
+A correlation heatmap puts the near-white-to-navy ramp on a matrix of
+item intercorrelations. Here six items measure a single construct, so the
+off-diagonal correlations cluster around a common value:
+
+```{r corr-heatmap, fig.height = 4.6, fig.width = 5.4}
+set.seed(113)
+f     <- rnorm(250)                                    # the latent construct
+load  <- 0.65                                          # common loading
+items <- sapply(1:6, function(j) load * f + rnorm(250, sd = sqrt(1 - load^2)))
+colnames(items) <- paste0("i", 1:6)
+
+R <- cor(items)
+dfR <- as.data.frame(as.table(R))
+names(dfR) <- c("row", "col", "r")
+dfR$txt <- ifelse(dfR$r > 0.5, "white", nd_color("navy"))
+
+heat <- grDevices::colorRampPalette(
+  c(nd_tints[["light_sky_blue"]], nd_palette(1)))(100)
+
+ggplot(dfR, aes(col, row, fill = r)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = sprintf("%.2f", r), color = txt), size = 3) +
+  scale_fill_gradientn(colors = heat, limits = c(0, 1)) +
+  scale_color_identity() +
+  coord_equal() +
+  labs(title = "Item intercorrelations", x = NULL, y = NULL, fill = "r")
+```
+
+Standardized factor loadings are a natural two-group fill: one bar per
+item for each of two factors, colored ND Blue and Bright Gold. The first
+four items load on the first factor, the last four on the second:
+
+```{r factor-loadings, fig.height = 4.4, fig.width = 7}
+loadings <- rbind(
+  data.frame(item = paste0("Item ", 1:8), factor = "Verbal",
+             loading = c(.74, .69, .78, .81, .22, .15, .09, .25)),
+  data.frame(item = paste0("Item ", 1:8), factor = "Quantitative",
+             loading = c(.18, .12, .24, .07, .71, .79, .66, .80)))
+loadings$item <- factor(loadings$item, levels = paste0("Item ", 8:1))
+
+ggplot(loadings, aes(loading, item, fill = factor)) +
+  geom_col(position = "dodge", width = 0.7) +
+  scale_fill_nd() +
+  labs(title = "Standardized factor loadings", x = "loading", y = NULL,
+       fill = "factor")
+```
+
+Item characteristic curves from a two-parameter logistic model give each
+item one of the well-separated brand colors. Five items, five colors, the
+count the palette is happiest with:
+
+```{r item-curves, fig.height = 4.4, fig.width = 7}
+theta <- seq(-4, 4, length.out = 200)
+pars  <- data.frame(item = paste0("Item ", 1:5),
+                    a = c(1.2, 0.8, 1.6, 1.0, 1.9),     # discriminations
+                    b = c(-1.5, -0.6, 0.1, 0.8, 1.7))   # difficulties
+icc <- do.call(rbind, lapply(seq_len(nrow(pars)), function(i) {
+  data.frame(theta = theta, item = pars$item[i],
+             p = plogis(pars$a[i] * (theta - pars$b[i])))
+}))
+
+ggplot(icc, aes(theta, p, color = item)) +
+  geom_line(linewidth = 1) +
+  scale_color_nd() +
+  labs(title = "Item characteristic curves (2PL)",
+       x = expression(theta), y = "probability of a correct response",
+       color = "item")
+```
+
 # Finding a color by name and role
 
 The palettes above cover most plotting needs, but sometimes you want one
@@ -422,7 +502,7 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 
 # Pairing with a light theme
 
-`palettesND` is a color system, not a full visual theme: it does not ship
+`NDPalette` is a color system, not a full visual theme: it does not ship
 a `theme_nd()`. The brand colors pair best with a light built-in
 `ggplot2` theme, which keeps the figure background white or near-white so
 the colors carry the meaning. This vignette sets `theme_minimal()` once at
@@ -442,7 +522,7 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
 # A note on fonts
 
 Notre Dame's brand typefaces are licensed and cannot be redistributed in
-an R package, so `palettesND` ships colors only, never fonts. You can,
+an R package, so `NDPalette` ships colors only, never fonts. You can,
 however, approximate the feel of the brand typography with free, openly
 licensed fonts and `ggplot2`'s `base_family` argument. Montserrat is a
 geometric sans in a similar spirit to the brand sans, and Zilla Slab or
@@ -475,3 +555,17 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
 If you already have a free font installed on your system, the
 `systemfonts` package can register it by name without a download, and the
 same `base_family` argument then applies it.
+
+# Related color tools
+
+`NDPalette` is a small, single-purpose package: one institution's colors,
+curated and ordered for statistical visualization and psychometric
+analysis. For general color-palette machinery (palette classes, format
+conversion, interpolation, and a large catalog of palettes from across R),
+see Emil Hvitfeldt's
+[palettes](https://cran.r-project.org/package=palettes) package and the
+companion [r-color-palettes](https://github.com/EmilHvitfeldt/r-color-palettes)
+gallery. The `NDPalette` anchors are exported as `nd_palettes` precisely
+so they can be registered with general tools such as
+[paletteer](https://emilhvitfeldt.github.io/paletteer/) when that broader
+machinery is what you need.

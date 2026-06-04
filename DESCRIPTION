@@ -1,4 +1,4 @@
-Package: palettesND
+Package: NDPalette
 Type: Package
 Title: Notre Dame Color Palettes for R
 Version: 0.1.0
@@ -11,13 +11,16 @@ Description: Provides color palettes that approximate the University of
     fill scales. The default palette leads with six Notre Dame brand
     colors that read clearly on a white background and extends through
     seven former Notre Dame brand colors, interpolating when more colors
-    are needed than the brand supplies. A colorblind-safe Okabe-Ito
-    palette, the former colors as a standalone palette, the four
-    near-white brand tints for backgrounds and sequential ramps, a
-    reference table of every color with brand and role labels, and a
-    palette-preview helper are also provided. The colors approximate those described in the University's
-    branding guidelines
-    (<https://onmessage.nd.edu/university-branding/colors/>).
+    are needed than the brand supplies. The palette is intended for
+    statistical visualization and psychometric analysis: the white-safe
+    ordering keeps plotted categories legible, and the near-white-to-navy
+    ramps suit continuous quantities such as correlations and factor
+    loadings. A colorblind-safe Okabe-Ito palette, the former colors as a
+    standalone palette, the four near-white brand tints for backgrounds
+    and sequential ramps, a reference table of every color with brand and
+    role labels, and a palette-preview helper are also provided. The
+    colors approximate those described in the University's branding
+    guidelines (<https://onmessage.nd.edu/university-branding/colors/>).
 Imports: graphics,
          grDevices,
          utils
@@ -27,8 +30,8 @@ Suggests: ggplot2 (>= 3.4.0),
           testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Depends: R (>= 4.0.0)
-URL: https://kenkelley.org, https://github.com/yelleKneK/palettesND
-BugReports: https://github.com/yelleKneK/palettesND/issues
+URL: https://kenkelley.org, https://github.com/yelleKneK/NDPalette
+BugReports: https://github.com/yelleKneK/NDPalette/issues
 License: GPL (>= 3)
 Encoding: UTF-8
 Config/testthat/edition: 3
