@@ -23,6 +23,8 @@ Description: Provides color palettes that approximate the University of
     and its figures share one brand palette, themes HTML output. The
     colors approximate those described in the University's branding
     guidelines (<https://onmessage.nd.edu/university-branding/colors/>).
+    This is an independent project and is not affiliated with or endorsed
+    by the University of Notre Dame.
 Imports: graphics,
          grDevices,
          utils

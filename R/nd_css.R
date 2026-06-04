@@ -318,6 +318,16 @@ strong {
 #' hex in the palette updates the stylesheet too; the two cannot drift
 #' apart.
 #'
+#' @section Use in Shiny:
+#' The stylesheet drops into a Shiny UI the usual ways: include the shipped
+#' file with \code{shiny::includeCSS(nd_css_path())}, or inline the
+#' generated CSS with
+#' \code{shiny::tags$head(shiny::tags$style(shiny::HTML(nd_css())))}. In a
+#' \pkg{bslib} app, color the Bootstrap theme from the same palette, for
+#' example \code{bslib::bs_theme(primary = nd_color("navy"), secondary =
+#' nd_color("bright_gold"))}, so the page chrome, the prose, and the
+#' \code{scale_*_nd()} figures all carry one set of brand colors.
+#'
 #' @return A single character string of CSS when \code{path} is
 #'   \code{NULL}; otherwise \code{path}, invisibly.
 #'
