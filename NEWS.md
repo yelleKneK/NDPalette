@@ -39,3 +39,9 @@
   blue), is exported for backgrounds, fills, and the light end of
   sequential brand ramps. These tints are too light to read as data
   colors on white and are never returned by `nd_palette()`.
+
+* `nd_css()` builds a Notre Dame R Markdown stylesheet from the package
+  colors, so an HTML report and its plots carry one brand palette and
+  cannot drift apart. `nd_css_path()` returns the copy shipped with the
+  package (for the YAML `css` field), and `html_nd_document()` is an R
+  Markdown output format that applies it.

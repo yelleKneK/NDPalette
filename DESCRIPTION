@@ -18,7 +18,9 @@ Description: Provides color palettes that approximate the University of
     loadings. A colorblind-safe Okabe-Ito palette, the former colors as a
     standalone palette, the four near-white brand tints for backgrounds
     and sequential ramps, a reference table of every color with brand and
-    role labels, and a palette-preview helper are also provided. The
+    role labels, and a palette-preview helper are also provided. A
+    matching R Markdown stylesheet, built from the same colors so a report
+    and its figures share one brand palette, themes HTML output. The
     colors approximate those described in the University's branding
     guidelines (<https://onmessage.nd.edu/university-branding/colors/>).
 Imports: graphics,
