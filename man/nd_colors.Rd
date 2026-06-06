@@ -24,10 +24,11 @@ A data frame with one row per color and the columns:
   \item{pms}{Pantone reference where the brand guidance documents one,
     otherwise \code{NA}.}
   \item{description}{A short plain-language note on the color: its tier
-    and its hue. The seven \code{"former"} rows are the former tertiary
-    Notre Dame colors (for example Cyan, a bright teal), so their
-    descriptions name the underlying hue, which is otherwise hard to
-    guess from a key like \code{"cyan"} or a hex value.}
+    and its hue. The seven \code{"former"} rows give each color's former
+    Notre Dame tier (six were \emph{secondary} colors and Purple the lone
+    \emph{tertiary} color) and name the underlying hue (for example Cyan
+    is a bright teal), which a key like \code{"cyan"} or a hex value does
+    not reveal.}
 }
 }
 \usage{
@@ -54,12 +55,12 @@ only and are not wired into \code{nd_palette()} or the
 \code{scale_*_nd()} scales.
 
 
-The seven \code{"former"} colors are the former \emph{tertiary} Notre
-Dame colors: an extended, third-tier set (teal, maroon, purple, two
-olives, a pale yellow, and a near-black) that is no longer in the
-current brand guide. They are kept to widen the categorical palette past
-the six leading brand colors; the \code{description} column names each
-one's hue. The hex values approximate the University's published brand
+The seven \code{"former"} colors (teal, maroon, purple, two olives, a
+pale yellow, and a near-black) are former Notre Dame colors no longer in
+the current brand guide. In the former brand taxonomy six were
+\emph{secondary} colors and Purple was the lone \emph{tertiary} color.
+They are kept to widen the categorical palette past the six leading
+brand colors; the \code{description} column gives each one's tier and hue. The hex values approximate the University's published brand
 colors and are not an official color specification. \code{nd_colors} is provided so
 users can look colors up by role and brand; for plotting, reach for
 \code{\link{nd_palette}} and the \code{scale_*_nd()} scales, which return

@@ -14,13 +14,18 @@ test_that("nd_colors is a well-formed reference table", {
   expect_type(nd_colors$description, "character")
 })
 
-test_that("nd_colors describes the former tertiary colors (e.g. teal)", {
+test_that("nd_colors labels former-color tiers: six secondary, purple tertiary", {
   former <- nd_colors[nd_colors$role == "former", ]
   expect_equal(nrow(former), 7L)
   expect_false(any(is.na(former$description)))
-  expect_match(former$description, "[Ff]ormer tertiary", all = TRUE)
+  # Each former color is labeled by its proper tier (secondary or tertiary).
+  expect_match(former$description,
+               "[Ff]ormer (secondary|tertiary) Notre Dame color", all = TRUE)
   # The teal (cyan) names its underlying hue.
   expect_match(nd_colors$description[nd_colors$key == "cyan"], "teal")
+  # Purple is the ONLY former tertiary color; the other six are secondary.
+  expect_equal(former$key[grepl("tertiary", former$description)], "purple")
+  expect_equal(sum(grepl("secondary", former$description)), 6L)
   # Every catalog row has a description.
   expect_false(any(is.na(nd_colors$description)))
 })

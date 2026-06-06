@@ -21,9 +21,9 @@
   The full set of official colors on the University branding page is now
   represented. `nd_colors` also gains a `description` column: a short
   plain-language note on each color's tier and hue. It is most useful for
-  the seven former **tertiary** colors, whose keys (`cyan`, `maroon`, ...)
-  do not reveal the hue — `cyan`, for instance, is described as a bright
-  teal.
+  the seven former colors, whose keys (`cyan`, `maroon`, ...) reveal neither
+  hue nor tier — six were former *secondary* colors (`cyan`, for instance,
+  is a bright teal) and `purple` was the lone former *tertiary* color.
 
 * `nd_informal_tints`, a new export, supplies two informal soft-yellow
   page/app backgrounds (`soft_yellow` `#faf3d7`, `soft_yellow_warm`
@@ -33,10 +33,6 @@
 
 * The R Markdown stylesheet (`nd_css()`) now uses Warm White (`#efe9d9`)
   as the page background instead of a near-white, for a softer page.
-
-* `nd_colors` gains a `description` column: a short plain-language note on
-  each color (it names the hue of each former "tertiary" color, e.g. the
-  teal, and flags the informal backgrounds as non-brand).
 
 * New vignette *Theming a Shiny app with NDPalette*, plus two runnable
   example apps under `inst/examples/`: `nd-shiny-app` (a palette explorer)

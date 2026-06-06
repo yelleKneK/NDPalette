@@ -409,14 +409,16 @@ nd_colors[nd_colors$brand == "athletics", c("name", "hex", "pms")]
 
 ## Former Notre Dame colors
 
-The seven colors past the six leading brand colors are the former
-*tertiary* Notre Dame colors: a historical, third-tier set no longer in
-the current brand guide. They are approximate, legacy colors, included
-here only to extend the categorical palette past six, and are not part of
-the current Notre Dame brand. A color such as purple appearing in this set
+The seven colors past the six leading brand colors are former Notre Dame
+colors: a historical, legacy set no longer in the current brand guide. In
+the former brand taxonomy six were *secondary* colors and purple was the
+lone *tertiary* color. They are approximate, legacy colors, included here
+only to extend the categorical palette past six, and are not part of the
+current Notre Dame brand. A color such as purple appearing in this set
 should not be read as a current, primary, or signature Notre Dame color.
-Because a key like `cyan` does not reveal its hue, the `description` column
-of `nd_colors` names each one (cyan is a bright teal, and so on):
+Because a key like `cyan` does not reveal its hue or tier, the
+`description` column of `nd_colors` names each one (cyan is a former
+secondary color, a bright teal, and so on):
 
 ```{r former-desc, eval = TRUE}
 nd_colors[nd_colors$role == "former", c("name", "hex", "description")]
