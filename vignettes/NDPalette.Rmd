@@ -42,14 +42,54 @@ plots of data, and the near-white-to-navy ramps suit continuous
 quantities such as correlations and factor loadings. The colors come back
 as plain hexadecimal strings, so they work anywhere that accepts a color:
 a `ggplot2` scale, a base graphics call, a `plotly` chart, a table, or a
-figure rendered outside R. This vignette previews the palettes, shows each
-color with its name, walks through coloring one group up to ten with
-`ggplot2` and a gallery of common chart types, and closes with a set of
+figure rendered outside R. It opens with a quick start for every workflow
+(`ggplot2`, base R graphics, R Markdown, and Shiny), previews the palettes,
+shows each color with its name, walks through coloring one group up to ten,
+gives a gallery of common chart types in both `ggplot2` and base R, shows
+how to mix in a color from outside the palette, and closes with a set of
 statistical and psychometric figures. It is an independent project, not
 affiliated with or endorsed by the University.
 
 ```{r load, eval = TRUE}
 library(NDPalette)
+```
+
+# Quick start: every workflow, the easy way
+
+The point of `NDPalette` is that you should not have to choose colors by
+hand. In each workflow you add **one** thing and the Notre Dame colors are
+applied for you. Everything after this section is only for when you want
+more control: a set number of colors, a specific brand color by name, or
+mixing in a color from outside the palette.
+
+**ggplot2** --- add a scale:
+
+```{r qs-ggplot, fig.height = 3.3}
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2) +
+  scale_color_nd()                      # one line; the colors are chosen for you
+```
+
+**Base R graphics** --- set the palette once, then color by a grouping factor:
+
+```{r qs-base, eval = TRUE, fig.height = 3.6}
+palette(nd_palette(8))                  # base R now draws in Notre Dame colors
+plot(Petal.Length ~ Sepal.Length, data = iris, col = Species, pch = 19)
+palette("default")                      # restore base R's palette when done
+```
+
+**R Markdown** --- theme a whole HTML report from one line in the YAML header:
+
+```yaml
+output:
+  NDPalette::html_nd_document           # navy headings, brand callouts, soft page
+```
+
+**Shiny** --- color the page chrome from the palette with a `bslib` theme (the
+*Theming a Shiny app with NDPalette* vignette walks through a full app):
+
+```r
+bslib::bs_theme(primary = nd_color("navy"), secondary = nd_color("bright_gold"))
 ```
 
 # The default Notre Dame palette
@@ -283,6 +323,37 @@ ggplot(titanic, aes(Sex, Freq, fill = Class)) +
        fill = "passenger class")
 ```
 
+# Base R graphics
+
+The palettes are plain hex strings, so they drop into base graphics too. The
+easiest route is to set R's active palette once with `palette(nd_palette(n))`;
+after that, base plots that color by a factor or integer use Notre Dame
+colors automatically, with no per-call color work.
+
+```{r base-palette, eval = TRUE, fig.height = 4}
+palette(nd_palette(6))                 # base R now draws in Notre Dame colors
+boxplot(count ~ spray, data = InsectSprays, col = 1:6, border = "grey30",
+        main = "Six groups, base R", xlab = "spray", ylab = "count")
+palette("default")                     # restore when done
+```
+
+Or pass `nd_palette()` straight to a `col` argument, without touching the
+global palette:
+
+```{r base-barplot, eval = TRUE, fig.height = 4}
+barplot(table(mtcars$cyl), col = nd_palette(3), border = NA,
+        main = "Three groups, base R", xlab = "cylinders", ylab = "count")
+```
+
+A sequential ramp from a near-white tint to a brand color shades a heatmap or
+surface; `image()` is the base R counterpart of a filled `ggplot2` raster:
+
+```{r base-image, eval = TRUE, fig.height = 4.2, fig.width = 5}
+ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
+                                      nd_palette(1)))(20)
+image(volcano, col = ramp, axes = FALSE, main = "A sequential brand ramp")
+```
+
 # Statistical and psychometric visualization
 
 The brand colors are built for plots of data, and they fit the figures
@@ -403,6 +474,47 @@ scales.
 
 ```{r colors-athletics, eval = TRUE}
 nd_colors[nd_colors$brand == "athletics", c("name", "hex", "pms")]
+```
+
+# Mixing in a color from outside the palette
+
+Sometimes one category should be a specific color that is not a Notre Dame
+color at all --- a rival's color, another institution's, or a flag. Because
+`nd_palette()` and `nd_color()` return plain hex strings, you can append your
+own color and hand the combined vector to `scale_color_manual()` (in
+`ggplot2`) or to a `col` argument (in base R): keep the Notre Dame colors for
+the brand-relevant groups and let the outside color stand apart.
+
+The three below are **not** Notre Dame colors; they are defined here only for
+the example:
+
+```{r non-nd-defs, eval = TRUE}
+st_louis_blues <- "#2c5196"   # St. Louis Blues blue
+irish_flag     <- "#009900"   # Irish flag green
+dark_goldenrod <- "#b8860b"   # darkgoldenrod
+```
+
+In `ggplot2`, build the value vector from `nd_color()` plus the outside color
+and pass it to `scale_color_manual()`:
+
+```{r non-nd-ggplot, fig.height = 4.2}
+values <- c("setosa"     = nd_color("navy"),
+            "versicolor" = nd_color("bright_gold"),
+            "virginica"  = st_louis_blues)        # the non-ND color
+ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = values) +
+  labs(title = "Two Notre Dame colors plus one from outside the palette",
+       x = "sepal length", y = "petal length", color = "species")
+```
+
+The same idea in base R --- the first groups take Notre Dame colors and the
+last takes the outside color:
+
+```{r non-nd-base, eval = TRUE, fig.height = 4}
+cols <- c(nd_palette(2), irish_flag)              # navy, bright gold, Irish green
+barplot(c(8, 6, 9), col = cols, border = NA, names.arg = c("A", "B", "C"),
+        main = "Notre Dame palette plus one outside color")
 ```
 
 # Other palettes
@@ -565,6 +677,32 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
   scale_fill_gradientn(colors = ramp) +
   labs(title = "A sequential brand ramp", x = "waiting", y = "eruptions")
 ```
+
+# Theming R Markdown reports
+
+The package's stylesheet themes an HTML report in the same colors its figures
+use, so the prose and the plots match. The simplest route is the
+`html_nd_document` output format, which wires the stylesheet in for you:
+
+```yaml
+output: NDPalette::html_nd_document
+```
+
+To add it to an existing `html_document` instead, point the `css` field at the
+shipped stylesheet:
+
+```yaml
+output:
+  html_document:
+    css: !expr NDPalette::nd_css_path()
+```
+
+Either way you get navy headings, a bright-gold accent rule, navy table
+headers, brand-tinted callout boxes (`.note`, `.important`, `.tip`), and the
+soft Warm White page background; `nd_css()` also returns the stylesheet as a
+string if you would rather inline it or edit a copy. The same stylesheet
+drops into Shiny via `shiny::includeCSS(nd_css_path())`, and the *Theming a
+Shiny app with NDPalette* vignette walks through a complete app.
 
 # Pairing with a light theme
 

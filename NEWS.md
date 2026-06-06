@@ -34,6 +34,12 @@
 * The R Markdown stylesheet (`nd_css()`) now uses Warm White (`#efe9d9`)
   as the page background instead of a near-white, for a softer page.
 
+* The main vignette now opens with a quick start covering every workflow
+  the easy way --- `ggplot2`, base R graphics, R Markdown, and Shiny --- so
+  the default colors are one step away with no manual color picking. It also
+  adds a base R graphics section, a section on mixing in a color from
+  outside the palette, and a section on theming R Markdown reports.
+
 * New vignette *Theming a Shiny app with NDPalette*, plus two runnable
   example apps under `inst/examples/`: `nd-shiny-app` (a palette explorer)
   and `nd-smd-app` (the book's Standardized Mean Difference app, rebuilt on
