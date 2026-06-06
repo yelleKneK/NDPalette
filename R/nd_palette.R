@@ -8,10 +8,13 @@
 # former Notre Dame brand colors, thirteen anchors in all.
 # Past thirteen colors the anchors are interpolated.
 #
-# The seven former colors are also offered on their own as the "former"
-# palette, and the four near-white brand tints that are too light to
-# read as data on white are exported separately as `nd_tints` for
-# backgrounds, fills, and the light end of sequential brand ramps.
+# A colorblind-friendly ordering of the actual Notre Dame colors is
+# offered as the "nd_cvd" palette, and the seven former colors are offered
+# on their own as the "former" palette. The four near-white brand tints
+# that are too light to read as data on white are exported separately as
+# `nd_tints` for backgrounds, fills, and the light end of sequential brand
+# ramps; two informal soft-yellow page/app backgrounds (not Notre Dame
+# brand colors) are exported as `nd_informal_tints`.
 #
 # Two design constraints are baked into the data anchors and must be
 # preserved:
@@ -54,6 +57,18 @@
 # Notre Dame brand colors, thirteen anchors in all.
 .nd_colors <- c(.nd_leading_colors, .nd_former_colors)
 
+# Additional current secondary brand colors from the University palette
+# that are catalogued in `nd_colors` for completeness but are not part of
+# the curated "nd" data ordering. Medium Blue and Dark Gold sit close to
+# Bright Blue / the gold anchors already in the data palette, and Light
+# Green is a pale secondary; all three remain available by name through
+# nd_color() and feed the colorblind-friendly ordering where they help.
+.nd_extra_secondary_colors <- c(
+  medium_blue = "#143865",  # Medium Blue (secondary)
+  dark_gold   = "#8c7535",  # Dark Gold (secondary)
+  light_green = "#b3dac5"   # Light Green (secondary; pale)
+)
+
 # Four near-white Notre Dame brand tints, too light to read as data on a
 # white background and therefore never returned by nd_palette(). Exported
 # as `nd_tints` for backgrounds, fills, and the light end of sequential
@@ -65,11 +80,40 @@
   light_sky_blue   = "#edf2f9"   # Light Sky Blue
 )
 
-# Okabe and Ito (2008) colorblind-safe qualitative palette, offered as
-# an alternative for users who request it.
-.nd_okabe_ito_colors <- c(
-  "#0072B2", "#D55E00", "#009E73", "#CC79A7",
-  "#E69F00", "#56B4E9", "#F0E442", "#999999"
+# Two informal soft-yellow tints. These are NOT University of Notre Dame
+# brand colors. They are gentle, warm page/app backgrounds for use where a
+# stark white screen is undesirable (HTML reports, vignettes, Shiny apps),
+# offered alongside the official Warm Whites. Exported as
+# `nd_informal_tints` and labelled role = "informal" in `nd_colors`.
+.nd_informal_tints_colors <- c(
+  soft_yellow      = "#faf3d7",  # soft yellow (informal, non-brand)
+  soft_yellow_warm = "#f6edc6"   # warmer soft yellow (informal, non-brand)
+)
+
+# Colorblind-friendly ordering of the actual Notre Dame colors. Rather
+# than borrowing a palette from another package, these are Notre Dame
+# colors (current and former) reordered by a greedy max-min search that,
+# at each step, adds the color that keeps the worst-case minimum CIE-Lab
+# Delta-E as large as possible across normal vision and simulated
+# deuteranopia, protanopia, and tritanopia (colorspace severity 1, the
+# dichromat case). The ten anchors below hold a worst-case Delta-E of
+# about 13 across all four conditions, so two through ten categories stay
+# distinguishable under the common forms of color vision deficiency. The
+# set leads with ND Blue and Bright Gold, the iconic and maximally
+# CVD-safe Notre Dame pair. Past ten anchors, brand colors begin to
+# collide under simulation, so the palette stops at ten and interpolates
+# beyond it (interpolated colors are not guaranteed CVD-safe).
+.nd_cvd_colors <- c(
+  navy          = "#0c2340",
+  bright_gold   = "#d39f10",
+  cyan          = "#36deb8",
+  green         = "#0a843d",
+  bright_blue   = "#1c4f8f",
+  pale_yellow   = "#e3e361",
+  black         = "#1e1a13",
+  dark_olive    = "#456300",
+  dark_sky_blue = "#c1cddd",
+  metallic_gold = "#ae9142"
 )
 
 # Notre Dame Athletics brand colors, kept for reference in `nd_colors`.
@@ -90,19 +134,21 @@
 #' Notre Dame color palettes
 #'
 #' The fixed anchor palettes that back \code{\link{nd_palette}}: the
-#' thirteen-color Notre Dame data palette (\code{nd}), the eight-color
-#' Okabe-Ito colorblind-safe palette (\code{okabe_ito}), and the seven
-#' former Notre Dame brand colors (\code{former}). This object is
-#' exported so other tools (for example \pkg{paletteer}) and users who
-#' want the raw hexadecimal anchors have a stable object to read.
+#' thirteen-color Notre Dame data palette (\code{nd}), the ten-color
+#' colorblind-friendly Notre Dame ordering (\code{nd_cvd}), and the seven
+#' former Notre Dame brand colors (\code{former}). This object is exported
+#' so other tools (for example \pkg{paletteer}) and users who want the raw
+#' hexadecimal anchors have a stable object to read.
 #'
 #' The \code{former} entry holds historical Notre Dame brand colors that
 #' are no longer in the current brand guide. They make up colors seven
 #' through thirteen of the \code{nd} palette and are also selectable on
-#' their own with \code{nd_palette(palette = "former")}.
+#' their own with \code{nd_palette(palette = "former")}. The \code{nd_cvd}
+#' entry is a colorblind-friendly reordering of the actual Notre Dame
+#' colors (see \code{\link{nd_palette}}).
 #'
 #' @format A named list of three character vectors of hexadecimal color
-#'   strings, of lengths 13 (\code{nd}), 8 (\code{okabe_ito}), and 7
+#'   strings, of lengths 13 (\code{nd}), 10 (\code{nd_cvd}), and 7
 #'   (\code{former}).
 #'
 #' @seealso \code{\link{nd_palette}} for the palette engine,
@@ -111,13 +157,14 @@
 #'
 #' @examples
 #' nd_palettes$nd
+#' nd_palettes$nd_cvd
 #' nd_palettes$former
 #'
 #' @export
 nd_palettes <- list(
-  nd        = unname(.nd_colors),
-  okabe_ito = .nd_okabe_ito_colors,
-  former    = unname(.nd_former_colors)
+  nd     = unname(.nd_colors),
+  nd_cvd = unname(.nd_cvd_colors),
+  former = unname(.nd_former_colors)
 )
 
 #' Notre Dame near-white brand tints
@@ -136,9 +183,10 @@ nd_palettes <- list(
 #'   \code{medium_sky_blue}, \code{light_sky_blue}) let a tint be selected
 #'   by role.
 #'
-#' @seealso \code{\link{nd_palette}} for the data palette,
-#'   \code{\link{nd_colors}} for the full color table with role labels,
-#'   and \code{\link{nd_palettes}} for the raw anchors.
+#' @seealso \code{\link{nd_informal_tints}} for two informal (non-brand)
+#'   soft-yellow backgrounds, \code{\link{nd_palette}} for the data
+#'   palette, \code{\link{nd_colors}} for the full color table with role
+#'   labels, and \code{\link{nd_palettes}} for the raw anchors.
 #'
 #' @examples
 #' nd_tints
@@ -153,6 +201,40 @@ nd_palettes <- list(
 #' @export
 nd_tints <- .nd_tints_colors
 
+#' Informal soft-yellow backgrounds (not Notre Dame brand colors)
+#'
+#' Two soft, warm yellow tints for use as gentle page or app backgrounds
+#' where a stark white screen is undesirable, for example HTML reports,
+#' vignettes, and Shiny apps. \strong{These are not University of Notre
+#' Dame brand colors}; they are informal companions to the official Warm
+#' Whites in \code{\link{nd_tints}}. Use them only as backgrounds, never as
+#' data colors, and do not present them as Notre Dame colors.
+#'
+#' @format A named character vector of two hexadecimal color strings:
+#'   \code{soft_yellow} (\code{#faf3d7}) and \code{soft_yellow_warm}
+#'   (\code{#f6edc6}, a warmer variant).
+#'
+#' @seealso \code{\link{nd_tints}} for the official near-white brand
+#'   tints, and \code{\link{nd_css}} for the R Markdown stylesheet whose
+#'   page background can be set to one of these.
+#'
+#' @examples
+#' nd_informal_tints
+#'
+#' # A soft-yellow page background behind a Notre Dame plot.
+#' nd_informal_tints[["soft_yellow"]]
+#'
+#' @export
+nd_informal_tints <- .nd_informal_tints_colors
+
+# Internal helper: one row of the nd_colors catalog.
+.nd_color_row <- function(name, key, hex, brand, role, white_safe,
+                          pms = NA_character_, description = NA_character_) {
+  data.frame(name = name, key = key, hex = hex, brand = brand, role = role,
+             white_safe = white_safe, pms = pms, description = description,
+             stringsAsFactors = FALSE)
+}
+
 #' Notre Dame colors with brand and role labels
 #'
 #' A reference table of the Notre Dame colors that \pkg{NDPalette}
@@ -160,18 +242,18 @@ nd_tints <- .nd_tints_colors
 #' (University or Athletics) and its role within that system. Where
 #' \code{\link{nd_palette}} is a curated, white-safe data palette,
 #' \code{nd_colors} is the full catalog: it lists every color the package
-#' knows about, including the near-white tints and the Athletics colors,
-#' so a color can be found by name and its role understood at a glance.
+#' knows about, including the near-white tints, the informal soft-yellow
+#' backgrounds, and the Athletics colors, so a color can be found by name
+#' and its role understood at a glance.
 #'
-#' The University data colors (rows whose \code{role} is \code{"primary"},
-#' \code{"secondary"}, or \code{"former"}) are exactly the thirteen anchors
-#' of the \code{"nd"} palette, in the same order; the four \code{"tint"}
-#' rows are the colors of \code{\link{nd_tints}}. The five Athletics rows
-#' are reference only: the Athletics system shares Notre Dame Blue with the
-#' University, pairs it with a warmer Standard Dome Gold and a metallic
-#' gold that has no sanctioned digital value, and uses an Irish Green one
-#' Pantone step from the University green. They are not wired into
-#' \code{nd_palette()} or the \code{scale_*_nd()} scales.
+#' The \code{role} column takes the values \code{"primary"},
+#' \code{"secondary"}, \code{"former"}, \code{"tint"}, \code{"informal"},
+#' and \code{"neutral"}. The \code{"informal"} rows (the soft yellows of
+#' \code{\link{nd_informal_tints}}) are \strong{not} Notre Dame brand
+#' colors; they have \code{brand = "none"} and are catalogued only as
+#' convenient non-white backgrounds. The five Athletics rows are reference
+#' only and are not wired into \code{nd_palette()} or the
+#' \code{scale_*_nd()} scales.
 #'
 #' @format A data frame with one row per color and the columns:
 #' \describe{
@@ -180,20 +262,32 @@ nd_tints <- .nd_tints_colors
 #'     example \code{"navy"}. Unique across the table.}
 #'   \item{hex}{Hexadecimal color string, or \code{NA} for a color
 #'     specified only as a Pantone ink (Metallic Dome Gold).}
-#'   \item{brand}{\code{"university"} or \code{"athletics"}.}
+#'   \item{brand}{\code{"university"}, \code{"athletics"}, or \code{"none"}
+#'     (the informal backgrounds).}
 #'   \item{role}{Role within the brand system: \code{"primary"},
-#'     \code{"secondary"}, \code{"former"}, \code{"tint"}, or
-#'     \code{"neutral"}.}
+#'     \code{"secondary"}, \code{"former"}, \code{"tint"},
+#'     \code{"informal"}, or \code{"neutral"}.}
 #'   \item{white_safe}{\code{TRUE} if the color reads as a data color on a
-#'     white background, \code{FALSE} for the near-white tints and white,
-#'     \code{NA} when there is no hex to assess.}
+#'     white background, \code{FALSE} for the near-white tints, the
+#'     informal backgrounds, and white, \code{NA} when there is no hex to
+#'     assess.}
 #'   \item{pms}{Pantone reference where the brand guidance documents one,
 #'     otherwise \code{NA}.}
+#'   \item{description}{A short plain-language note on the color: its tier
+#'     and its hue. The seven \code{"former"} rows are the former tertiary
+#'     Notre Dame colors (for example Cyan, a bright teal), so their
+#'     descriptions name the underlying hue, which is otherwise hard to
+#'     guess from a key like \code{"cyan"} or a hex value.}
 #' }
 #'
 #' @details
-#' The hex values approximate the University's published brand colors and
-#' are not an official color specification. \code{nd_colors} is provided so
+#' The seven \code{"former"} colors are the former \emph{tertiary} Notre
+#' Dame colors: an extended, third-tier set (teal, maroon, purple, two
+#' olives, a pale yellow, and a near-black) that is no longer in the
+#' current brand guide. They are kept to widen the categorical palette past
+#' the six leading brand colors; the \code{description} column names each
+#' one's hue. The hex values approximate the University's published brand
+#' colors and are not an official color specification. \code{nd_colors} is provided so
 #' users can look colors up by role and brand; for plotting, reach for
 #' \code{\link{nd_palette}} and the \code{scale_*_nd()} scales, which return
 #' only white-safe colors in a curated order.
@@ -212,38 +306,69 @@ nd_tints <- .nd_tints_colors
 #' nd_colors[nd_colors$brand == "athletics", c("name", "hex", "pms")]
 #'
 #' @export
-nd_colors <- data.frame(
-  name = c(
-    "ND Blue", "Bright Gold", "Green", "Bright Blue", "Metallic Gold",
-    "Dark Sky Blue", "Cyan", "Maroon", "Purple", "Light Olive",
-    "Dark Olive", "Pale Yellow", "Black", "Warm White", "Light Warm White",
-    "Medium Sky Blue", "Light Sky Blue", "Notre Dame Blue",
-    "Standard Dome Gold", "Metallic Dome Gold", "Irish Green", "White"
-  ),
-  key = c(
-    names(.nd_leading_colors), names(.nd_former_colors),
-    names(.nd_tints_colors), names(.nd_athletics_colors)
-  ),
-  hex = unname(c(
-    .nd_leading_colors, .nd_former_colors,
-    .nd_tints_colors, .nd_athletics_colors
-  )),
-  brand = c(rep("university", 17L), rep("athletics", 5L)),
-  role = c(
-    "primary", "secondary", "secondary", "secondary", "primary",
-    "secondary", rep("former", 7L), rep("tint", 4L),
-    "primary", "primary", "primary", "secondary", "neutral"
-  ),
-  white_safe = c(
-    rep(TRUE, 13L), rep(FALSE, 4L),
-    TRUE, TRUE, NA, TRUE, FALSE
-  ),
-  pms = c(
-    "289", NA, "347", NA, "871", NA, rep(NA_character_, 7L),
-    rep(NA_character_, 4L), "289", "117", "8642", "348", NA
-  ),
-  stringsAsFactors = FALSE
+nd_colors <- rbind(
+  # University primary colors.
+  .nd_color_row("ND Blue", "navy", "#0c2340", "university", "primary", TRUE, "289",
+                "Primary. The signature Notre Dame Blue."),
+  .nd_color_row("ND Metallic Gold", "metallic_gold", "#ae9142", "university", "primary", TRUE, "10127",
+                "Primary. The metallic Notre Dame Gold."),
+  # University secondary colors.
+  .nd_color_row("Medium Blue", "medium_blue", "#143865", "university", "secondary", TRUE, "2154",
+                "Secondary. A deep blue between ND Blue and Bright Blue."),
+  .nd_color_row("Bright Blue", "bright_blue", "#1c4f8f", "university", "secondary", TRUE, "2945",
+                "Secondary. A vivid mid-blue."),
+  .nd_color_row("Dark Gold", "dark_gold", "#8c7535", "university", "secondary", TRUE, "4495",
+                "Secondary. A muted, darker gold."),
+  .nd_color_row("Bright Gold", "bright_gold", "#d39f10", "university", "secondary", TRUE, "117",
+                "Secondary. A vivid, saturated gold; the anchor gold of the data palette."),
+  .nd_color_row("Green", "green", "#0a843d", "university", "secondary", TRUE, "347",
+                "Secondary. The Notre Dame green."),
+  .nd_color_row("Light Green", "light_green", "#b3dac5", "university", "secondary", TRUE, "2246",
+                "Secondary. A pale, soft green."),
+  .nd_color_row("Dark Sky Blue", "dark_sky_blue", "#c1cddd", "university", "secondary", TRUE, "5376",
+                "Secondary. The one sky blue dark enough to use as a data color."),
+  # University near-white tints (kept in nd_tints order).
+  .nd_color_row("Warm White", "warm_white", "#efe9d9", "university", "tint", FALSE, "4545",
+                "Near-white tint. A warm cream for page backgrounds."),
+  .nd_color_row("Light Warm White", "light_warm_white", "#f8f4ec", "university", "tint", FALSE, "9064",
+                "Near-white tint. A lighter warm cream."),
+  .nd_color_row("Medium Sky Blue", "medium_sky_blue", "#e1e8f2", "university", "tint", FALSE, "650",
+                "Near-white tint. A pale blue."),
+  .nd_color_row("Light Sky Blue", "light_sky_blue", "#edf2f9", "university", "tint", FALSE, "656",
+                "Near-white tint. The lightest pale blue."),
+  # Former tertiary Notre Dame colors (a third-tier set, no longer in the brand guide).
+  .nd_color_row("Cyan", "cyan", "#36deb8", "university", "former", TRUE, NA,
+                "Former tertiary color. A bright teal."),
+  .nd_color_row("Maroon", "maroon", "#4c1c2a", "university", "former", TRUE, NA,
+                "Former tertiary color. A deep maroon (dark brownish red)."),
+  .nd_color_row("Purple", "purple", "#342551", "university", "former", TRUE, NA,
+                "Former tertiary color. A dark violet purple."),
+  .nd_color_row("Light Olive", "light_olive", "#a8a600", "university", "former", TRUE, NA,
+                "Former tertiary color. A yellow-green olive."),
+  .nd_color_row("Dark Olive", "dark_olive", "#456300", "university", "former", TRUE, NA,
+                "Former tertiary color. A dark olive green."),
+  .nd_color_row("Pale Yellow", "pale_yellow", "#e3e361", "university", "former", TRUE, NA,
+                "Former tertiary color. A soft chartreuse yellow."),
+  .nd_color_row("Black", "black", "#1e1a13", "university", "former", TRUE, NA,
+                "Former tertiary color. A warm near-black."),
+  # Informal soft-yellow backgrounds (NOT Notre Dame brand colors).
+  .nd_color_row("Soft Yellow", "soft_yellow", "#faf3d7", "none", "informal", FALSE, NA,
+                "Informal background (not an ND brand color). A gentle soft yellow."),
+  .nd_color_row("Soft Yellow (warm)", "soft_yellow_warm", "#f6edc6", "none", "informal", FALSE, NA,
+                "Informal background (not an ND brand color). A warmer soft yellow."),
+  # Notre Dame Athletics colors (reference only).
+  .nd_color_row("Notre Dame Blue", "athletics_blue", "#0c2340", "athletics", "primary", TRUE, "289",
+                "Athletics. Notre Dame Blue, shared with the University."),
+  .nd_color_row("Standard Dome Gold", "dome_gold", "#c99700", "athletics", "primary", TRUE, "117",
+                "Athletics. The warmer Standard Dome Gold."),
+  .nd_color_row("Metallic Dome Gold", "metallic_dome_gold", NA, "athletics", "primary", NA, "8642",
+                "Athletics. Metallic Dome Gold; a Pantone metallic ink with no digital hex."),
+  .nd_color_row("Irish Green", "irish_green", "#00843d", "athletics", "secondary", TRUE, "348",
+                "Athletics. Irish Green, one Pantone step from the University green."),
+  .nd_color_row("White", "athletics_white", "#ffffff", "athletics", "neutral", FALSE, NA,
+                "Athletics. White.")
 )
+rownames(nd_colors) <- NULL
 
 #' Look up Notre Dame colors by name or role
 #'
@@ -260,9 +385,9 @@ nd_colors <- data.frame(
 #'   both.
 #' @param role Optional character vector of roles to keep: any of
 #'   \code{"primary"}, \code{"secondary"}, \code{"former"}, \code{"tint"},
-#'   and \code{"neutral"}.
+#'   \code{"informal"}, and \code{"neutral"}.
 #' @param brand Optional character vector of brands to keep:
-#'   \code{"university"} and/or \code{"athletics"}.
+#'   \code{"university"}, \code{"athletics"}, and/or \code{"none"}.
 #'
 #' @details
 #' Colors are returned in the order they appear in \code{\link{nd_colors}}
@@ -360,21 +485,24 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 }
 
 # Internal: normalize a user-supplied palette name to its canonical key.
-# Accepts the "ND" and "notre_dame" aliases for "nd".
+# Accepts the "ND" and "notre_dame" aliases for "nd", and "colorblind"
+# and "cvd" for "nd_cvd".
 .nd_resolve_palette_name <- function(palette) {
   if (!is.character(palette) || length(palette) != 1L || is.na(palette)) {
     stop("'palette' must be a single character string.", call. = FALSE)
   }
   switch(palette,
-    "nd"         = ,
-    "ND"         = ,
-    "notre_dame" = ,
-    "notredame"  = "nd",
-    "okabe-ito"  = ,
-    "okabe_ito"  = "okabe_ito",
-    "former"     = "former",
+    "nd"          = ,
+    "ND"          = ,
+    "notre_dame"  = ,
+    "notredame"   = "nd",
+    "nd_cvd"      = ,
+    "cvd"         = ,
+    "colorblind"  = ,
+    "colourblind" = "nd_cvd",
+    "former"      = "former",
     stop("Unknown 'palette': \"", palette, "\". Choose one of ",
-         "\"nd\", \"okabe_ito\", or \"former\".", call. = FALSE)
+         "\"nd\", \"nd_cvd\", or \"former\".", call. = FALSE)
   )
 }
 
@@ -400,13 +528,14 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 #'
 #' @param n Number of colors to return. A single positive integer. When
 #'   \code{NULL} (the default), the palette's canonical anchor set is
-#'   returned: the thirteen Notre Dame colors for \code{"nd"}, the eight
-#'   Okabe-Ito colors for \code{"okabe_ito"}, and the seven former
+#'   returned: the thirteen Notre Dame colors for \code{"nd"}, the ten
+#'   colorblind-friendly colors for \code{"nd_cvd"}, and the seven former
 #'   colors for \code{"former"}.
 #' @param palette Character string naming the palette. One of
-#'   \code{"nd"} (the default), \code{"okabe_ito"}, or \code{"former"}.
-#'   The aliases \code{"ND"} and \code{"notre_dame"} are accepted for
-#'   \code{"nd"}.
+#'   \code{"nd"} (the default), \code{"nd_cvd"}, or \code{"former"}. The
+#'   aliases \code{"ND"} and \code{"notre_dame"} are accepted for
+#'   \code{"nd"}, and \code{"colorblind"} and \code{"cvd"} for
+#'   \code{"nd_cvd"}.
 #' @param reverse Logical. If \code{TRUE}, the returned colors (or the
 #'   scale's color order) are reversed. Defaults to \code{FALSE}.
 #' @param ... For the \code{scale_*_nd} functions, additional arguments
@@ -437,34 +566,43 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 #' separately as \code{\link{nd_tints}}). Among the sky blues only the
 #' darkest is admissible.
 #'
+#' \strong{The colorblind-friendly palette.} The \code{"nd_cvd"} palette
+#' is the actual Notre Dame colors (current and former) reordered for
+#' people with color vision deficiency, rather than a palette borrowed
+#' from elsewhere. The order was derived by a greedy search that, at each
+#' step, adds the Notre Dame color keeping the worst-case minimum CIE-Lab
+#' Delta-E as large as possible across normal vision and simulated
+#' deuteranopia, protanopia, and tritanopia. The ten anchors hold a
+#' worst-case Delta-E of about 13 across all four conditions, so two
+#' through ten categories stay distinguishable for the common forms of
+#' color vision deficiency. It leads with ND Blue and Bright Gold, the
+#' iconic and maximally CVD-safe Notre Dame pair. Beyond ten colors the
+#' palette interpolates, and interpolated colors are not guaranteed to be
+#' colorblind-safe.
+#'
 #' \strong{Ordering and interpolation.} The colors are ordered so that a
 #' palette of a few categories uses crisp, well-separated hues, with new
 #' hues (teal, maroon, purple) introduced early as the count grows. A
 #' request for \code{n} colors returns the first \code{n} anchors; when
 #' \code{n} exceeds the available anchors the set is interpolated with
-#' \code{\link[grDevices]{colorRampPalette}}. The \code{"okabe_ito"} and
-#' \code{"former"} palettes draw from their own anchors (eight and
-#' seven) and interpolate likewise.
+#' \code{\link[grDevices]{colorRampPalette}}. The \code{"nd_cvd"} and
+#' \code{"former"} palettes draw from their own anchors (ten and seven)
+#' and interpolate likewise.
 #'
 #' \strong{ggplot2 scales.} \code{scale_color_nd()} and
-#' \code{scale_fill_nd()} apply the \code{"nd"} palette to the
-#' \code{colour} and \code{fill} aesthetics of a \pkg{ggplot2} plot.
+#' \code{scale_fill_nd()} apply a Notre Dame palette to the \code{colour}
+#' and \code{fill} aesthetics of a \pkg{ggplot2} plot; both default to the
+#' \code{"nd"} palette and take a \code{palette} argument so the
+#' colorblind-friendly or former palettes can be used the same way (for
+#' example \code{scale_color_nd(palette = "nd_cvd")}).
 #' \code{scale_colour_nd()} is a British-spelling alias of
-#' \code{scale_color_nd()}. To use the \code{"okabe_ito"} or
-#' \code{"former"} colors in a plot, pass them to
-#' \code{\link[ggplot2]{scale_color_manual}}, for example
-#' \code{scale_color_manual(values = nd_palette(palette = "okabe_ito"))}.
+#' \code{scale_color_nd()}.
 #'
 #' @return For \code{nd_palette}, a character vector of \code{n}
 #'   hexadecimal color strings. For the \code{scale_*_nd} functions, a
 #'   \pkg{ggplot2} scale object to add to a plot.
 #'
 #' @author Ken Kelley \email{kkelley@@nd.edu}
-#'
-#' @references
-#' Okabe, M., & Ito, K. (2008). \emph{Color universal design (CUD): How
-#'   to make figures and presentations that are friendly to colorblind
-#'   people}. \url{https://jfly.uni-koeln.de/color/}
 #'
 #' @seealso \code{\link{nd_colors}} for the full color table with brand
 #'   and role labels and \code{\link{nd_color}} to pull colors from it by
@@ -484,11 +622,11 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 #' # Seven or more colors continue into the former Notre Dame colors.
 #' nd_palette(8)
 #'
+#' # The colorblind-friendly Notre Dame ordering.
+#' nd_palette(5, palette = "nd_cvd")
+#'
 #' # The seven former Notre Dame colors on their own.
 #' nd_palette(palette = "former")
-#'
-#' # An alternative palette, reversed.
-#' nd_palette(3, palette = "okabe_ito", reverse = TRUE)
 #'
 #' \donttest{
 #' # As a ggplot2 scale.
@@ -511,15 +649,16 @@ nd_palette <- function(n = NULL, palette = "nd", reverse = FALSE) {
          call. = FALSE)
   }
 
+  anchors <- switch(palette,
+    "nd"     = unname(.nd_colors),
+    "nd_cvd" = unname(.nd_cvd_colors),
+    "former" = unname(.nd_former_colors)
+  )
+
   # n = NULL returns the palette's canonical anchor set.
   if (is.null(n)) {
-    out <- switch(palette,
-      "nd"        = unname(.nd_colors),
-      "okabe_ito" = .nd_okabe_ito_colors,
-      "former"    = unname(.nd_former_colors)
-    )
-    if (reverse) out <- rev(out)
-    return(out)
+    if (reverse) anchors <- rev(anchors)
+    return(anchors)
   }
 
   # Validate n: a single positive whole number.
@@ -529,12 +668,7 @@ nd_palette <- function(n = NULL, palette = "nd", reverse = FALSE) {
   }
   n <- as.integer(n)
 
-  out <- switch(palette,
-    "nd"        = .nd_pick_fixed(unname(.nd_colors), n),
-    "okabe_ito" = .nd_pick_fixed(.nd_okabe_ito_colors, n),
-    "former"    = .nd_pick_fixed(unname(.nd_former_colors), n)
-  )
-
+  out <- .nd_pick_fixed(anchors, n)
   if (reverse) out <- rev(out)
   out
 }
@@ -554,28 +688,30 @@ nd_palette <- function(n = NULL, palette = "nd", reverse = FALSE) {
 
 #' @rdname nd_palette
 #' @export
-scale_color_nd <- function(reverse = FALSE, ...) {
+scale_color_nd <- function(palette = "nd", reverse = FALSE, ...) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) {
     stop("Package 'ggplot2' is required for scale_color_nd(). ",
          "Install it with install.packages(\"ggplot2\").", call. = FALSE)
   }
+  palette <- .nd_resolve_palette_name(palette)
   .nd_discrete_scale(
     "colour",
-    function(k) nd_palette(k, palette = "nd", reverse = reverse),
+    function(k) nd_palette(k, palette = palette, reverse = reverse),
     ...
   )
 }
 
 #' @rdname nd_palette
 #' @export
-scale_fill_nd <- function(reverse = FALSE, ...) {
+scale_fill_nd <- function(palette = "nd", reverse = FALSE, ...) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) {
     stop("Package 'ggplot2' is required for scale_fill_nd(). ",
          "Install it with install.packages(\"ggplot2\").", call. = FALSE)
   }
+  palette <- .nd_resolve_palette_name(palette)
   .nd_discrete_scale(
     "fill",
-    function(k) nd_palette(k, palette = "nd", reverse = reverse),
+    function(k) nd_palette(k, palette = palette, reverse = reverse),
     ...
   )
 }

@@ -1,3 +1,48 @@
+# NDPalette 0.2.0
+
+* The colorblind palette is now built from Notre Dame's own colors. The
+  borrowed Okabe-Ito palette has been **removed** (`palette = "okabe_ito"`
+  no longer resolves) and replaced by `palette = "nd_cvd"` (aliases
+  `"colorblind"`, `"cvd"`): a colorblind-friendly ordering of the actual
+  Notre Dame colors, derived by a greedy search that maximizes the
+  worst-case CIE-Lab Delta-E across simulated deuteranopia, protanopia,
+  and tritanopia. The ten anchors stay distinguishable for two through ten
+  categories and lead with the iconic, CVD-safe ND Blue + Bright Gold
+  pair. `nd_palettes` is now `nd`, `nd_cvd`, and `former`.
+
+* `scale_color_nd()`, `scale_fill_nd()`, and `scale_colour_nd()` gain a
+  `palette` argument, so the colorblind-friendly or former palettes apply
+  to a plot the same way as the default, e.g.
+  `scale_color_nd(palette = "nd_cvd")`.
+
+* `nd_colors` now catalogs three additional current secondary brand
+  colors from the University palette: Medium Blue (`#143865`), Dark Gold
+  (`#8c7535`), and Light Green (`#b3dac5`), reachable with `nd_color()`.
+  The full set of official colors on the University branding page is now
+  represented. `nd_colors` also gains a `description` column: a short
+  plain-language note on each color's tier and hue. It is most useful for
+  the seven former **tertiary** colors, whose keys (`cyan`, `maroon`, ...)
+  do not reveal the hue — `cyan`, for instance, is described as a bright
+  teal.
+
+* `nd_informal_tints`, a new export, supplies two informal soft-yellow
+  page/app backgrounds (`soft_yellow` `#faf3d7`, `soft_yellow_warm`
+  `#f6edc6`). These are **not** Notre Dame brand colors; they are gentle
+  alternatives to a stark white screen for HTML reports, vignettes, and
+  Shiny apps.
+
+* The R Markdown stylesheet (`nd_css()`) now uses Warm White (`#efe9d9`)
+  as the page background instead of a near-white, for a softer page.
+
+* `nd_colors` gains a `description` column: a short plain-language note on
+  each color (it names the hue of each former "tertiary" color, e.g. the
+  teal, and flags the informal backgrounds as non-brand).
+
+* New vignette *Theming a Shiny app with NDPalette*, plus two runnable
+  example apps under `inst/examples/`: `nd-shiny-app` (a palette explorer)
+  and `nd-smd-app` (the book's Standardized Mean Difference app, rebuilt on
+  the DMAR package and themed with NDPalette; running it needs DMAR).
+
 # NDPalette 0.1.0
 
 * Initial version.

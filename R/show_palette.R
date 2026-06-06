@@ -46,10 +46,11 @@
 #' show_palette(nd_palette(6), labels = FALSE)
 #'
 #' # Label the swatches with readable names instead of hex values.
-#' show_palette(nd_palette(6), labels = nd_colors$name[1:6])
+#' six <- nd_palette(6)
+#' show_palette(six, labels = nd_colors$name[match(six, nd_colors$hex)])
 #'
-#' # Any palette, not just Notre Dame.
-#' show_palette(nd_palette(5, palette = "okabe_ito"))
+#' # Any palette, not just the default: the colorblind-friendly ordering.
+#' show_palette(nd_palette(5, palette = "nd_cvd"))
 #'
 #' @export
 show_palette <- function(x = nd_palette(), labels = TRUE, border = "white") {

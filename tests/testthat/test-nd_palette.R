@@ -32,7 +32,7 @@ test_that("nd_palette() interpolates beyond the thirteen anchors", {
 test_that("nd_palette() with NULL returns the canonical anchor set", {
   expect_equal(nd_palette(), nd_palette(13))          # thirteen ND colors
   expect_equal(nd_palette(), nd_palettes$nd)
-  expect_length(nd_palette(palette = "okabe_ito"), 8L)
+  expect_length(nd_palette(palette = "nd_cvd"), 10L)  # ten colorblind colors
 })
 
 test_that("nd_palette() never emits excluded or non-brand colors", {
@@ -49,7 +49,7 @@ test_that("nd_palette() never emits excluded or non-brand colors", {
   ))
   emitted <- unlist(lapply(1:40, function(k)
     c(nd_palette(k),
-      nd_palette(k, "okabe_ito"),
+      nd_palette(k, "nd_cvd"),
       nd_palette(k, "former"))))
   expect_false(any(toupper(emitted) %in% excluded))
 })
@@ -71,9 +71,22 @@ test_that("nd_palette() accepts the ND / notre_dame aliases", {
   expect_identical(nd_palette(3, "notre_dame"), nd_palette(3, "nd"))
 })
 
-test_that("nd_palette() selects the Okabe-Ito palette", {
-  expect_equal(nd_palette(3, "okabe_ito"),
-               c("#0072B2", "#D55E00", "#009E73"))
+test_that("nd_palette() selects the colorblind-friendly ND palette", {
+  cvd <- c("#0c2340", "#d39f10", "#36deb8", "#0a843d", "#1c4f8f",
+           "#e3e361", "#1e1a13", "#456300", "#c1cddd", "#ae9142")
+  expect_equal(nd_palette(palette = "nd_cvd"), cvd)
+  expect_equal(nd_palette(3, "nd_cvd"), cvd[1:3])
+  expect_length(nd_palette(palette = "nd_cvd"), 10L)
+  # Leads with the iconic, CVD-safe ND blue + gold pair.
+  expect_equal(nd_palette(2, "nd_cvd"), c("#0c2340", "#d39f10"))
+  # Aliases resolve to nd_cvd.
+  expect_identical(nd_palette(4, "colorblind"), nd_palette(4, "nd_cvd"))
+  expect_identical(nd_palette(4, "cvd"), nd_palette(4, "nd_cvd"))
+})
+
+test_that("nd_palette() no longer offers the Okabe-Ito palette", {
+  expect_error(nd_palette(3, "okabe_ito"), "Unknown 'palette'")
+  expect_false("okabe_ito" %in% names(nd_palettes))
 })
 
 test_that("nd_palette() no longer offers the Tableau palette", {
@@ -92,9 +105,9 @@ test_that("nd_palette() validates its arguments", {
 })
 
 test_that("nd_palettes is the three fixed anchor vectors", {
-  expect_named(nd_palettes, c("nd", "okabe_ito", "former"))
+  expect_named(nd_palettes, c("nd", "nd_cvd", "former"))
   expect_length(nd_palettes$nd, 13L)
-  expect_length(nd_palettes$okabe_ito, 8L)
+  expect_length(nd_palettes$nd_cvd, 10L)
   expect_length(nd_palettes$former, 7L)
 })
 
@@ -137,7 +150,17 @@ test_that("nd_tints is the four near-white brand tints", {
 test_that("nd_tints colors are never emitted by nd_palette()", {
   emitted <- unlist(lapply(1:40, function(k)
     c(nd_palette(k),
-      nd_palette(k, "okabe_ito"),
+      nd_palette(k, "nd_cvd"),
       nd_palette(k, "former"))))
   expect_false(any(toupper(emitted) %in% toupper(unname(nd_tints))))
+})
+
+test_that("nd_informal_tints are two non-brand soft-yellow backgrounds", {
+  expect_length(nd_informal_tints, 2L)
+  expect_named(nd_informal_tints, c("soft_yellow", "soft_yellow_warm"))
+  expect_equal(unname(nd_informal_tints), c("#faf3d7", "#f6edc6"))
+  # They are backgrounds only and must never appear as data colors.
+  emitted <- unlist(lapply(1:40, function(k)
+    c(nd_palette(k), nd_palette(k, "nd_cvd"), nd_palette(k, "former"))))
+  expect_false(any(toupper(emitted) %in% toupper(unname(nd_informal_tints))))
 })

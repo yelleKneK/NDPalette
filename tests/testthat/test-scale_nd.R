@@ -13,6 +13,22 @@ test_that("scale_colour_nd() is an alias of scale_color_nd()", {
   expect_identical(scale_colour_nd, scale_color_nd)
 })
 
+test_that("the scales take a palette argument (e.g. the colorblind palette)", {
+  skip_if_not_installed("ggplot2")
+  expect_s3_class(scale_color_nd(palette = "nd_cvd"), "Scale")
+  expect_s3_class(scale_fill_nd(palette = "nd_cvd"), "Scale")
+  set.seed(113)
+  df <- data.frame(x = rnorm(30), y = rnorm(30),
+                   g = factor(rep(c("A", "B", "C"), each = 10)))
+  p <- ggplot2::ggplot(df, ggplot2::aes(x, y, color = g)) +
+    ggplot2::geom_point() +
+    scale_color_nd(palette = "nd_cvd")
+  built <- ggplot2::ggplot_build(p)
+  expect_setequal(unique(built$data[[1]]$colour), nd_palette(3, "nd_cvd"))
+  # An unknown palette is rejected at scale-construction time.
+  expect_error(scale_color_nd(palette = "bogus"), "Unknown 'palette'")
+})
+
 test_that("the nd color scale paints groups with ND colors", {
   skip_if_not_installed("ggplot2")
   set.seed(113)

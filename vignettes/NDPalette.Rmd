@@ -68,7 +68,8 @@ data colors with their names and hexadecimal values, so a color can be
 matched to its label at a glance:
 
 ```{r named-card, fig.height = 5, fig.width = 6.5}
-named <- nd_colors[nd_colors$role %in% c("primary", "secondary", "former"), ]
+pal   <- nd_palette()                            # the thirteen data colors
+named <- nd_colors[match(pal, nd_colors$hex), ]  # matched to their catalog names
 named$pos <- rev(seq_len(nrow(named)))
 
 ggplot(named, aes(x = 0, y = pos)) +
@@ -85,7 +86,7 @@ ggplot(named, aes(x = 0, y = pos)) +
 place of the hex values, by passing a character vector to `labels`:
 
 ```{r named-swatch, eval = TRUE, fig.height = 1.8, fig.width = 9}
-show_palette(nd_palette(), labels = nd_colors$name[1:13])
+show_palette(nd_palette(), labels = named$name)
 ```
 
 The raw anchors are exported as `nd_palettes` for tools and for users who
@@ -155,8 +156,8 @@ which introduce teal, maroon, and purple to keep neighboring categories
 distinct. Two of those, maroon and purple, are dark, so for a plot with
 many small or thin marks (a fine line chart, a dense scatter) it is worth
 checking that adjacent groups stay legible, and reaching for the
-colorblind-safe `"okabe_ito"` palette (below) when separation matters
-more than brand fidelity.
+colorblind-friendly `"nd_cvd"` palette (below) when separation matters
+more than leading with the most iconic brand colors.
 
 # The scales in practice
 
@@ -268,15 +269,18 @@ ggplot(ChickWeight, aes(Time, weight, color = Diet)) +
 ```
 
 A stacked bar normalized to proportions (`position = "fill"`) shows how a
-second factor divides each category, a common way to read composition:
+second factor divides each category, a common way to read composition.
+Here the passenger class composition of the `Titanic` differs sharply by
+sex (the crew was almost entirely male):
 
 ```{r stacked-fill, fig.height = 4.5}
-hair_eye <- as.data.frame(HairEyeColor)
-ggplot(hair_eye, aes(Hair, Freq, fill = Eye)) +
+titanic <- aggregate(Freq ~ Sex + Class, data = as.data.frame(Titanic),
+                     FUN = sum)
+ggplot(titanic, aes(Sex, Freq, fill = Class)) +
   geom_col(position = "fill") +
   scale_fill_nd() +
-  labs(title = "Stacked proportions", x = "hair color", y = "proportion",
-       fill = "eye color")
+  labs(title = "Stacked proportions", x = NULL, y = "proportion",
+       fill = "passenger class")
 ```
 
 # Statistical and psychometric visualization
@@ -405,14 +409,21 @@ nd_colors[nd_colors$brand == "athletics", c("name", "hex", "pms")]
 
 ## Former Notre Dame colors
 
-The seven colors past the six leading brand colors are former Notre Dame
-brand colors: historical brand colors no longer in the current brand
-guide. They are approximate, legacy colors, included here only to extend
-the categorical palette past six, and are not part of the current Notre
-Dame brand. A color such as purple appearing in this set should not be
-read as a current, primary, or signature Notre Dame color. They round
-out the default palette beyond six, and they are also available on their
-own:
+The seven colors past the six leading brand colors are the former
+*tertiary* Notre Dame colors: a historical, third-tier set no longer in
+the current brand guide. They are approximate, legacy colors, included
+here only to extend the categorical palette past six, and are not part of
+the current Notre Dame brand. A color such as purple appearing in this set
+should not be read as a current, primary, or signature Notre Dame color.
+Because a key like `cyan` does not reveal its hue, the `description` column
+of `nd_colors` names each one (cyan is a bright teal, and so on):
+
+```{r former-desc, eval = TRUE}
+nd_colors[nd_colors$role == "former", c("name", "hex", "description")]
+```
+
+They round out the default palette beyond six, and they are also available
+on their own:
 
 ```{r former-swatch, eval = TRUE, fig.height = 1.6, fig.width = 8}
 nd_palette(palette = "former")
@@ -431,21 +442,53 @@ ggplot(InsectSprays, aes(spray, count, fill = spray)) +
   theme(legend.position = "none")
 ```
 
-## Okabe-Ito (colorblind-safe)
+## Colorblind-friendly Notre Dame colors
 
-When categorical separation or colorblind safety matters more than brand
-fidelity, the eight-color Okabe-Ito palette is available:
+When categorical separation or colorblind safety matters more than leading
+with the most iconic brand colors, the `"nd_cvd"` palette reorders the
+*actual* Notre Dame colors (current and former) so that they stay
+distinguishable under the common forms of color vision deficiency, rather
+than borrowing a palette from another source. The order was derived by a
+greedy search that, at each step, adds the Notre Dame color that keeps the
+worst-case minimum CIE-Lab Delta-E as large as possible across normal
+vision and simulated deuteranopia, protanopia, and tritanopia. The ten
+anchors stay distinguishable for two through ten categories and lead with
+ND Blue and Bright Gold, the iconic and maximally CVD-safe Notre Dame pair.
 
-```{r okabe-swatch, eval = TRUE, fig.height = 1.6, fig.width = 8}
-show_palette(nd_palette(palette = "okabe_ito"))
+```{r cvd-swatch, eval = TRUE, fig.height = 1.6, fig.width = 8}
+show_palette(nd_palette(palette = "nd_cvd"))
 ```
 
-```{r okabe-plot, fig.height = 4.5}
+The `scale_*_nd()` scales take it through their `palette` argument, so it
+drops into a plot the same way as the default:
+
+```{r cvd-plot, fig.height = 4.5}
 ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
   geom_point(size = 2.5) +
-  scale_color_manual(values = nd_palette(palette = "okabe_ito")) +
-  labs(title = "Okabe-Ito (colorblind-safe)", x = "sepal length",
+  scale_color_nd(palette = "nd_cvd") +
+  labs(title = "Colorblind-friendly Notre Dame colors", x = "sepal length",
        y = "petal length", color = "species")
+```
+
+To see why the ordering is safe, the rows below show the first eight
+`"nd_cvd"` colors as they appear to normal vision and as simulated for the
+three dichromacies with the `colorspace` package. The colors stay
+separated across all four rows:
+
+```{r cvd-sim, eval = requireNamespace("colorspace", quietly = TRUE), fig.height = 3.2, fig.width = 8}
+cvd8 <- nd_palette(8, palette = "nd_cvd")
+rows <- list("normal vision" = cvd8,
+             deuteranopia     = colorspace::deutan(cvd8),
+             protanopia       = colorspace::protan(cvd8),
+             tritanopia       = colorspace::tritan(cvd8))
+op <- par(mfrow = c(4, 1), mar = c(0.3, 6.5, 0.3, 0.3))
+for (nm in names(rows)) {
+  plot(NA, xlim = c(0, 8), ylim = c(0, 1), axes = FALSE, xlab = "", ylab = "",
+       xaxs = "i", yaxs = "i")
+  rect(0:7, 0, 1:8, 1, col = rows[[nm]], border = "white")
+  mtext(nm, side = 2, las = 1, line = 0.5, cex = 0.85)
+}
+par(op)
 ```
 
 # Brand tints, backgrounds, and sequential ramps
@@ -480,6 +523,27 @@ ggplot(mtcars, aes(wt, mpg)) +
     panel.background = element_rect(fill = nd_tints[["warm_white"]],
                                     color = NA),
     plot.background  = element_rect(fill = nd_tints[["warm_white"]],
+                                    color = NA)
+  )
+```
+
+Two informal soft-yellow backgrounds are also provided, as
+`nd_informal_tints`. These are **not** Notre Dame brand colors; they are
+gentle, warm alternatives to a stark white screen for HTML reports,
+vignettes, and Shiny apps, offered alongside the official Warm Whites:
+
+```{r informal-tints, eval = TRUE}
+nd_informal_tints
+```
+
+```{r soft-yellow-bg, fig.height = 4.5}
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(color = nd_palette(1), size = 2.5) +
+  labs(title = "An informal soft-yellow background", x = "weight", y = "mpg") +
+  theme(
+    panel.background = element_rect(fill = nd_informal_tints[["soft_yellow"]],
+                                    color = NA),
+    plot.background  = element_rect(fill = nd_informal_tints[["soft_yellow"]],
                                     color = NA)
   )
 ```

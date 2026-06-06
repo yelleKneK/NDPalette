@@ -9,23 +9,24 @@
 \usage{
 nd_palette(n = NULL, palette = "nd", reverse = FALSE)
 
-scale_color_nd(reverse = FALSE, ...)
+scale_color_nd(palette = "nd", reverse = FALSE, ...)
 
-scale_fill_nd(reverse = FALSE, ...)
+scale_fill_nd(palette = "nd", reverse = FALSE, ...)
 
-scale_colour_nd(reverse = FALSE, ...)
+scale_colour_nd(palette = "nd", reverse = FALSE, ...)
 }
 \arguments{
 \item{n}{Number of colors to return. A single positive integer. When
 \code{NULL} (the default), the palette's canonical anchor set is
-returned: the thirteen Notre Dame colors for \code{"nd"}, the eight
-Okabe-Ito colors for \code{"okabe_ito"}, and the seven former
+returned: the thirteen Notre Dame colors for \code{"nd"}, the ten
+colorblind-friendly colors for \code{"nd_cvd"}, and the seven former
 colors for \code{"former"}.}
 
 \item{palette}{Character string naming the palette. One of
-\code{"nd"} (the default), \code{"okabe_ito"}, or \code{"former"}.
-The aliases \code{"ND"} and \code{"notre_dame"} are accepted for
-\code{"nd"}.}
+\code{"nd"} (the default), \code{"nd_cvd"}, or \code{"former"}. The
+aliases \code{"ND"} and \code{"notre_dame"} are accepted for
+\code{"nd"}, and \code{"colorblind"} and \code{"cvd"} for
+\code{"nd_cvd"}.}
 
 \item{reverse}{Logical. If \code{TRUE}, the returned colors (or the
 scale's color order) are reversed. Defaults to \code{FALSE}.}
@@ -70,23 +71,37 @@ be returned: the warm whites and the lighter sky-blue tints (exported
 separately as \code{\link{nd_tints}}). Among the sky blues only the
 darkest is admissible.
 
+\strong{The colorblind-friendly palette.} The \code{"nd_cvd"} palette
+is the actual Notre Dame colors (current and former) reordered for
+people with color vision deficiency, rather than a palette borrowed
+from elsewhere. The order was derived by a greedy search that, at each
+step, adds the Notre Dame color keeping the worst-case minimum CIE-Lab
+Delta-E as large as possible across normal vision and simulated
+deuteranopia, protanopia, and tritanopia. The ten anchors hold a
+worst-case Delta-E of about 13 across all four conditions, so two
+through ten categories stay distinguishable for the common forms of
+color vision deficiency. It leads with ND Blue and Bright Gold, the
+iconic and maximally CVD-safe Notre Dame pair. Beyond ten colors the
+palette interpolates, and interpolated colors are not guaranteed to be
+colorblind-safe.
+
 \strong{Ordering and interpolation.} The colors are ordered so that a
 palette of a few categories uses crisp, well-separated hues, with new
 hues (teal, maroon, purple) introduced early as the count grows. A
 request for \code{n} colors returns the first \code{n} anchors; when
 \code{n} exceeds the available anchors the set is interpolated with
-\code{\link[grDevices]{colorRampPalette}}. The \code{"okabe_ito"} and
-\code{"former"} palettes draw from their own anchors (eight and
-seven) and interpolate likewise.
+\code{\link[grDevices]{colorRampPalette}}. The \code{"nd_cvd"} and
+\code{"former"} palettes draw from their own anchors (ten and seven)
+and interpolate likewise.
 
 \strong{ggplot2 scales.} \code{scale_color_nd()} and
-\code{scale_fill_nd()} apply the \code{"nd"} palette to the
-\code{colour} and \code{fill} aesthetics of a \pkg{ggplot2} plot.
+\code{scale_fill_nd()} apply a Notre Dame palette to the \code{colour}
+and \code{fill} aesthetics of a \pkg{ggplot2} plot; both default to the
+\code{"nd"} palette and take a \code{palette} argument so the
+colorblind-friendly or former palettes can be used the same way (for
+example \code{scale_color_nd(palette = "nd_cvd")}).
 \code{scale_colour_nd()} is a British-spelling alias of
-\code{scale_color_nd()}. To use the \code{"okabe_ito"} or
-\code{"former"} colors in a plot, pass them to
-\code{\link[ggplot2]{scale_color_manual}}, for example
-\code{scale_color_manual(values = nd_palette(palette = "okabe_ito"))}.
+\code{scale_color_nd()}.
 }
 \examples{
 # Two groups: Notre Dame navy and bright gold.
@@ -98,11 +113,11 @@ nd_palette(6)
 # Seven or more colors continue into the former Notre Dame colors.
 nd_palette(8)
 
+# The colorblind-friendly Notre Dame ordering.
+nd_palette(5, palette = "nd_cvd")
+
 # The seven former Notre Dame colors on their own.
 nd_palette(palette = "former")
-
-# An alternative palette, reversed.
-nd_palette(3, palette = "okabe_ito", reverse = TRUE)
 
 \donttest{
 # As a ggplot2 scale.
@@ -116,11 +131,6 @@ ggplot(df, aes(x, y, color = g)) +
   scale_color_nd()
 }
 
-}
-\references{
-Okabe, M., & Ito, K. (2008). \emph{Color universal design (CUD): How
-  to make figures and presentations that are friendly to colorblind
-  people}. \url{https://jfly.uni-koeln.de/color/}
 }
 \seealso{
 \code{\link{nd_colors}} for the full color table with brand

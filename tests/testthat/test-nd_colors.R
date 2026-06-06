@@ -1,8 +1,9 @@
 test_that("nd_colors is a well-formed reference table", {
   expect_s3_class(nd_colors, "data.frame")
   expect_named(nd_colors,
-               c("name", "key", "hex", "brand", "role", "white_safe", "pms"))
-  expect_equal(nrow(nd_colors), 22L)
+               c("name", "key", "hex", "brand", "role", "white_safe", "pms",
+                 "description"))
+  expect_equal(nrow(nd_colors), 27L)
   expect_type(nd_colors$name, "character")
   expect_type(nd_colors$key, "character")
   expect_type(nd_colors$hex, "character")
@@ -10,6 +11,18 @@ test_that("nd_colors is a well-formed reference table", {
   expect_type(nd_colors$role, "character")
   expect_type(nd_colors$white_safe, "logical")
   expect_type(nd_colors$pms, "character")
+  expect_type(nd_colors$description, "character")
+})
+
+test_that("nd_colors describes the former tertiary colors (e.g. teal)", {
+  former <- nd_colors[nd_colors$role == "former", ]
+  expect_equal(nrow(former), 7L)
+  expect_false(any(is.na(former$description)))
+  expect_match(former$description, "[Ff]ormer tertiary", all = TRUE)
+  # The teal (cyan) names its underlying hue.
+  expect_match(nd_colors$description[nd_colors$key == "cyan"], "teal")
+  # Every catalog row has a description.
+  expect_false(any(is.na(nd_colors$description)))
 })
 
 test_that("nd_colors keys and names are unique", {
@@ -18,9 +31,10 @@ test_that("nd_colors keys and names are unique", {
 })
 
 test_that("nd_colors uses a fixed brand and role vocabulary", {
-  expect_true(all(nd_colors$brand %in% c("university", "athletics")))
+  expect_true(all(nd_colors$brand %in% c("university", "athletics", "none")))
   expect_true(all(nd_colors$role %in%
-                    c("primary", "secondary", "former", "tint", "neutral")))
+                    c("primary", "secondary", "former", "tint",
+                      "informal", "neutral")))
 })
 
 test_that("nd_colors non-NA hex values are valid six-digit hex", {
@@ -28,14 +42,36 @@ test_that("nd_colors non-NA hex values are valid six-digit hex", {
   expect_true(all(grepl("^#[0-9A-Fa-f]{6}$", hx)))
 })
 
-test_that("nd_colors University data colors are the nd palette anchors", {
-  is_data <- nd_colors$brand == "university" &
-    nd_colors$role %in% c("primary", "secondary", "former")
-  expect_equal(nd_colors$hex[is_data], nd_palettes$nd)
-  expect_equal(nd_colors$hex[is_data], nd_palette(13))
-  # The thirteen data colors are exactly the white-safe University rows.
-  expect_equal(nd_colors$hex[nd_colors$brand == "university" &
-                               nd_colors$white_safe], nd_palettes$nd)
+test_that("the nd palette anchors are catalogued as white-safe ND colors", {
+  # Every one of the thirteen data colors is a white-safe University row
+  # in the catalog (the catalog also holds extra official colors that are
+  # not part of the curated data palette, so this is a subset relation).
+  m <- match(nd_palettes$nd, nd_colors$hex)
+  expect_false(anyNA(m))
+  expect_true(all(nd_colors$brand[m] == "university"))
+  expect_true(all(nd_colors$white_safe[m]))
+  expect_true(all(nd_colors$role[m] %in% c("primary", "secondary", "former")))
+})
+
+test_that("nd_colors catalogs the three extra official secondary colors", {
+  for (k in c("medium_blue", "dark_gold", "light_green")) {
+    row <- nd_colors[nd_colors$key == k, ]
+    expect_equal(nrow(row), 1L)
+    expect_equal(row$brand, "university")
+    expect_equal(row$role, "secondary")
+    expect_true(row$white_safe)
+  }
+  expect_equal(nd_color("medium_blue"), "#143865")
+  expect_equal(nd_color("dark_gold"),   "#8c7535")
+  expect_equal(nd_color("light_green"), "#b3dac5")
+})
+
+test_that("nd_colors catalogs the informal soft-yellow backgrounds", {
+  inf <- nd_colors[nd_colors$role == "informal", ]
+  expect_equal(inf$key, c("soft_yellow", "soft_yellow_warm"))
+  expect_equal(inf$hex, unname(nd_informal_tints))
+  expect_true(all(inf$brand == "none"))      # not Notre Dame brand colors
+  expect_true(all(!inf$white_safe))          # backgrounds, not data colors
 })
 
 test_that("nd_colors marks only ND Blue and Metallic Gold as primary", {

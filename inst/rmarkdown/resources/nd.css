@@ -11,7 +11,11 @@
   --nd-light-warm-white: #f8f4ec;
   --nd-medium-sky-blue:  #e1e8f2;
   --nd-light-sky-blue:   #edf2f9;
-  --nd-background:       #f8f4ec;
+  /* Page background: Warm White, a soft non-white brand tint that is
+     easier on the eyes than a stark white screen. For a gentler still
+     soft-yellow background (not a Notre Dame brand color), override
+     --nd-background with NDPalette::nd_informal_tints[["soft_yellow"]]. */
+  --nd-background:       #efe9d9;
 }
 
 body {

@@ -12,15 +12,22 @@ A data frame with one row per color and the columns:
     example \code{"navy"}. Unique across the table.}
   \item{hex}{Hexadecimal color string, or \code{NA} for a color
     specified only as a Pantone ink (Metallic Dome Gold).}
-  \item{brand}{\code{"university"} or \code{"athletics"}.}
+  \item{brand}{\code{"university"}, \code{"athletics"}, or \code{"none"}
+    (the informal backgrounds).}
   \item{role}{Role within the brand system: \code{"primary"},
-    \code{"secondary"}, \code{"former"}, \code{"tint"}, or
-    \code{"neutral"}.}
+    \code{"secondary"}, \code{"former"}, \code{"tint"},
+    \code{"informal"}, or \code{"neutral"}.}
   \item{white_safe}{\code{TRUE} if the color reads as a data color on a
-    white background, \code{FALSE} for the near-white tints and white,
-    \code{NA} when there is no hex to assess.}
+    white background, \code{FALSE} for the near-white tints, the
+    informal backgrounds, and white, \code{NA} when there is no hex to
+    assess.}
   \item{pms}{Pantone reference where the brand guidance documents one,
     otherwise \code{NA}.}
+  \item{description}{A short plain-language note on the color: its tier
+    and its hue. The seven \code{"former"} rows are the former tertiary
+    Notre Dame colors (for example Cyan, a bright teal), so their
+    descriptions name the underlying hue, which is otherwise hard to
+    guess from a key like \code{"cyan"} or a hex value.}
 }
 }
 \usage{
@@ -32,23 +39,28 @@ approximates, each labeled with the brand system it belongs to
 (University or Athletics) and its role within that system. Where
 \code{\link{nd_palette}} is a curated, white-safe data palette,
 \code{nd_colors} is the full catalog: it lists every color the package
-knows about, including the near-white tints and the Athletics colors,
-so a color can be found by name and its role understood at a glance.
+knows about, including the near-white tints, the informal soft-yellow
+backgrounds, and the Athletics colors, so a color can be found by name
+and its role understood at a glance.
 }
 \details{
-The University data colors (rows whose \code{role} is \code{"primary"},
-\code{"secondary"}, or \code{"former"}) are exactly the thirteen anchors
-of the \code{"nd"} palette, in the same order; the four \code{"tint"}
-rows are the colors of \code{\link{nd_tints}}. The five Athletics rows
-are reference only: the Athletics system shares Notre Dame Blue with the
-University, pairs it with a warmer Standard Dome Gold and a metallic
-gold that has no sanctioned digital value, and uses an Irish Green one
-Pantone step from the University green. They are not wired into
-\code{nd_palette()} or the \code{scale_*_nd()} scales.
+The \code{role} column takes the values \code{"primary"},
+\code{"secondary"}, \code{"former"}, \code{"tint"}, \code{"informal"},
+and \code{"neutral"}. The \code{"informal"} rows (the soft yellows of
+\code{\link{nd_informal_tints}}) are \strong{not} Notre Dame brand
+colors; they have \code{brand = "none"} and are catalogued only as
+convenient non-white backgrounds. The five Athletics rows are reference
+only and are not wired into \code{nd_palette()} or the
+\code{scale_*_nd()} scales.
 
 
-The hex values approximate the University's published brand colors and
-are not an official color specification. \code{nd_colors} is provided so
+The seven \code{"former"} colors are the former \emph{tertiary} Notre
+Dame colors: an extended, third-tier set (teal, maroon, purple, two
+olives, a pale yellow, and a near-black) that is no longer in the
+current brand guide. They are kept to widen the categorical palette past
+the six leading brand colors; the \code{description} column names each
+one's hue. The hex values approximate the University's published brand
+colors and are not an official color specification. \code{nd_colors} is provided so
 users can look colors up by role and brand; for plotting, reach for
 \code{\link{nd_palette}} and the \code{scale_*_nd()} scales, which return
 only white-safe colors in a curated order.

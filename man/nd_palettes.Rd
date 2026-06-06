@@ -6,7 +6,7 @@
 \title{Notre Dame color palettes}
 \format{
 A named list of three character vectors of hexadecimal color
-  strings, of lengths 13 (\code{nd}), 8 (\code{okabe_ito}), and 7
+  strings, of lengths 13 (\code{nd}), 10 (\code{nd_cvd}), and 7
   (\code{former}).
 }
 \usage{
@@ -14,20 +14,23 @@ nd_palettes
 }
 \description{
 The fixed anchor palettes that back \code{\link{nd_palette}}: the
-thirteen-color Notre Dame data palette (\code{nd}), the eight-color
-Okabe-Ito colorblind-safe palette (\code{okabe_ito}), and the seven
-former Notre Dame brand colors (\code{former}). This object is
-exported so other tools (for example \pkg{paletteer}) and users who
-want the raw hexadecimal anchors have a stable object to read.
+thirteen-color Notre Dame data palette (\code{nd}), the ten-color
+colorblind-friendly Notre Dame ordering (\code{nd_cvd}), and the seven
+former Notre Dame brand colors (\code{former}). This object is exported
+so other tools (for example \pkg{paletteer}) and users who want the raw
+hexadecimal anchors have a stable object to read.
 }
 \details{
 The \code{former} entry holds historical Notre Dame brand colors that
 are no longer in the current brand guide. They make up colors seven
 through thirteen of the \code{nd} palette and are also selectable on
-their own with \code{nd_palette(palette = "former")}.
+their own with \code{nd_palette(palette = "former")}. The \code{nd_cvd}
+entry is a colorblind-friendly reordering of the actual Notre Dame
+colors (see \code{\link{nd_palette}}).
 }
 \examples{
 nd_palettes$nd
+nd_palettes$nd_cvd
 nd_palettes$former
 
 }

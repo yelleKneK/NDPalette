@@ -68,7 +68,7 @@ Each color has a readable name, too. Passing a character vector to the
 values (`nd_colors` is the full table of names, hex values, and roles):
 
 ``` r
-show_palette(nd_palette(), labels = nd_colors$name[1:13])
+show_palette(nd_palette(), labels = nd_colors$name[match(nd_palette(), nd_colors$hex)])
 ```
 
 <img src="man/figures/README-full-named-1.png" width="100%" />
@@ -110,12 +110,19 @@ nd_palette(8)
 #> [8] "#4c1c2a"
 ```
 
-A colorblind-safe `"okabe_ito"` palette is also available:
+A colorblind-friendly ordering of the *actual* Notre Dame colors is
+available as `"nd_cvd"`, arranged so the colors stay distinguishable
+under simulated deuteranopia, protanopia, and tritanopia. It leads with
+the iconic, CVD-safe ND Blue and Bright Gold:
 
 ``` r
-nd_palette(5, palette = "okabe_ito")
-#> [1] "#0072B2" "#D55E00" "#009E73" "#CC79A7" "#E69F00"
+nd_palette(5, palette = "nd_cvd")
+#> [1] "#0c2340" "#d39f10" "#36deb8" "#0a843d" "#1c4f8f"
 ```
+
+The `scale_*_nd()` scales take a `palette` argument, so the
+colorblind-friendly palette drops into a plot just like the default,
+with `scale_color_nd(palette = "nd_cvd")`.
 
 The fixed anchors are exported as `nd_palettes` for tools (for example
 [paletteer](https://emilhvitfeldt.github.io/paletteer/)) and for users
@@ -157,8 +164,10 @@ curves that gives each item one of the well-separated brand colors. Run
 ## Finding a color by name
 
 Every color the package knows about is cataloged in `nd_colors`, a data
-frame that labels each color with its brand (University or Athletics)
-and its role (primary, secondary, former, tint, or neutral).
+frame that labels each color with its brand (University, Athletics, or
+none) and its role (primary, secondary, former, tint, informal, or
+neutral). It now includes every official color on the University
+branding page, among them Medium Blue, Dark Gold, and Light Green.
 `nd_color()` pulls hex values out of that table by name or by role,
 which is handier than a palette name when you want one or two specific
 colors:
@@ -182,50 +191,60 @@ the scales.
 nd_colors
 #>                  name                key     hex      brand      role
 #> 1             ND Blue               navy #0c2340 university   primary
-#> 2         Bright Gold        bright_gold #d39f10 university secondary
-#> 3               Green              green #0a843d university secondary
+#> 2    ND Metallic Gold      metallic_gold #ae9142 university   primary
+#> 3         Medium Blue        medium_blue #143865 university secondary
 #> 4         Bright Blue        bright_blue #1c4f8f university secondary
-#> 5       Metallic Gold      metallic_gold #ae9142 university   primary
-#> 6       Dark Sky Blue      dark_sky_blue #c1cddd university secondary
-#> 7                Cyan               cyan #36deb8 university    former
-#> 8              Maroon             maroon #4c1c2a university    former
-#> 9              Purple             purple #342551 university    former
-#> 10        Light Olive        light_olive #a8a600 university    former
-#> 11         Dark Olive         dark_olive #456300 university    former
-#> 12        Pale Yellow        pale_yellow #e3e361 university    former
-#> 13              Black              black #1e1a13 university    former
-#> 14         Warm White         warm_white #efe9d9 university      tint
-#> 15   Light Warm White   light_warm_white #f8f4ec university      tint
-#> 16    Medium Sky Blue    medium_sky_blue #e1e8f2 university      tint
-#> 17     Light Sky Blue     light_sky_blue #edf2f9 university      tint
-#> 18    Notre Dame Blue     athletics_blue #0c2340  athletics   primary
-#> 19 Standard Dome Gold          dome_gold #c99700  athletics   primary
-#> 20 Metallic Dome Gold metallic_dome_gold    <NA>  athletics   primary
-#> 21        Irish Green        irish_green #00843d  athletics secondary
-#> 22              White    athletics_white #ffffff  athletics   neutral
-#>    white_safe  pms
-#> 1        TRUE  289
-#> 2        TRUE <NA>
-#> 3        TRUE  347
-#> 4        TRUE <NA>
-#> 5        TRUE  871
-#> 6        TRUE <NA>
-#> 7        TRUE <NA>
-#> 8        TRUE <NA>
-#> 9        TRUE <NA>
-#> 10       TRUE <NA>
-#> 11       TRUE <NA>
-#> 12       TRUE <NA>
-#> 13       TRUE <NA>
-#> 14      FALSE <NA>
-#> 15      FALSE <NA>
-#> 16      FALSE <NA>
-#> 17      FALSE <NA>
-#> 18       TRUE  289
-#> 19       TRUE  117
-#> 20         NA 8642
-#> 21       TRUE  348
-#> 22      FALSE <NA>
+#> 5           Dark Gold          dark_gold #8c7535 university secondary
+#> 6         Bright Gold        bright_gold #d39f10 university secondary
+#> 7               Green              green #0a843d university secondary
+#> 8         Light Green        light_green #b3dac5 university secondary
+#> 9       Dark Sky Blue      dark_sky_blue #c1cddd university secondary
+#> 10         Warm White         warm_white #efe9d9 university      tint
+#> 11   Light Warm White   light_warm_white #f8f4ec university      tint
+#> 12    Medium Sky Blue    medium_sky_blue #e1e8f2 university      tint
+#> 13     Light Sky Blue     light_sky_blue #edf2f9 university      tint
+#> 14               Cyan               cyan #36deb8 university    former
+#> 15             Maroon             maroon #4c1c2a university    former
+#> 16             Purple             purple #342551 university    former
+#> 17        Light Olive        light_olive #a8a600 university    former
+#> 18         Dark Olive         dark_olive #456300 university    former
+#> 19        Pale Yellow        pale_yellow #e3e361 university    former
+#> 20              Black              black #1e1a13 university    former
+#> 21        Soft Yellow        soft_yellow #faf3d7       none  informal
+#> 22 Soft Yellow (warm)   soft_yellow_warm #f6edc6       none  informal
+#> 23    Notre Dame Blue     athletics_blue #0c2340  athletics   primary
+#> 24 Standard Dome Gold          dome_gold #c99700  athletics   primary
+#> 25 Metallic Dome Gold metallic_dome_gold    <NA>  athletics   primary
+#> 26        Irish Green        irish_green #00843d  athletics secondary
+#> 27              White    athletics_white #ffffff  athletics   neutral
+#>    white_safe   pms
+#> 1        TRUE   289
+#> 2        TRUE 10127
+#> 3        TRUE  2154
+#> 4        TRUE  2945
+#> 5        TRUE  4495
+#> 6        TRUE   117
+#> 7        TRUE   347
+#> 8        TRUE  2246
+#> 9        TRUE  5376
+#> 10      FALSE  4545
+#> 11      FALSE  9064
+#> 12      FALSE   650
+#> 13      FALSE   656
+#> 14       TRUE  <NA>
+#> 15       TRUE  <NA>
+#> 16       TRUE  <NA>
+#> 17       TRUE  <NA>
+#> 18       TRUE  <NA>
+#> 19       TRUE  <NA>
+#> 20       TRUE  <NA>
+#> 21      FALSE  <NA>
+#> 22      FALSE  <NA>
+#> 23       TRUE   289
+#> 24       TRUE   117
+#> 25         NA  8642
+#> 26       TRUE   348
+#> 27      FALSE  <NA>
 ```
 
 ## Former Notre Dame colors
@@ -265,6 +284,18 @@ show_palette(ramp)
 ```
 
 <img src="man/figures/README-tints-1.png" width="100%" />
+
+Two informal soft-yellow backgrounds are also provided as
+`nd_informal_tints`. These are **not** Notre Dame brand colors; they are
+gentle alternatives to a stark white screen for HTML reports, vignettes,
+and Shiny apps (`vignette("NDPalette-shiny")` uses one as a page
+background):
+
+``` r
+nd_informal_tints
+#>      soft_yellow soft_yellow_warm 
+#>        "#faf3d7"        "#f6edc6"
+```
 
 ## Color choices
 

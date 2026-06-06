@@ -21,6 +21,12 @@ test_that("nd_css() colors come from nd_colors() (single source of truth)", {
   expect_true(grepl(nd_tints[["light_warm_white"]], css, fixed = TRUE))
 })
 
+test_that("nd_css() uses Warm White as the soft non-white page background", {
+  css <- nd_css()
+  expect_true(grepl(paste0("--nd-background:       ", nd_tints[["warm_white"]]),
+                    css, fixed = TRUE))
+})
+
 test_that("nd_css() never emits the stale, pre-correction colors", {
   css <- nd_css()
   for (stale in c("#011344", "#a7931d", "#c29800", "#e2e260", "#1e1913")) {

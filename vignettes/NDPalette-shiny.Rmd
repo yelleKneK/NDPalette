@@ -1,0 +1,249 @@
+---
+title: "Theming a Shiny app with NDPalette"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Theming a Shiny app with NDPalette}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.align = "center",
+  fig.width = 7,
+  fig.height = 4.5,
+  dpi = 96,
+  out.width = "100%"
+)
+library(NDPalette)
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+if (has_ggplot2) {
+  library(ggplot2)
+  theme_set(theme_minimal(base_size = 12))
+}
+knitr::opts_chunk$set(eval = has_ggplot2)
+```
+
+`NDPalette` carries the same Notre Dame colors through every layer of an
+interactive report, so a Shiny app's page chrome, its prose, and its
+figures all read as one brand palette. This vignette builds a small,
+complete app, explains the three pieces that do the theming, and closes
+with a showcase of every color the package provides, with notes on what
+each is for. It is an independent project, not affiliated with or endorsed
+by the University.
+
+A Shiny app themed with `NDPalette` rests on three pieces:
+
+1. a **`bslib` theme** whose Bootstrap colors are pulled from the palette
+   with `nd_color()`, so buttons, links, and headers are brand-colored;
+2. the **`scale_*_nd()` scales**, so every figure is painted from the same
+   palette; and
+3. a **soft, non-white background** from `nd_tints` or `nd_informal_tints`,
+   so the page is easy on the eyes.
+
+# A complete example app
+
+The app below is shipped with the package. Run it with:
+
+```{r run, eval = FALSE}
+shiny::runApp(system.file("examples", "nd-shiny-app", package = "NDPalette"))
+```
+
+Its full source (`inst/examples/nd-shiny-app/app.R`):
+
+```r
+library(shiny)
+library(ggplot2)
+library(NDPalette)
+
+# A bslib Bootstrap theme colored from the Notre Dame palette. The page
+# background is the informal soft yellow (a gentle alternative to white;
+# not a Notre Dame brand color); text and accents are brand colors.
+nd_theme <- bslib::bs_theme(
+  version   = 5,
+  bg        = nd_informal_tints[["soft_yellow"]],
+  fg        = nd_color("navy"),
+  primary   = nd_color("navy"),
+  secondary = nd_color("bright_gold")
+)
+
+ui <- bslib::page_sidebar(
+  theme = nd_theme,
+  title = "NDPalette — Notre Dame colors for Shiny",
+  sidebar = bslib::sidebar(
+    selectInput("palette", "Palette",
+                c("Notre Dame (nd)"              = "nd",
+                  "Colorblind-friendly (nd_cvd)" = "nd_cvd",
+                  "Former colors (former)"       = "former")),
+    sliderInput("n", "Number of groups", min = 2, max = 10, value = 5),
+    checkboxInput("reverse", "Reverse color order", FALSE)
+  ),
+  bslib::card(
+    bslib::card_header("Swatches"),
+    plotOutput("swatch", height = "110px")
+  ),
+  bslib::card(
+    bslib::card_header("A grouped figure painted with scale_color_nd()"),
+    plotOutput("plot", height = "360px")
+  ),
+  bslib::card(
+    bslib::card_header("Color reference (nd_colors)"),
+    tableOutput("table")
+  )
+)
+
+server <- function(input, output, session) {
+  cols <- reactive(
+    nd_palette(input$n, palette = input$palette, reverse = input$reverse)
+  )
+  output$swatch <- renderPlot(show_palette(cols()))
+  output$plot <- renderPlot({
+    set.seed(113)
+    groups <- factor(LETTERS[seq_len(input$n)])
+    df <- data.frame(x = rnorm(input$n * 40), y = rnorm(input$n * 40),
+                     group = rep(groups, each = 40))
+    ggplot(df, aes(x, y, color = group)) +
+      geom_point(size = 2, alpha = 0.85) +
+      scale_color_nd(palette = input$palette, reverse = input$reverse) +
+      theme_minimal(base_size = 13) +
+      labs(x = NULL, y = NULL, color = NULL)
+  })
+  output$table <- renderTable(
+    nd_colors[, c("name", "key", "hex", "role", "description")]
+  )
+}
+
+shinyApp(ui, server)
+```
+
+# How the theming works
+
+## A brand-colored `bslib` theme
+
+`bslib::bs_theme()` accepts colors for the Bootstrap roles. Pulling them
+from `nd_color()` ties the page chrome to the palette: navy foreground and
+primary, bright gold secondary, on a soft background.
+
+```{r theme-code, eval = FALSE}
+nd_theme <- bslib::bs_theme(
+  version   = 5,
+  bg        = nd_informal_tints[["soft_yellow"]],  # soft, non-white page
+  fg        = nd_color("navy"),
+  primary   = nd_color("navy"),
+  secondary = nd_color("bright_gold")
+)
+```
+
+For a more reserved page, use one of the official Warm Whites instead of
+the informal soft yellow, for example `bg = nd_tints[["warm_white"]]`.
+
+## Brand-colored figures
+
+Inside `renderPlot()`, the `scale_*_nd()` scales paint the figure from the
+same palette the page uses. They take a `palette` argument, so the app's
+palette selector can switch a plot between the default Notre Dame colors
+and the colorblind-friendly ordering:
+
+```{r fig-demo, fig.height = 4}
+set.seed(113)
+df <- data.frame(x = rnorm(120), y = rnorm(120),
+                 group = factor(rep(LETTERS[1:3], length.out = 120)))
+ggplot(df, aes(x, y, color = group)) +
+  geom_point(size = 2, alpha = 0.85) +
+  scale_color_nd(palette = "nd_cvd") +
+  labs(color = NULL)
+```
+
+## Reusing the R Markdown stylesheet
+
+For a Shiny app that leans on plain HTML rather than Bootstrap components,
+the package's R Markdown stylesheet can be included directly, which also
+sets the soft Warm White page background:
+
+```{r includecss, eval = FALSE}
+ui <- fluidPage(
+  shiny::includeCSS(nd_css_path()),
+  titlePanel("My Notre Dame app")
+  # ...
+)
+```
+
+# All the colors, with details
+
+The app's palette selector exposes the three palettes; the catalog behind
+them is shown here in full, with a note on what each group is for.
+
+## The default Notre Dame palette (`"nd"`)
+
+Thirteen data colors: six leading brand colors that read clearly on white,
+then seven former Notre Dame colors to extend the set past six. This is the
+palette `scale_*_nd()` uses by default.
+
+```{r nd, eval = TRUE, fig.height = 1.8, fig.width = 9}
+pal   <- nd_palette()
+named <- nd_colors[match(pal, nd_colors$hex), ]
+show_palette(pal, labels = named$name)
+```
+
+## The colorblind-friendly ordering (`"nd_cvd"`)
+
+The same Notre Dame colors, reordered so the first several stay
+distinguishable under simulated deuteranopia, protanopia, and tritanopia.
+Ten anchors, leading with the iconic, CVD-safe ND Blue and Bright Gold.
+Reach for it with `scale_color_nd(palette = "nd_cvd")` when colorblind
+safety matters more than leading with the most iconic colors.
+
+```{r cvd, eval = TRUE, fig.height = 1.8, fig.width = 9}
+show_palette(nd_palette(palette = "nd_cvd"))
+```
+
+## The former Notre Dame colors (`"former"`)
+
+Seven historical brand colors, no longer in the current brand guide, kept
+to widen the categorical palette. They are approximate, legacy colors and
+should not be read as current Notre Dame colors.
+
+```{r former, eval = TRUE, fig.height = 1.6, fig.width = 8}
+show_palette(nd_palette(palette = "former"))
+```
+
+## Near-white brand tints and informal backgrounds
+
+`nd_tints` holds the four official near-white Notre Dame tints, for page or
+panel backgrounds, fills, and the light end of a sequential ramp. They are
+too light to read as data colors and are never returned by `nd_palette()`.
+
+```{r tints, eval = TRUE}
+nd_tints
+```
+
+`nd_informal_tints` holds two soft-yellow backgrounds. These are **not**
+Notre Dame brand colors; they are gentle, warm alternatives to a stark
+white screen (the example app uses `soft_yellow` as its page background).
+
+```{r informal, eval = TRUE}
+nd_informal_tints
+```
+
+## The full color catalog
+
+`nd_colors` is the complete reference: every color the package knows about,
+labeled with its brand (University, Athletics, or none for the informal
+backgrounds) and its role. `nd_color()` pulls any of them out by name or by
+role.
+
+```{r catalog, eval = TRUE}
+nd_colors
+```
+
+```{r by-name, eval = TRUE}
+# The two current primaries, and a former color, by name.
+nd_color("navy", "metallic_gold", "maroon")
+
+# A whole role group.
+nd_color(role = "tint")
+```

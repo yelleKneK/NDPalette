@@ -15,10 +15,10 @@ both.}
 
 \item{role}{Optional character vector of roles to keep: any of
 \code{"primary"}, \code{"secondary"}, \code{"former"}, \code{"tint"},
-and \code{"neutral"}.}
+\code{"informal"}, and \code{"neutral"}.}
 
 \item{brand}{Optional character vector of brands to keep:
-\code{"university"} and/or \code{"athletics"}.}
+\code{"university"}, \code{"athletics"}, and/or \code{"none"}.}
 }
 \value{
 An unnamed character vector of hexadecimal color strings.

@@ -76,7 +76,7 @@ Each color has a readable name, too. Passing a character vector to the
 values (`nd_colors` is the full table of names, hex values, and roles):
 
 ```{r full-named, fig.height = 1.7, fig.width = 9}
-show_palette(nd_palette(), labels = nd_colors$name[1:13])
+show_palette(nd_palette(), labels = nd_colors$name[match(nd_palette(), nd_colors$hex)])
 ```
 
 ## Usage
@@ -111,11 +111,18 @@ colors, interpolating beyond the thirteen anchors:
 nd_palette(8)
 ```
 
-A colorblind-safe `"okabe_ito"` palette is also available:
+A colorblind-friendly ordering of the *actual* Notre Dame colors is
+available as `"nd_cvd"`, arranged so the colors stay distinguishable under
+simulated deuteranopia, protanopia, and tritanopia. It leads with the
+iconic, CVD-safe ND Blue and Bright Gold:
 
 ```{r}
-nd_palette(5, palette = "okabe_ito")
+nd_palette(5, palette = "nd_cvd")
 ```
+
+The `scale_*_nd()` scales take a `palette` argument, so the
+colorblind-friendly palette drops into a plot just like the default, with
+`scale_color_nd(palette = "nd_cvd")`.
 
 The fixed anchors are exported as `nd_palettes` for tools (for example
 [paletteer](https://emilhvitfeldt.github.io/paletteer/)) and for users
@@ -153,8 +160,10 @@ curves that gives each item one of the well-separated brand colors. Run
 ## Finding a color by name
 
 Every color the package knows about is cataloged in `nd_colors`, a data
-frame that labels each color with its brand (University or Athletics) and
-its role (primary, secondary, former, tint, or neutral). `nd_color()`
+frame that labels each color with its brand (University, Athletics, or
+none) and its role (primary, secondary, former, tint, informal, or
+neutral). It now includes every official color on the University branding
+page, among them Medium Blue, Dark Gold, and Light Green. `nd_color()`
 pulls hex values out of that table by name or by role, which is handier
 than a palette name when you want one or two specific colors:
 
@@ -203,6 +212,16 @@ nd_tints
 ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
                                       nd_palette(1)))(7)
 show_palette(ramp)
+```
+
+Two informal soft-yellow backgrounds are also provided as
+`nd_informal_tints`. These are **not** Notre Dame brand colors; they are
+gentle alternatives to a stark white screen for HTML reports, vignettes,
+and Shiny apps (`vignette("NDPalette-shiny")` uses one as a page
+background):
+
+```{r}
+nd_informal_tints
 ```
 
 ## Color choices
