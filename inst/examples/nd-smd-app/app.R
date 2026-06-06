@@ -4,13 +4,14 @@
 # DMAR::smd() and DMAR::ci_smd(); the figures are painted with the
 # scale_*_nd() colors (solid Notre Dame navy and gold).
 #
-# Requires the DMAR package in addition to NDPalette, shiny, bslib, and
-# ggplot2. Run with:
+# Requires the DMAR and shinyWidgets packages in addition to NDPalette,
+# shiny, bslib, and ggplot2. Run with:
 #   shiny::runApp(system.file("examples", "nd-smd-app", package = "NDPalette"))
 library(shiny)
 library(ggplot2)
 library(DMAR)
 library(NDPalette)
+library(shinyWidgets)   # sliderTextInput, for labeled confidence-level stops
 
 nd_theme <- bslib::bs_theme(
   version   = 5,
@@ -33,20 +34,25 @@ ui <- bslib::page_sidebar(
     numericInput("n.2", "Sample size for group 2", min = 2, value = 30, step = 1),
     radioButtons("ub", "Estimator",
                  c("Common" = FALSE, "Unbiased" = TRUE)),
-    sliderInput("cl", "Confidence level", min = 0.80, max = 0.99,
-                value = 0.95, step = 0.01)
+    # Confidence level restricted to the values one would actually use;
+    # grid = TRUE marks 80, 85, 90, 95, and 99 clearly on the slider.
+    shinyWidgets::sliderTextInput(
+      "cl", "Confidence level",
+      choices = c("80%", "85%", "90%", "95%", "99%"),
+      selected = "95%", grid = TRUE)
   ),
   bslib::layout_columns(
     col_widths = c(4, 4, 4),
-    bslib::value_box("Std. mean difference (d)", textOutput("d_box"),
-                     theme = "primary"),
+    bslib::value_box(
+      HTML("Standardized Mean Difference <span style='white-space:nowrap'>(<i>d</i>)</span>"),
+      textOutput("d_box"), theme = "primary"),
     bslib::value_box("Lower limit", textOutput("lo_box"), theme = "secondary"),
     bslib::value_box("Upper limit", textOutput("hi_box"), theme = "secondary")
   ),
   bslib::layout_columns(
     col_widths = c(7, 5),
     bslib::card(
-      bslib::card_header("The two distributions (solid Notre Dame navy and gold)"),
+      bslib::card_header("The two distributions (assumed normal)"),
       plotOutput("dmar_plot", height = "320px")
     ),
     bslib::card(
@@ -71,7 +77,8 @@ server <- function(input, output, session) {
   res <- reactive({
     m1 <- as.numeric(input$Mean.1); m2 <- as.numeric(input$Mean.2)
     s1 <- as.numeric(input$s.1);    s2 <- as.numeric(input$s.2)
-    n1 <- input$n.1; n2 <- input$n.2; cl <- input$cl
+    n1 <- input$n.1; n2 <- input$n.2
+    cl <- as.numeric(sub("%", "", input$cl)) / 100   # "95%" -> 0.95
     validate(
       need(isTRUE(n1 > 1) && isTRUE(n2 > 1), "Sample sizes must exceed 1."),
       need(isTRUE(s1 > 0) && isTRUE(s2 > 0), "Standard deviations must be positive."),
@@ -111,7 +118,11 @@ server <- function(input, output, session) {
       scale_color_nd() + scale_fill_nd() +
       guides(fill = "none",
              color = guide_legend(override.aes = list(linewidth = 3))) +
-      labs(subtitle = sprintf("Standardized mean difference  d = %.3f", v$d),
+      labs(subtitle = bquote("Standardized mean difference:" ~ italic(d) ~ "=" ~
+                               .(sprintf("%.3f", v$d))),
+           caption = paste0("Each curve is a normal distribution implied by that ",
+                            "group's mean and SD\n(theoretical, not the empirical ",
+                            "data)."),
            x = "outcome", y = "density", color = NULL) +
       theme_minimal(base_size = 14) +
       theme(legend.position = "top",
@@ -134,9 +145,11 @@ server <- function(input, output, session) {
       geom_point(aes(x = v$d, y = 1), color = nd_color("bright_gold"),
                  size = 5) +
       scale_y_continuous(limits = c(0.7, 1.5), breaks = NULL) +
-      labs(x = "standardized mean difference (d)", y = NULL,
-           subtitle = sprintf("d = %.3f,  %g%% CI [%.3f, %.3f]",
-                              v$d, round(v$cl * 100), v$lo, v$hi)) +
+      labs(x = expression(paste("standardized mean difference (", italic(d), ")")),
+           y = NULL,
+           subtitle = bquote(italic(d) ~ "=" ~ .(sprintf("%.3f", v$d)) * "," ~
+                               .(sprintf("%g%% CI [%.3f, %.3f]",
+                                         round(v$cl * 100), v$lo, v$hi)))) +
       theme_minimal(base_size = 13) +
       theme(plot.background = element_rect(fill = "white", color = NA))
   })
