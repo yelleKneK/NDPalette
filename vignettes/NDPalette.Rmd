@@ -336,6 +336,18 @@ ggplot(chick, aes(Diet, weight, color = Diet)) +
   theme(legend.position = "none")
 ```
 
+Bend a bar chart into polar coordinates for a striking radial chart, still
+painted straight from the palette:
+
+```{r polar, fig.height = 4.6, fig.width = 5}
+ggplot(diamonds, aes(cut, fill = cut)) +
+  geom_bar(width = 1, color = "white") +
+  scale_fill_nd() +
+  coord_polar() +
+  labs(title = "A radial bar chart", x = NULL, y = NULL, fill = "cut") +
+  theme_minimal(base_size = 12)
+```
+
 # Base R graphics
 
 The palettes are plain hex strings, so they drop into base graphics too. The
