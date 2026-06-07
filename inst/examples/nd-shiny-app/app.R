@@ -1,8 +1,10 @@
-# A small Shiny app themed with NDPalette.
+# A Shiny palette explorer themed with NDPalette.
 #
 # It colors the page chrome from the Notre Dame palette with a bslib theme,
-# uses a soft non-white background, and paints the figure with the
-# scale_*_nd() scales, so the page and its plot share one brand palette.
+# lets you switch among three page backgrounds (plain white, the informal
+# soft white, and the informal soft yellow), paints the figure with the
+# scale_*_nd() scales, and shows the exact theme code with a copy button and
+# a show/hide toggle. A download button saves the current palette as a CSV.
 #
 # Run it with:
 #   shiny::runApp(system.file("examples", "nd-shiny-app", package = "NDPalette"))
@@ -11,37 +13,80 @@ library(shiny)
 library(ggplot2)
 library(NDPalette)
 
-# A bslib Bootstrap theme colored from the Notre Dame palette. The page
-# background is the informal soft yellow (a gentle alternative to white;
-# not a Notre Dame brand color); text and accents are brand colors.
-nd_theme <- bslib::bs_theme(
-  version   = 5,
-  bg        = nd_informal_tints[["soft_yellow"]],
-  fg        = nd_color("navy"),
-  primary   = nd_color("navy"),
-  secondary = nd_color("bright_gold")
+# Three page backgrounds to choose from: plain white, and the two softest
+# informal tints (which are NOT Notre Dame brand colors -- gentle
+# alternatives to a stark white screen).
+bg_choices <- c(
+  "White"       = "#ffffff",
+  "Soft white"  = unname(nd_informal_tints[["soft_white"]]),
+  "Soft yellow" = unname(nd_informal_tints[["soft_yellow_light"]])
 )
 
+# A bslib theme with the chosen background; text and accents stay brand
+# colors, so only the page background changes between choices.
+nd_theme <- function(bg) {
+  bslib::bs_theme(
+    version   = 5,
+    bg        = bg,
+    fg        = nd_color("navy"),
+    primary   = nd_color("navy"),
+    secondary = nd_color("bright_gold")
+  )
+}
+
+# The theme code as text, for the copy-the-code panel.
+theme_code <- function(bg_name, bg) {
+  paste(
+    "bslib::bs_theme(",
+    "  version   = 5,",
+    sprintf('  bg        = "%s",   # %s', bg, bg_name),
+    '  fg        = nd_color("navy"),',
+    '  primary   = nd_color("navy"),',
+    '  secondary = nd_color("bright_gold")',
+    ")",
+    sep = "\n"
+  )
+}
+
 ui <- bslib::page_sidebar(
-  theme = nd_theme,
-  title = "NDPalette — Notre Dame colors for Shiny",
+  theme = nd_theme(bg_choices[["Soft white"]]),
+  title = "NDPalette — a Notre Dame palette explorer",
   sidebar = bslib::sidebar(
+    radioButtons("bg", "Page background", names(bg_choices),
+                 selected = "Soft white"),
     selectInput("palette", "Palette",
                 c("Notre Dame (nd)"              = "nd",
                   "Colorblind-friendly (nd_cvd)" = "nd_cvd",
                   "Former colors (former)"       = "former")),
     sliderInput("n", "Number of groups", min = 2, max = 10, value = 5),
     checkboxInput("reverse", "Reverse color order", FALSE),
-    helpText("The swatches, the figure, and the page chrome all draw",
-             "from one Notre Dame palette.")
+    checkboxInput("show_code", "Show theme code", FALSE),    # the hide option
+    downloadButton("dl", "Download palette (CSV)", class = "btn-sm")
   ),
   bslib::card(
     bslib::card_header("Swatches"),
     plotOutput("swatch", height = "110px")
   ),
+  # The theme code, shown only when "Show theme code" is checked, with a
+  # button that copies it to the clipboard.
+  conditionalPanel(
+    condition = "input.show_code",
+    bslib::card(
+      bslib::card_header(
+        "Theme code",
+        tags$button(
+          "Copy", class = "btn btn-sm btn-primary float-end",
+          onclick = paste0(
+            "navigator.clipboard.writeText(",
+            "document.getElementById('themecode').innerText)")
+        )
+      ),
+      verbatimTextOutput("themecode")
+    )
+  ),
   bslib::card(
     bslib::card_header("A grouped figure painted with scale_color_nd()"),
-    plotOutput("plot", height = "360px")
+    plotOutput("plot", height = "340px")
   ),
   bslib::card(
     bslib::card_header("Color reference (nd_colors)"),
@@ -50,22 +95,22 @@ ui <- bslib::page_sidebar(
 )
 
 server <- function(input, output, session) {
+  # Switch the live theme when the background choice changes.
+  observeEvent(input$bg, {
+    session$setCurrentTheme(nd_theme(bg_choices[[input$bg]]))
+  })
+
   cols <- reactive(
     nd_palette(input$n, palette = input$palette, reverse = input$reverse)
   )
 
-  # Base-graphics swatch strip via show_palette().
   output$swatch <- renderPlot(show_palette(cols()))
 
-  # A ggplot2 figure colored with the matching scale.
   output$plot <- renderPlot({
     set.seed(113)
     groups <- factor(LETTERS[seq_len(input$n)])
-    df <- data.frame(
-      x     = rnorm(input$n * 40),
-      y     = rnorm(input$n * 40),
-      group = rep(groups, each = 40)
-    )
+    df <- data.frame(x = rnorm(input$n * 40), y = rnorm(input$n * 40),
+                     group = rep(groups, each = 40))
     ggplot(df, aes(x, y, color = group)) +
       geom_point(size = 2, alpha = 0.85) +
       scale_color_nd(palette = input$palette, reverse = input$reverse) +
@@ -73,10 +118,18 @@ server <- function(input, output, session) {
       labs(x = NULL, y = NULL, color = NULL)
   })
 
-  # The catalog of every color the package knows about, including the
-  # plain-language description (which names the hue of each former color).
+  output$themecode <- renderText(theme_code(input$bg, bg_choices[[input$bg]]))
+
   output$table <- renderTable(
     nd_colors[, c("name", "key", "hex", "role", "description")]
+  )
+
+  output$dl <- downloadHandler(
+    filename = function() sprintf("nd_palette_%s_%d.csv", input$palette, input$n),
+    content  = function(file) {
+      utils::write.csv(data.frame(position = seq_along(cols()), hex = cols()),
+                       file, row.names = FALSE)
+    }
   )
 }
 

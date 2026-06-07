@@ -80,14 +80,17 @@
   light_sky_blue   = "#edf2f9"   # Light Sky Blue
 )
 
-# Two informal soft-yellow tints. These are NOT University of Notre Dame
-# brand colors. They are gentle, warm page/app backgrounds for use where a
-# stark white screen is undesirable (HTML reports, vignettes, Shiny apps),
-# offered alongside the official Warm Whites. Exported as
+# Four informal tints. These are NOT University of Notre Dame brand colors.
+# They are gentle, warm page/app backgrounds for use where a stark white
+# screen is undesirable (HTML reports, vignettes, Shiny apps), offered
+# alongside the official Warm Whites. The set runs from a barely-there soft
+# warm white through progressively warmer soft yellows. Exported as
 # `nd_informal_tints` and labelled role = "informal" in `nd_colors`.
 .nd_informal_tints_colors <- c(
-  soft_yellow      = "#faf3d7",  # soft yellow (informal, non-brand)
-  soft_yellow_warm = "#f6edc6"   # warmer soft yellow (informal, non-brand)
+  soft_white        = "#faf7f1",  # even softer warm white (informal, non-brand)
+  soft_yellow_light = "#fdf9e6",  # light, soft warm yellow (informal, non-brand)
+  soft_yellow       = "#faf3d7",  # soft yellow (informal, non-brand)
+  soft_yellow_warm  = "#f6edc6"   # warmer soft yellow (informal, non-brand)
 )
 
 # Colorblind-friendly ordering of the actual Notre Dame colors. Rather
@@ -201,18 +204,20 @@ nd_palettes <- list(
 #' @export
 nd_tints <- .nd_tints_colors
 
-#' Informal soft-yellow backgrounds (not Notre Dame brand colors)
+#' Informal soft backgrounds (not Notre Dame brand colors)
 #'
-#' Two soft, warm yellow tints for use as gentle page or app backgrounds
-#' where a stark white screen is undesirable, for example HTML reports,
-#' vignettes, and Shiny apps. \strong{These are not University of Notre
-#' Dame brand colors}; they are informal companions to the official Warm
-#' Whites in \code{\link{nd_tints}}. Use them only as backgrounds, never as
-#' data colors, and do not present them as Notre Dame colors.
+#' Four soft, warm tints for use as gentle page or app backgrounds where a
+#' stark white screen is undesirable, for example HTML reports, vignettes,
+#' and Shiny apps. \strong{These are not University of Notre Dame brand
+#' colors}; they are informal companions to the official Warm Whites in
+#' \code{\link{nd_tints}}. Use them only as backgrounds, never as data
+#' colors, and do not present them as Notre Dame colors.
 #'
-#' @format A named character vector of two hexadecimal color strings:
-#'   \code{soft_yellow} (\code{#faf3d7}) and \code{soft_yellow_warm}
-#'   (\code{#f6edc6}, a warmer variant).
+#' @format A named character vector of four hexadecimal color strings, from
+#'   the softest, nearly-white warm tint to the warmest soft yellow:
+#'   \code{soft_white} (\code{#faf7f1}), \code{soft_yellow_light}
+#'   (\code{#fdf9e6}), \code{soft_yellow} (\code{#faf3d7}), and
+#'   \code{soft_yellow_warm} (\code{#f6edc6}).
 #'
 #' @seealso \code{\link{nd_tints}} for the official near-white brand
 #'   tints, and \code{\link{nd_css}} for the R Markdown stylesheet whose
@@ -354,7 +359,11 @@ nd_colors <- rbind(
                 "Former secondary Notre Dame color. A soft chartreuse yellow."),
   .nd_color_row("Black", "black", "#1e1a13", "university", "former", TRUE, NA,
                 "Former secondary Notre Dame color. A warm near-black."),
-  # Informal soft-yellow backgrounds (NOT Notre Dame brand colors).
+  # Informal soft backgrounds (NOT Notre Dame brand colors), softest first.
+  .nd_color_row("Soft White", "soft_white", "#faf7f1", "none", "informal", FALSE, NA,
+                "Informal background (not an ND brand color). An even softer warm white."),
+  .nd_color_row("Soft Yellow (light)", "soft_yellow_light", "#fdf9e6", "none", "informal", FALSE, NA,
+                "Informal background (not an ND brand color). A light, soft warm yellow."),
   .nd_color_row("Soft Yellow", "soft_yellow", "#faf3d7", "none", "informal", FALSE, NA,
                 "Informal background (not an ND brand color). A gentle soft yellow."),
   .nd_color_row("Soft Yellow (warm)", "soft_yellow_warm", "#f6edc6", "none", "informal", FALSE, NA,

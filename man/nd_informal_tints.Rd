@@ -3,22 +3,24 @@
 \docType{data}
 \name{nd_informal_tints}
 \alias{nd_informal_tints}
-\title{Informal soft-yellow backgrounds (not Notre Dame brand colors)}
+\title{Informal soft backgrounds (not Notre Dame brand colors)}
 \format{
-A named character vector of two hexadecimal color strings:
-  \code{soft_yellow} (\code{#faf3d7}) and \code{soft_yellow_warm}
-  (\code{#f6edc6}, a warmer variant).
+A named character vector of four hexadecimal color strings, from
+  the softest, nearly-white warm tint to the warmest soft yellow:
+  \code{soft_white} (\code{#faf7f1}), \code{soft_yellow_light}
+  (\code{#fdf9e6}), \code{soft_yellow} (\code{#faf3d7}), and
+  \code{soft_yellow_warm} (\code{#f6edc6}).
 }
 \usage{
 nd_informal_tints
 }
 \description{
-Two soft, warm yellow tints for use as gentle page or app backgrounds
-where a stark white screen is undesirable, for example HTML reports,
-vignettes, and Shiny apps. \strong{These are not University of Notre
-Dame brand colors}; they are informal companions to the official Warm
-Whites in \code{\link{nd_tints}}. Use them only as backgrounds, never as
-data colors, and do not present them as Notre Dame colors.
+Four soft, warm tints for use as gentle page or app backgrounds where a
+stark white screen is undesirable, for example HTML reports, vignettes,
+and Shiny apps. \strong{These are not University of Notre Dame brand
+colors}; they are informal companions to the official Warm Whites in
+\code{\link{nd_tints}}. Use them only as backgrounds, never as data
+colors, and do not present them as Notre Dame colors.
 }
 \examples{
 nd_informal_tints

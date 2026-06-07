@@ -3,7 +3,7 @@ test_that("nd_colors is a well-formed reference table", {
   expect_named(nd_colors,
                c("name", "key", "hex", "brand", "role", "white_safe", "pms",
                  "description"))
-  expect_equal(nrow(nd_colors), 27L)
+  expect_equal(nrow(nd_colors), 29L)
   expect_type(nd_colors$name, "character")
   expect_type(nd_colors$key, "character")
   expect_type(nd_colors$hex, "character")
@@ -71,9 +71,10 @@ test_that("nd_colors catalogs the three extra official secondary colors", {
   expect_equal(nd_color("light_green"), "#b3dac5")
 })
 
-test_that("nd_colors catalogs the informal soft-yellow backgrounds", {
+test_that("nd_colors catalogs the four informal soft backgrounds", {
   inf <- nd_colors[nd_colors$role == "informal", ]
-  expect_equal(inf$key, c("soft_yellow", "soft_yellow_warm"))
+  expect_equal(inf$key, c("soft_white", "soft_yellow_light", "soft_yellow",
+                          "soft_yellow_warm"))
   expect_equal(inf$hex, unname(nd_informal_tints))
   expect_true(all(inf$brand == "none"))      # not Notre Dame brand colors
   expect_true(all(!inf$white_safe))          # backgrounds, not data colors

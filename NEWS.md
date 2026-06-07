@@ -1,4 +1,12 @@
-# NDPalette 0.2.0
+# NDPalette 1.0.0
+
+* First stable release.
+
+* `nd_informal_tints` now holds four informal soft backgrounds (still
+  \strong{not} Notre Dame brand colors), from the softest to the warmest:
+  `soft_white` (`#faf7f1`, an even softer warm white), `soft_yellow_light`
+  (`#fdf9e6`, a light soft yellow), `soft_yellow` (`#faf3d7`), and
+  `soft_yellow_warm` (`#f6edc6`).
 
 * The colorblind palette is now built from Notre Dame's own colors. The
   borrowed Okabe-Ito palette has been **removed** (`palette = "okabe_ito"`

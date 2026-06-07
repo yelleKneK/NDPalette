@@ -155,10 +155,13 @@ test_that("nd_tints colors are never emitted by nd_palette()", {
   expect_false(any(toupper(emitted) %in% toupper(unname(nd_tints))))
 })
 
-test_that("nd_informal_tints are two non-brand soft-yellow backgrounds", {
-  expect_length(nd_informal_tints, 2L)
-  expect_named(nd_informal_tints, c("soft_yellow", "soft_yellow_warm"))
-  expect_equal(unname(nd_informal_tints), c("#faf3d7", "#f6edc6"))
+test_that("nd_informal_tints are four non-brand soft backgrounds", {
+  expect_length(nd_informal_tints, 4L)
+  expect_named(nd_informal_tints,
+               c("soft_white", "soft_yellow_light", "soft_yellow",
+                 "soft_yellow_warm"))
+  expect_equal(unname(nd_informal_tints),
+               c("#faf7f1", "#fdf9e6", "#faf3d7", "#f6edc6"))
   # They are backgrounds only and must never appear as data colors.
   emitted <- unlist(lapply(1:40, function(k)
     c(nd_palette(k), nd_palette(k, "nd_cvd"), nd_palette(k, "former"))))

@@ -57,8 +57,8 @@ library(NDPalette)
 # Quick start: every workflow, the easy way
 
 The point of `NDPalette` is that you should not have to choose colors by
-hand. In each workflow you add **one** thing and the Notre Dame colors are
-applied for you. Everything after this section is only for when you want
+hand. In each workflow you add **one** thing and `NDPalette` applies the
+colors for you. Everything after this section is only for when you want
 more control: a set number of colors, a specific brand color by name, or
 mixing in a color from outside the palette.
 
@@ -323,6 +323,19 @@ ggplot(titanic, aes(Sex, Freq, fill = Class)) +
        fill = "passenger class")
 ```
 
+A lollipop chart --- a tidy alternative to bars --- colors the stems and heads
+from the palette with `scale_color_nd()`:
+
+```{r lollipop, fig.height = 4.5}
+chick <- aggregate(weight ~ Diet, data = ChickWeight, FUN = mean)
+ggplot(chick, aes(Diet, weight, color = Diet)) +
+  geom_segment(aes(xend = Diet, yend = 0), linewidth = 1.5) +
+  geom_point(size = 6) +
+  scale_color_nd() +
+  labs(title = "A lollipop chart", x = "diet", y = "mean weight (g)") +
+  theme(legend.position = "none")
+```
+
 # Base R graphics
 
 The palettes are plain hex strings, so they drop into base graphics too. The
@@ -352,6 +365,16 @@ surface; `image()` is the base R counterpart of a filled `ggplot2` raster:
 ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
                                       nd_palette(1)))(20)
 image(volcano, col = ramp, axes = FALSE, main = "A sequential brand ramp")
+```
+
+A soft informal tint works as a base R page background through `par(bg = ...)`,
+the base counterpart of setting `plot.background` in `ggplot2`:
+
+```{r base-bg, eval = TRUE, fig.height = 4}
+op <- par(bg = nd_informal_tints[["soft_white"]])    # soft, non-white page
+plot(mpg ~ wt, data = mtcars, pch = 19, col = nd_palette(1),
+     main = "A soft-white page, base R", xlab = "weight", ylab = "mpg")
+par(op)                                              # restore
 ```
 
 # Statistical and psychometric visualization
@@ -641,23 +664,32 @@ ggplot(mtcars, aes(wt, mpg)) +
   )
 ```
 
-Two informal soft-yellow backgrounds are also provided, as
-`nd_informal_tints`. These are **not** Notre Dame brand colors; they are
-gentle, warm alternatives to a stark white screen for HTML reports,
-vignettes, and Shiny apps, offered alongside the official Warm Whites:
+Four informal soft backgrounds are also provided, as `nd_informal_tints`,
+running from a barely-there soft warm white to a warmer soft yellow. These
+are **not** Notre Dame brand colors; they are gentle alternatives to a stark
+white screen for HTML reports, vignettes, and Shiny apps, offered alongside
+the official Warm Whites:
 
 ```{r informal-tints, eval = TRUE}
 nd_informal_tints
 ```
 
-```{r soft-yellow-bg, fig.height = 4.5}
+```{r informal-swatch, eval = TRUE, fig.height = 1.5, fig.width = 9}
+show_palette(nd_informal_tints, labels = names(nd_informal_tints),
+             border = "grey80")
+```
+
+Set one on both `panel.background` and `plot.background` for a soft page
+behind a plot --- here the new, even softer `soft_white`:
+
+```{r soft-bg, fig.height = 4.5}
 ggplot(mtcars, aes(wt, mpg)) +
   geom_point(color = nd_palette(1), size = 2.5) +
-  labs(title = "An informal soft-yellow background", x = "weight", y = "mpg") +
+  labs(title = "An informal soft-white background", x = "weight", y = "mpg") +
   theme(
-    panel.background = element_rect(fill = nd_informal_tints[["soft_yellow"]],
+    panel.background = element_rect(fill = nd_informal_tints[["soft_white"]],
                                     color = NA),
-    plot.background  = element_rect(fill = nd_informal_tints[["soft_yellow"]],
+    plot.background  = element_rect(fill = nd_informal_tints[["soft_white"]],
                                     color = NA)
   )
 ```
@@ -676,6 +708,27 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
   geom_raster() +
   scale_fill_gradientn(colors = ramp) +
   labs(title = "A sequential brand ramp", x = "waiting", y = "eruptions")
+```
+
+For a **diverging** quantity --- a correlation that runs from negative to
+positive, say --- a ramp anchored at the two Notre Dame primaries (navy and
+gold) with a soft tint in the middle reads cleanly in both directions:
+
+```{r diverging-ramp, eval = TRUE, fig.height = 1.6, fig.width = 9}
+diverging <- grDevices::colorRampPalette(
+  c(nd_color("navy"), nd_tints[["light_warm_white"]], nd_color("bright_gold")))(11)
+show_palette(diverging)
+```
+
+```{r diverging-plot, fig.height = 4.4, fig.width = 5.4}
+set.seed(1)
+m <- cor(matrix(rnorm(8 * 60), ncol = 8))      # an 8-variable correlation matrix
+dfm <- as.data.frame(as.table(m)); names(dfm) <- c("row", "col", "r")
+ggplot(dfm, aes(col, row, fill = r)) +
+  geom_tile(color = "white") +
+  scale_fill_gradientn(colors = diverging, limits = c(-1, 1)) +
+  coord_equal() +
+  labs(title = "A diverging navy-to-gold ramp", x = NULL, y = NULL, fill = "r")
 ```
 
 # Theming R Markdown reports
