@@ -58,7 +58,7 @@ and Metallic Gold are the University's two current primaries and the
 other four are secondary brand colors; \code{\link{nd_colors}} carries
 the brand and role labels for the full set. Because six
 categories are often too few, the palette then extends through seven
-former Notre Dame brand colors (cyan, maroon, purple, light olive,
+former Notre Dame brand colors (teal, maroon, purple, light olive,
 dark olive, pale yellow, and a near-black): historical brand colors,
 no longer in the current brand guide, kept to widen the set of
 distinguishable categories. They are also available on their own as
@@ -81,13 +81,13 @@ deuteranopia, protanopia, and tritanopia. The ten anchors hold a
 worst-case Delta-E of about 13 across all four conditions, so two
 through ten categories stay distinguishable for the common forms of
 color vision deficiency. It leads with ND Blue and Bright Gold, the
-iconic and maximally CVD-safe Notre Dame pair. Beyond ten colors the
+Notre Dame pair furthest apart under simulation. Beyond ten colors the
 palette interpolates, and interpolated colors are not guaranteed to be
 colorblind-safe.
 
 \strong{Ordering and interpolation.} The colors are ordered so that a
-palette of a few categories uses crisp, well-separated hues, with new
-hues (teal, maroon, purple) introduced early as the count grows. A
+palette of a few categories uses well-separated hues, with new hues
+(teal, maroon, purple) introduced early as the count grows. A
 request for \code{n} colors returns the first \code{n} anchors; when
 \code{n} exceeds the available anchors the set is interpolated with
 \code{\link[grDevices]{colorRampPalette}}. The \code{"nd_cvd"} and

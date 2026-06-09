@@ -113,7 +113,7 @@ nd_palette(8)
 A colorblind-friendly ordering of the *actual* Notre Dame colors is
 available as `"nd_cvd"`, arranged so the colors stay distinguishable
 under simulated deuteranopia, protanopia, and tritanopia. It leads with
-the iconic, CVD-safe ND Blue and Bright Gold:
+the CVD-safe ND Blue and Bright Gold:
 
 ``` r
 nd_palette(5, palette = "nd_cvd")
@@ -189,34 +189,36 @@ the scales.
 
 ``` r
 nd_colors
-#>                  name                key     hex      brand      role
-#> 1             ND Blue               navy #0c2340 university   primary
-#> 2    ND Metallic Gold      metallic_gold #ae9142 university   primary
-#> 3         Medium Blue        medium_blue #143865 university secondary
-#> 4         Bright Blue        bright_blue #1c4f8f university secondary
-#> 5           Dark Gold          dark_gold #8c7535 university secondary
-#> 6         Bright Gold        bright_gold #d39f10 university secondary
-#> 7               Green              green #0a843d university secondary
-#> 8         Light Green        light_green #b3dac5 university secondary
-#> 9       Dark Sky Blue      dark_sky_blue #c1cddd university secondary
-#> 10         Warm White         warm_white #efe9d9 university      tint
-#> 11   Light Warm White   light_warm_white #f8f4ec university      tint
-#> 12    Medium Sky Blue    medium_sky_blue #e1e8f2 university      tint
-#> 13     Light Sky Blue     light_sky_blue #edf2f9 university      tint
-#> 14               Cyan               cyan #36deb8 university    former
-#> 15             Maroon             maroon #4c1c2a university    former
-#> 16             Purple             purple #342551 university    former
-#> 17        Light Olive        light_olive #a8a600 university    former
-#> 18         Dark Olive         dark_olive #456300 university    former
-#> 19        Pale Yellow        pale_yellow #e3e361 university    former
-#> 20              Black              black #1e1a13 university    former
-#> 21        Soft Yellow        soft_yellow #faf3d7       none  informal
-#> 22 Soft Yellow (warm)   soft_yellow_warm #f6edc6       none  informal
-#> 23    Notre Dame Blue     athletics_blue #0c2340  athletics   primary
-#> 24 Standard Dome Gold          dome_gold #c99700  athletics   primary
-#> 25 Metallic Dome Gold metallic_dome_gold    <NA>  athletics   primary
-#> 26        Irish Green        irish_green #00843d  athletics secondary
-#> 27              White    athletics_white #ffffff  athletics   neutral
+#>                   name                key     hex      brand      role
+#> 1              ND Blue               navy #0c2340 university   primary
+#> 2     ND Metallic Gold      metallic_gold #ae9142 university   primary
+#> 3          Medium Blue        medium_blue #143865 university secondary
+#> 4          Bright Blue        bright_blue #1c4f8f university secondary
+#> 5            Dark Gold          dark_gold #8c7535 university secondary
+#> 6          Bright Gold        bright_gold #d39f10 university secondary
+#> 7                Green              green #0a843d university secondary
+#> 8          Light Green        light_green #b3dac5 university secondary
+#> 9        Dark Sky Blue      dark_sky_blue #c1cddd university secondary
+#> 10          Warm White         warm_white #efe9d9 university      tint
+#> 11    Light Warm White   light_warm_white #f8f4ec university      tint
+#> 12     Medium Sky Blue    medium_sky_blue #e1e8f2 university      tint
+#> 13      Light Sky Blue     light_sky_blue #edf2f9 university      tint
+#> 14                Teal               teal #36deb8 university    former
+#> 15              Maroon             maroon #4c1c2a university    former
+#> 16              Purple             purple #342551 university    former
+#> 17         Light Olive        light_olive #a8a600 university    former
+#> 18          Dark Olive         dark_olive #456300 university    former
+#> 19         Pale Yellow        pale_yellow #e3e361 university    former
+#> 20               Black              black #1e1a13 university    former
+#> 21          Soft White         soft_white #faf7f1       none  informal
+#> 22 Soft Yellow (light)  soft_yellow_light #fdf9e6       none  informal
+#> 23         Soft Yellow        soft_yellow #faf3d7       none  informal
+#> 24  Soft Yellow (warm)   soft_yellow_warm #f6edc6       none  informal
+#> 25     Notre Dame Blue     athletics_blue #0c2340  athletics   primary
+#> 26  Standard Dome Gold          dome_gold #c99700  athletics   primary
+#> 27  Metallic Dome Gold metallic_dome_gold    <NA>  athletics   primary
+#> 28         Irish Green        irish_green #00843d  athletics secondary
+#> 29               White    athletics_white #ffffff  athletics   neutral
 #>    white_safe   pms
 #> 1        TRUE   289
 #> 2        TRUE 10127
@@ -240,11 +242,43 @@ nd_colors
 #> 20       TRUE  <NA>
 #> 21      FALSE  <NA>
 #> 22      FALSE  <NA>
-#> 23       TRUE   289
-#> 24       TRUE   117
-#> 25         NA  8642
-#> 26       TRUE   348
-#> 27      FALSE  <NA>
+#> 23      FALSE  <NA>
+#> 24      FALSE  <NA>
+#> 25       TRUE   289
+#> 26       TRUE   117
+#> 27         NA  8642
+#> 28       TRUE   348
+#> 29      FALSE  <NA>
+#>                                                                                            description
+#> 1                                                              Primary. The signature Notre Dame Blue.
+#> 2                                                               Primary. The metallic Notre Dame Gold.
+#> 3                                              Secondary. A deep blue between ND Blue and Bright Blue.
+#> 4                                                                        Secondary. A bright mid blue.
+#> 5                                                                     Secondary. A muted, darker gold.
+#> 6                                    Secondary. A saturated gold; the anchor gold of the data palette.
+#> 7                                                                     Secondary. The Notre Dame green.
+#> 8                                                                       Secondary. A pale, soft green.
+#> 9                                      Secondary. The one sky blue dark enough to use as a data color.
+#> 10                                                 Near-white tint. A warm cream for page backgrounds.
+#> 11                                                              Near-white tint. A lighter warm cream.
+#> 12                                                                       Near-white tint. A pale blue.
+#> 13                                                            Near-white tint. The lightest pale blue.
+#> 14                                                   Former secondary Notre Dame color. A bright teal.
+#> 15                               Former secondary Notre Dame color. A deep maroon (dark brownish red).
+#> 16 Former tertiary Notre Dame color; the only former color of the tertiary tier. A dark violet purple.
+#> 17                                            Former secondary Notre Dame color. A yellow-green olive.
+#> 18                                              Former secondary Notre Dame color. A dark olive green.
+#> 19                                        Former secondary Notre Dame color. A soft chartreuse yellow.
+#> 20                                               Former secondary Notre Dame color. A warm near-black.
+#> 21                             Informal background (not an ND brand color). An even softer warm white.
+#> 22                             Informal background (not an ND brand color). A light, soft warm yellow.
+#> 23                                         Informal background (not an ND brand color). A soft yellow.
+#> 24                                  Informal background (not an ND brand color). A warmer soft yellow.
+#> 25                                             Athletics. Notre Dame Blue, shared with the University.
+#> 26                                                           Athletics. The warmer Standard Dome Gold.
+#> 27                          Athletics. Metallic Dome Gold; a Pantone metallic ink with no digital hex.
+#> 28                                 Athletics. Irish Green, one Pantone step from the University green.
+#> 29                                                                                   Athletics. White.
 ```
 
 ## Former Notre Dame colors
@@ -285,16 +319,16 @@ show_palette(ramp)
 
 <img src="man/figures/README-tints-1.png" width="100%" />
 
-Two informal soft-yellow backgrounds are also provided as
-`nd_informal_tints`. These are **not** Notre Dame brand colors; they are
-gentle alternatives to a stark white screen for HTML reports, vignettes,
-and Shiny apps (`vignette("NDPalette-shiny")` uses one as a page
-background):
+Four informal warm backgrounds are also provided as `nd_informal_tints`,
+from a light warm white to a warmer soft yellow. These are **not** Notre
+Dame brand colors; they are alternatives to a white background for HTML
+reports, vignettes, and Shiny apps (`vignette("NDPalette-shiny")` uses
+them):
 
 ``` r
 nd_informal_tints
-#>      soft_yellow soft_yellow_warm 
-#>        "#faf3d7"        "#f6edc6"
+#>        soft_white soft_yellow_light       soft_yellow  soft_yellow_warm 
+#>         "#faf7f1"         "#fdf9e6"         "#faf3d7"         "#f6edc6"
 ```
 
 ## Color choices

@@ -5,3 +5,7 @@
 *.tar.gz
 *.Rcheck/
 .DS_Store
+
+# vignette build artifacts
+vignettes/*.html
+vignettes/*.R

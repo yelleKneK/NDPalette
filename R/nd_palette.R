@@ -44,7 +44,7 @@
 # palette past six and offered on their own as "former". Ordered to
 # introduce new hues early (teal, maroon, purple, olive).
 .nd_former_colors <- c(
-  cyan        = "#36deb8",
+  teal        = "#36deb8",
   maroon      = "#4c1c2a",
   purple      = "#342551",
   light_olive = "#a8a600",
@@ -81,10 +81,10 @@
 )
 
 # Four informal tints. These are NOT University of Notre Dame brand colors.
-# They are gentle, warm page/app backgrounds for use where a stark white
-# screen is undesirable (HTML reports, vignettes, Shiny apps), offered
-# alongside the official Warm Whites. The set runs from a barely-there soft
-# warm white through progressively warmer soft yellows. Exported as
+# They are warm page/app backgrounds for use where a white screen is not
+# wanted (HTML reports, vignettes, Shiny apps), offered alongside the
+# official Warm Whites. The set runs from a very light warm white through
+# progressively warmer soft yellows. Exported as
 # `nd_informal_tints` and labelled role = "informal" in `nd_colors`.
 .nd_informal_tints_colors <- c(
   soft_white        = "#faf7f1",  # even softer warm white (informal, non-brand)
@@ -102,14 +102,14 @@
 # dichromat case). The ten anchors below hold a worst-case Delta-E of
 # about 13 across all four conditions, so two through ten categories stay
 # distinguishable under the common forms of color vision deficiency. The
-# set leads with ND Blue and Bright Gold, the iconic and maximally
-# CVD-safe Notre Dame pair. Past ten anchors, brand colors begin to
+# set leads with ND Blue and Bright Gold, the Notre Dame pair that is
+# furthest apart under simulation. Past ten anchors, brand colors begin to
 # collide under simulation, so the palette stops at ten and interpolates
 # beyond it (interpolated colors are not guaranteed CVD-safe).
 .nd_cvd_colors <- c(
   navy          = "#0c2340",
   bright_gold   = "#d39f10",
-  cyan          = "#36deb8",
+  teal          = "#36deb8",
   green         = "#0a843d",
   bright_blue   = "#1c4f8f",
   pale_yellow   = "#e3e361",
@@ -206,9 +206,9 @@ nd_tints <- .nd_tints_colors
 
 #' Informal soft backgrounds (not Notre Dame brand colors)
 #'
-#' Four soft, warm tints for use as gentle page or app backgrounds where a
-#' stark white screen is undesirable, for example HTML reports, vignettes,
-#' and Shiny apps. \strong{These are not University of Notre Dame brand
+#' Four warm tints for use as page or app backgrounds where a white screen
+#' is not wanted, for example HTML reports, vignettes, and Shiny apps.
+#' \strong{These are not University of Notre Dame brand
 #' colors}; they are informal companions to the official Warm Whites in
 #' \code{\link{nd_tints}}. Use them only as backgrounds, never as data
 #' colors, and do not present them as Notre Dame colors.
@@ -281,9 +281,8 @@ nd_informal_tints <- .nd_informal_tints_colors
 #'   \item{description}{A short plain-language note on the color: its tier
 #'     and its hue. The seven \code{"former"} rows give each color's former
 #'     Notre Dame tier (six were \emph{secondary} colors and Purple the lone
-#'     \emph{tertiary} color) and name the underlying hue (for example Cyan
-#'     is a bright teal), which a key like \code{"cyan"} or a hex value does
-#'     not reveal.}
+#'     \emph{tertiary} color) and the hue, which a hex value or a key like
+#'     \code{"maroon"} does not give the tier of.}
 #' }
 #'
 #' @details
@@ -322,11 +321,11 @@ nd_colors <- rbind(
   .nd_color_row("Medium Blue", "medium_blue", "#143865", "university", "secondary", TRUE, "2154",
                 "Secondary. A deep blue between ND Blue and Bright Blue."),
   .nd_color_row("Bright Blue", "bright_blue", "#1c4f8f", "university", "secondary", TRUE, "2945",
-                "Secondary. A vivid mid-blue."),
+                "Secondary. A bright mid blue."),
   .nd_color_row("Dark Gold", "dark_gold", "#8c7535", "university", "secondary", TRUE, "4495",
                 "Secondary. A muted, darker gold."),
   .nd_color_row("Bright Gold", "bright_gold", "#d39f10", "university", "secondary", TRUE, "117",
-                "Secondary. A vivid, saturated gold; the anchor gold of the data palette."),
+                "Secondary. A saturated gold; the anchor gold of the data palette."),
   .nd_color_row("Green", "green", "#0a843d", "university", "secondary", TRUE, "347",
                 "Secondary. The Notre Dame green."),
   .nd_color_row("Light Green", "light_green", "#b3dac5", "university", "secondary", TRUE, "2246",
@@ -345,7 +344,7 @@ nd_colors <- rbind(
   # Former Notre Dame colors, no longer in the current brand guide. In the
   # former brand taxonomy six were SECONDARY colors and Purple was the lone
   # TERTIARY color (the hexes here match Notre Dame's published CMYK values).
-  .nd_color_row("Cyan", "cyan", "#36deb8", "university", "former", TRUE, NA,
+  .nd_color_row("Teal", "teal", "#36deb8", "university", "former", TRUE, NA,
                 "Former secondary Notre Dame color. A bright teal."),
   .nd_color_row("Maroon", "maroon", "#4c1c2a", "university", "former", TRUE, NA,
                 "Former secondary Notre Dame color. A deep maroon (dark brownish red)."),
@@ -365,7 +364,7 @@ nd_colors <- rbind(
   .nd_color_row("Soft Yellow (light)", "soft_yellow_light", "#fdf9e6", "none", "informal", FALSE, NA,
                 "Informal background (not an ND brand color). A light, soft warm yellow."),
   .nd_color_row("Soft Yellow", "soft_yellow", "#faf3d7", "none", "informal", FALSE, NA,
-                "Informal background (not an ND brand color). A gentle soft yellow."),
+                "Informal background (not an ND brand color). A soft yellow."),
   .nd_color_row("Soft Yellow (warm)", "soft_yellow_warm", "#f6edc6", "none", "informal", FALSE, NA,
                 "Informal background (not an ND brand color). A warmer soft yellow."),
   # Notre Dame Athletics colors (reference only).
@@ -565,7 +564,7 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 #' other four are secondary brand colors; \code{\link{nd_colors}} carries
 #' the brand and role labels for the full set. Because six
 #' categories are often too few, the palette then extends through seven
-#' former Notre Dame brand colors (cyan, maroon, purple, light olive,
+#' former Notre Dame brand colors (teal, maroon, purple, light olive,
 #' dark olive, pale yellow, and a near-black): historical brand colors,
 #' no longer in the current brand guide, kept to widen the set of
 #' distinguishable categories. They are also available on their own as
@@ -588,13 +587,13 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 #' worst-case Delta-E of about 13 across all four conditions, so two
 #' through ten categories stay distinguishable for the common forms of
 #' color vision deficiency. It leads with ND Blue and Bright Gold, the
-#' iconic and maximally CVD-safe Notre Dame pair. Beyond ten colors the
+#' Notre Dame pair furthest apart under simulation. Beyond ten colors the
 #' palette interpolates, and interpolated colors are not guaranteed to be
 #' colorblind-safe.
 #'
 #' \strong{Ordering and interpolation.} The colors are ordered so that a
-#' palette of a few categories uses crisp, well-separated hues, with new
-#' hues (teal, maroon, purple) introduced early as the count grows. A
+#' palette of a few categories uses well-separated hues, with new hues
+#' (teal, maroon, purple) introduced early as the count grows. A
 #' request for \code{n} colors returns the first \code{n} anchors; when
 #' \code{n} exceeds the available anchors the set is interpolated with
 #' \code{\link[grDevices]{colorRampPalette}}. The \code{"nd_cvd"} and

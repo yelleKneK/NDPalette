@@ -26,9 +26,8 @@ A data frame with one row per color and the columns:
   \item{description}{A short plain-language note on the color: its tier
     and its hue. The seven \code{"former"} rows give each color's former
     Notre Dame tier (six were \emph{secondary} colors and Purple the lone
-    \emph{tertiary} color) and name the underlying hue (for example Cyan
-    is a bright teal), which a key like \code{"cyan"} or a hex value does
-    not reveal.}
+    \emph{tertiary} color) and the hue, which a hex value or a key like
+    \code{"maroon"} does not give the tier of.}
 }
 }
 \usage{

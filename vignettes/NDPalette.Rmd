@@ -197,7 +197,7 @@ distinct. Two of those, maroon and purple, are dark, so for a plot with
 many small or thin marks (a fine line chart, a dense scatter) it is worth
 checking that adjacent groups stay legible, and reaching for the
 colorblind-friendly `"nd_cvd"` palette (below) when separation matters
-more than leading with the most iconic brand colors.
+more than leading with the brand colors.
 
 # The scales in practice
 
@@ -225,8 +225,7 @@ ggplot(mtcars, aes(factor(cyl), fill = factor(cyl))) +
        fill = "cylinders")
 ```
 
-Five groups, the case the brand palette is happiest with (five crisp,
-well-separated colors):
+Five groups, five well-separated colors:
 
 ```{r diamonds, fig.height = 4.5}
 ggplot(diamonds, aes(cut, fill = cut)) +
@@ -262,8 +261,7 @@ The same scales drop into the chart types people reach for most often.
 Every example below uses a built-in R dataset, so each one runs without
 any extra data.
 
-A line chart with one series per group suits five groups well, the count
-the brand palette is happiest with:
+A line chart with one series per group suits five groups:
 
 ```{r lines, fig.height = 4.5}
 ggplot(Orange, aes(age, circumference, color = Tree)) +
@@ -336,8 +334,8 @@ ggplot(chick, aes(Diet, weight, color = Diet)) +
   theme(legend.position = "none")
 ```
 
-Bend a bar chart into polar coordinates for a striking radial chart, still
-painted straight from the palette:
+A bar chart in polar coordinates makes a radial chart, painted straight
+from the palette:
 
 ```{r polar, fig.height = 4.6, fig.width = 5}
 ggplot(diamonds, aes(cut, fill = cut)) +
@@ -445,8 +443,7 @@ ggplot(loadings, aes(loading, item, fill = factor)) +
 ```
 
 Item characteristic curves from a two-parameter logistic model give each
-item one of the well-separated brand colors. Five items, five colors, the
-count the palette is happiest with:
+item one of the well-separated brand colors. Five items, five colors:
 
 ```{r item-curves, fig.height = 4.4, fig.width = 7}
 theta <- seq(-4, 4, length.out = 200)
@@ -563,9 +560,9 @@ lone *tertiary* color. They are approximate, legacy colors, included here
 only to extend the categorical palette past six, and are not part of the
 current Notre Dame brand. A color such as purple appearing in this set
 should not be read as a current, primary, or signature Notre Dame color.
-Because a key like `cyan` does not reveal its hue or tier, the
-`description` column of `nd_colors` names each one (cyan is a former
-secondary color, a bright teal, and so on):
+Because a key like `maroon` does not reveal its tier, the `description`
+column of `nd_colors` gives each one's tier and hue (teal, for instance, is
+a former secondary color):
 
 ```{r former-desc, eval = TRUE}
 nd_colors[nd_colors$role == "former", c("name", "hex", "description")]
@@ -594,7 +591,7 @@ ggplot(InsectSprays, aes(spray, count, fill = spray)) +
 ## Colorblind-friendly Notre Dame colors
 
 When categorical separation or colorblind safety matters more than leading
-with the most iconic brand colors, the `"nd_cvd"` palette reorders the
+with the brand colors, the `"nd_cvd"` palette reorders the
 *actual* Notre Dame colors (current and former) so that they stay
 distinguishable under the common forms of color vision deficiency, rather
 than borrowing a palette from another source. The order was derived by a
@@ -602,7 +599,7 @@ greedy search that, at each step, adds the Notre Dame color that keeps the
 worst-case minimum CIE-Lab Delta-E as large as possible across normal
 vision and simulated deuteranopia, protanopia, and tritanopia. The ten
 anchors stay distinguishable for two through ten categories and lead with
-ND Blue and Bright Gold, the iconic and maximally CVD-safe Notre Dame pair.
+ND Blue and Bright Gold, the Notre Dame pair furthest apart under simulation.
 
 ```{r cvd-swatch, eval = TRUE, fig.height = 1.6, fig.width = 8}
 show_palette(nd_palette(palette = "nd_cvd"))
@@ -650,7 +647,7 @@ from the data layer and are exported as `nd_tints`:
 nd_tints
 ```
 
-A tint makes a quiet panel background behind a single brand color:
+A tint makes a panel background behind a single brand color:
 
 ```{r tint-bg, fig.height = 4.5}
 ggplot(mtcars, aes(wt, mpg)) +
@@ -660,9 +657,9 @@ ggplot(mtcars, aes(wt, mpg)) +
                                         color = NA))
 ```
 
-Warm White (`#efe9d9`) is the warm counterpart: a soft cream that works as
-a full-page background behind dark brand colors, for the look of ink on
-warm paper. Set it on both `panel.background` and `plot.background`:
+Warm White (`#efe9d9`) is the warm counterpart: a cream that works as a
+full-page background behind dark brand colors. Set it on both
+`panel.background` and `plot.background`:
 
 ```{r warm-white-bg, fig.height = 4.5}
 ggplot(mtcars, aes(wt, mpg)) +
@@ -677,9 +674,9 @@ ggplot(mtcars, aes(wt, mpg)) +
 ```
 
 Four informal soft backgrounds are also provided, as `nd_informal_tints`,
-running from a barely-there soft warm white to a warmer soft yellow. These
-are **not** Notre Dame brand colors; they are gentle alternatives to a stark
-white screen for HTML reports, vignettes, and Shiny apps, offered alongside
+running from a very light warm white to a warmer soft yellow. These are
+**not** Notre Dame brand colors; they are alternatives to a white background
+for HTML reports, vignettes, and Shiny apps, offered alongside
 the official Warm Whites:
 
 ```{r informal-tints, eval = TRUE}

@@ -15,9 +15,9 @@ A named character vector of four hexadecimal color strings, from
 nd_informal_tints
 }
 \description{
-Four soft, warm tints for use as gentle page or app backgrounds where a
-stark white screen is undesirable, for example HTML reports, vignettes,
-and Shiny apps. \strong{These are not University of Notre Dame brand
+Four warm tints for use as page or app backgrounds where a white screen
+is not wanted, for example HTML reports, vignettes, and Shiny apps.
+\strong{These are not University of Notre Dame brand
 colors}; they are informal companions to the official Warm Whites in
 \code{\link{nd_tints}}. Use them only as backgrounds, never as data
 colors, and do not present them as Notre Dame colors.

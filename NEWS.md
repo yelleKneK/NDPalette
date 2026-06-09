@@ -2,11 +2,11 @@
 
 * First stable release.
 
-* `nd_informal_tints` now holds four informal soft backgrounds (still
-  \strong{not} Notre Dame brand colors), from the softest to the warmest:
-  `soft_white` (`#faf7f1`, an even softer warm white), `soft_yellow_light`
-  (`#fdf9e6`, a light soft yellow), `soft_yellow` (`#faf3d7`), and
-  `soft_yellow_warm` (`#f6edc6`).
+* `nd_informal_tints` provides four informal soft backgrounds (**not**
+  Notre Dame brand colors), from the softest to the warmest: `soft_white`
+  (`#faf7f1`, a softer warm white), `soft_yellow_light` (`#fdf9e6`, a light
+  soft yellow), `soft_yellow` (`#faf3d7`), and `soft_yellow_warm`
+  (`#f6edc6`).
 
 * The colorblind palette is now built from Notre Dame's own colors. The
   borrowed Okabe-Ito palette has been **removed** (`palette = "okabe_ito"`
@@ -15,8 +15,8 @@
   Notre Dame colors, derived by a greedy search that maximizes the
   worst-case CIE-Lab Delta-E across simulated deuteranopia, protanopia,
   and tritanopia. The ten anchors stay distinguishable for two through ten
-  categories and lead with the iconic, CVD-safe ND Blue + Bright Gold
-  pair. `nd_palettes` is now `nd`, `nd_cvd`, and `former`.
+  categories and lead with the CVD-safe ND Blue + Bright Gold pair.
+  `nd_palettes` is now `nd`, `nd_cvd`, and `former`.
 
 * `scale_color_nd()`, `scale_fill_nd()`, and `scale_colour_nd()` gain a
   `palette` argument, so the colorblind-friendly or former palettes apply
@@ -29,15 +29,9 @@
   The full set of official colors on the University branding page is now
   represented. `nd_colors` also gains a `description` column: a short
   plain-language note on each color's tier and hue. It is most useful for
-  the seven former colors, whose keys (`cyan`, `maroon`, ...) reveal neither
-  hue nor tier — six were former *secondary* colors (`cyan`, for instance,
-  is a bright teal) and `purple` was the lone former *tertiary* color.
-
-* `nd_informal_tints`, a new export, supplies two informal soft-yellow
-  page/app backgrounds (`soft_yellow` `#faf3d7`, `soft_yellow_warm`
-  `#f6edc6`). These are **not** Notre Dame brand colors; they are gentle
-  alternatives to a stark white screen for HTML reports, vignettes, and
-  Shiny apps.
+  the seven former colors, whose keys give the hue but not the tier — six
+  were former *secondary* colors and `purple` was the lone former
+  *tertiary* color.
 
 * The R Markdown stylesheet (`nd_css()`) now uses Warm White (`#efe9d9`)
   as the page background instead of a near-white, for a softer page.

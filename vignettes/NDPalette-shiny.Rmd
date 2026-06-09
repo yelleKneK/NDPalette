@@ -42,8 +42,7 @@ A Shiny app themed with `NDPalette` rests on three pieces:
    with `nd_color()`, so buttons, links, and headers are brand-colored;
 2. the **`scale_*_nd()` scales**, so every figure is painted from the same
    palette; and
-3. a **soft, non-white background** from `nd_tints` or `nd_informal_tints`,
-   so the page is easy on the eyes.
+3. a **non-white background** from `nd_tints` or `nd_informal_tints`.
 
 # A complete example app
 
@@ -174,9 +173,9 @@ show_palette(pal, labels = named$name)
 
 The same Notre Dame colors, reordered so the first several stay
 distinguishable under simulated deuteranopia, protanopia, and tritanopia.
-Ten anchors, leading with the iconic, CVD-safe ND Blue and Bright Gold.
-Reach for it with `scale_color_nd(palette = "nd_cvd")` when colorblind
-safety matters more than leading with the most iconic colors.
+Ten anchors, leading with the CVD-safe ND Blue and Bright Gold. Reach for it
+with `scale_color_nd(palette = "nd_cvd")` when colorblind safety matters more
+than leading with the brand colors.
 
 ```{r cvd, eval = TRUE, fig.height = 1.8, fig.width = 9}
 show_palette(nd_palette(palette = "nd_cvd"))
@@ -202,9 +201,10 @@ too light to read as data colors and are never returned by `nd_palette()`.
 nd_tints
 ```
 
-`nd_informal_tints` holds two soft-yellow backgrounds. These are **not**
-Notre Dame brand colors; they are gentle, warm alternatives to a stark
-white screen (the example app uses `soft_yellow` as its page background).
+`nd_informal_tints` holds four warm backgrounds, from a light warm white to
+a warmer soft yellow. These are **not** Notre Dame brand colors; they are
+alternatives to a white background (the example app offers white, soft
+white, and soft yellow).
 
 ```{r informal, eval = TRUE}
 nd_informal_tints

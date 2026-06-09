@@ -11,7 +11,7 @@ test_that("nd_palette() returns the Notre Dame primaries for n <= 6", {
 test_that("nd_palette() extends into the former Notre Dame colors", {
   # The primaries are preserved, not replaced, as the count grows.
   expect_equal(nd_palette(8)[1:6], nd_palette(6))
-  # Position 7 is the first former Notre Dame color (cyan).
+  # Position 7 is the first former Notre Dame color (teal).
   expect_equal(nd_palette(7)[7], "#36deb8")
   expect_equal(nd_palette(13)[7:13],
                c("#36deb8", "#4c1c2a", "#342551", "#a8a600",
@@ -77,7 +77,7 @@ test_that("nd_palette() selects the colorblind-friendly ND palette", {
   expect_equal(nd_palette(palette = "nd_cvd"), cvd)
   expect_equal(nd_palette(3, "nd_cvd"), cvd[1:3])
   expect_length(nd_palette(palette = "nd_cvd"), 10L)
-  # Leads with the iconic, CVD-safe ND blue + gold pair.
+  # Leads with the CVD-safe ND blue + gold pair.
   expect_equal(nd_palette(2, "nd_cvd"), c("#0c2340", "#d39f10"))
   # Aliases resolve to nd_cvd.
   expect_identical(nd_palette(4, "colorblind"), nd_palette(4, "nd_cvd"))

@@ -114,7 +114,7 @@ nd_palette(8)
 A colorblind-friendly ordering of the *actual* Notre Dame colors is
 available as `"nd_cvd"`, arranged so the colors stay distinguishable under
 simulated deuteranopia, protanopia, and tritanopia. It leads with the
-iconic, CVD-safe ND Blue and Bright Gold:
+CVD-safe ND Blue and Bright Gold:
 
 ```{r}
 nd_palette(5, palette = "nd_cvd")
@@ -214,11 +214,11 @@ ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
 show_palette(ramp)
 ```
 
-Two informal soft-yellow backgrounds are also provided as
-`nd_informal_tints`. These are **not** Notre Dame brand colors; they are
-gentle alternatives to a stark white screen for HTML reports, vignettes,
-and Shiny apps (`vignette("NDPalette-shiny")` uses one as a page
-background):
+Four informal warm backgrounds are also provided as `nd_informal_tints`,
+from a light warm white to a warmer soft yellow. These are **not** Notre
+Dame brand colors; they are alternatives to a white background for HTML
+reports, vignettes, and Shiny apps (`vignette("NDPalette-shiny")` uses
+them):
 
 ```{r}
 nd_informal_tints

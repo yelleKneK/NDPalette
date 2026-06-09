@@ -21,8 +21,8 @@ test_that("nd_colors labels former-color tiers: six secondary, purple tertiary",
   # Each former color is labeled by its proper tier (secondary or tertiary).
   expect_match(former$description,
                "[Ff]ormer (secondary|tertiary) Notre Dame color", all = TRUE)
-  # The teal (cyan) names its underlying hue.
-  expect_match(nd_colors$description[nd_colors$key == "cyan"], "teal")
+  # The teal names its underlying hue.
+  expect_match(nd_colors$description[nd_colors$key == "teal"], "teal")
   # Purple is the ONLY former tertiary color; the other six are secondary.
   expect_equal(former$key[grepl("tertiary", former$description)], "purple")
   expect_equal(sum(grepl("secondary", former$description)), 6L)
