@@ -18,8 +18,8 @@ Description: Provides color palettes that approximate the University of
     loadings. A colorblind-friendly ordering of the Notre Dame colors
     themselves (arranged so the colors stay distinguishable under
     simulated deuteranopia, protanopia, and tritanopia), the former colors
-    as a standalone palette, the four near-white brand tints (plus two
-    informal soft-yellow backgrounds) for backgrounds and sequential
+    as a standalone palette, the four near-white brand tints (plus six
+    informal soft backgrounds) for backgrounds and sequential
     ramps, a reference table of every color with brand and role labels,
     and a palette-preview helper are also provided. A matching R Markdown
     stylesheet, built from the same colors so a report and its figures

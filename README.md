@@ -363,3 +363,18 @@ gallery, which catalogs many palette packages for R. `NDPalette` is
 distinct in focusing on one institution’s colors, curated and ordered
 for statistical visualization and psychometric analysis rather than as a
 general framework.
+
+## Citation
+
+To cite `NDPalette` in a publication, use
+
+``` r
+citation("NDPalette")
+```
+
+which returns the entry in `inst/CITATION`. Please cite a specific
+version so the reference is unambiguous. Once a release is archived on
+Zenodo the citation carries a DOI; cite the DOI whenever one is
+available, since a single consistent, DOI-backed citation is what lets
+indexes such as Google Scholar group citations to the package into one
+record.
