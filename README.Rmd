@@ -214,10 +214,11 @@ ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
 show_palette(ramp)
 ```
 
-Four informal warm backgrounds are also provided as `nd_informal_tints`,
-from a light warm white to a warmer soft yellow. These are **not** Notre
-Dame brand colors; they are alternatives to a white background for HTML
-reports, vignettes, and Shiny apps (`vignette("NDPalette-shiny")` uses
+Six informal warm backgrounds are also provided as `nd_informal_tints`,
+from a very light warm white to a warmer soft yellow (the two `faint_*`
+tints sit just off pure white for the lightest touch). These are **not**
+Notre Dame brand colors; they are alternatives to a white background for
+HTML reports, vignettes, and Shiny apps (`vignette("NDPalette-shiny")` uses
 them):
 
 ```{r}

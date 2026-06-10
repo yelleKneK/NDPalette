@@ -13,9 +13,9 @@ library(shiny)
 library(ggplot2)
 library(NDPalette)
 
-# Three page backgrounds to choose from: plain white, and the two softest
-# informal tints (which are NOT Notre Dame brand colors -- gentle
-# alternatives to a stark white screen).
+# Three page backgrounds to choose from: plain white, and two soft
+# informal tints (which are NOT Notre Dame brand colors -- non-white
+# alternatives to a plain white page).
 bg_choices <- c(
   "White"       = "#ffffff",
   "Soft white"  = unname(nd_informal_tints[["soft_white"]]),

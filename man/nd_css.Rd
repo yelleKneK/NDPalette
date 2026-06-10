@@ -4,13 +4,22 @@
 \alias{nd_css}
 \title{Notre Dame stylesheet for R Markdown HTML output}
 \usage{
-nd_css(path = NULL)
+nd_css(path = NULL, web_fonts = FALSE)
 }
 \arguments{
 \item{path}{Optional file path. When supplied, the stylesheet is
 written there (UTF-8) and the path is returned invisibly. When
 \code{NULL} (the default), the stylesheet is returned as a single
 character string.}
+
+\item{web_fonts}{Logical. When \code{FALSE} (the default), the
+stylesheet uses a system sans-serif font stack and adds no external
+resources. When \code{TRUE}, it adds a Google Fonts \code{@import} for
+two open-source typefaces close in feel to the brand fonts ---
+Montserrat for body text and Zilla Slab for headings --- and applies
+them. These are independent open-source fonts, not the licensed Notre
+Dame brand fonts, and the option requires a network connection when the
+page is viewed.}
 }
 \value{
 A single character string of CSS when \code{path} is

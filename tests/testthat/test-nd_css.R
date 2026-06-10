@@ -35,6 +35,27 @@ test_that("nd_css() never emits the stale, pre-correction colors", {
   }
 })
 
+test_that("nd_css() is offline by default and adds no web fonts", {
+  css <- nd_css()
+  expect_false(grepl("googleapis", css, fixed = TRUE))
+  expect_false(grepl("@import", css, fixed = TRUE))
+  expect_true(grepl("Helvetica Neue", css, fixed = TRUE))   # system font stack
+})
+
+test_that("nd_css(web_fonts = TRUE) adds the open-source Google Fonts", {
+  css <- nd_css(web_fonts = TRUE)
+  expect_true(grepl("fonts.googleapis.com", css, fixed = TRUE))
+  expect_true(grepl("Montserrat", css, fixed = TRUE))   # body sans
+  expect_true(grepl("Zilla Slab", css, fixed = TRUE))   # heading slab serif
+  expect_false(grepl("{{", css, fixed = TRUE))          # all placeholders filled
+})
+
+test_that("nd_css() validates web_fonts", {
+  expect_error(nd_css(web_fonts = NA), "web_fonts")
+  expect_error(nd_css(web_fonts = "yes"), "web_fonts")
+  expect_error(nd_css(web_fonts = c(TRUE, FALSE)), "web_fonts")
+})
+
 test_that("nd_css(path) writes the stylesheet and returns the path", {
   f <- tempfile(fileext = ".css")
   res <- nd_css(f)

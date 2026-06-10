@@ -106,7 +106,7 @@ colors, interpolating beyond the thirteen anchors:
 
 ``` r
 nd_palette(8)
-#> [1] "#0c2340" "#d39f10" "#0a843d" "#1c4f8f" "#ae9142" "#c1cddd" "#36deb8"
+#> [1] "#0c2340" "#d39f10" "#0a843d" "#1c4f8f" "#c1cddd" "#ae9142" "#36deb8"
 #> [8] "#4c1c2a"
 ```
 
@@ -130,7 +130,7 @@ who want the raw values:
 
 ``` r
 nd_palettes$nd
-#>  [1] "#0c2340" "#d39f10" "#0a843d" "#1c4f8f" "#ae9142" "#c1cddd" "#36deb8"
+#>  [1] "#0c2340" "#d39f10" "#0a843d" "#1c4f8f" "#c1cddd" "#ae9142" "#36deb8"
 #>  [8] "#4c1c2a" "#342551" "#a8a600" "#456300" "#e3e361" "#1e1a13"
 ```
 
@@ -210,15 +210,17 @@ nd_colors
 #> 18          Dark Olive         dark_olive #456300 university    former
 #> 19         Pale Yellow        pale_yellow #e3e361 university    former
 #> 20               Black              black #1e1a13 university    former
-#> 21          Soft White         soft_white #faf7f1       none  informal
-#> 22 Soft Yellow (light)  soft_yellow_light #fdf9e6       none  informal
-#> 23         Soft Yellow        soft_yellow #faf3d7       none  informal
-#> 24  Soft Yellow (warm)   soft_yellow_warm #f6edc6       none  informal
-#> 25     Notre Dame Blue     athletics_blue #0c2340  athletics   primary
-#> 26  Standard Dome Gold          dome_gold #c99700  athletics   primary
-#> 27  Metallic Dome Gold metallic_dome_gold    <NA>  athletics   primary
-#> 28         Irish Green        irish_green #00843d  athletics secondary
-#> 29               White    athletics_white #ffffff  athletics   neutral
+#> 21         Faint White        faint_white #fdfcfa       none  informal
+#> 22          Soft White         soft_white #faf7f1       none  informal
+#> 23        Faint Yellow       faint_yellow #fefdf3       none  informal
+#> 24 Soft Yellow (light)  soft_yellow_light #fdf9e6       none  informal
+#> 25         Soft Yellow        soft_yellow #faf3d7       none  informal
+#> 26  Soft Yellow (warm)   soft_yellow_warm #f6edc6       none  informal
+#> 27     Notre Dame Blue     athletics_blue #0c2340  athletics   primary
+#> 28  Standard Dome Gold          dome_gold #c99700  athletics   primary
+#> 29  Metallic Dome Gold metallic_dome_gold    <NA>  athletics   primary
+#> 30         Irish Green        irish_green #00843d  athletics secondary
+#> 31               White    athletics_white #ffffff  athletics   neutral
 #>    white_safe   pms
 #> 1        TRUE   289
 #> 2        TRUE 10127
@@ -244,11 +246,13 @@ nd_colors
 #> 22      FALSE  <NA>
 #> 23      FALSE  <NA>
 #> 24      FALSE  <NA>
-#> 25       TRUE   289
-#> 26       TRUE   117
-#> 27         NA  8642
-#> 28       TRUE   348
-#> 29      FALSE  <NA>
+#> 25      FALSE  <NA>
+#> 26      FALSE  <NA>
+#> 27       TRUE   289
+#> 28       TRUE   117
+#> 29         NA  8642
+#> 30       TRUE   348
+#> 31      FALSE  <NA>
 #>                                                                                            description
 #> 1                                                              Primary. The signature Notre Dame Blue.
 #> 2                                                               Primary. The metallic Notre Dame Gold.
@@ -270,15 +274,17 @@ nd_colors
 #> 18                                              Former secondary Notre Dame color. A dark olive green.
 #> 19                                        Former secondary Notre Dame color. A soft chartreuse yellow.
 #> 20                                               Former secondary Notre Dame color. A warm near-black.
-#> 21                             Informal background (not an ND brand color). An even softer warm white.
-#> 22                             Informal background (not an ND brand color). A light, soft warm yellow.
-#> 23                                         Informal background (not an ND brand color). A soft yellow.
-#> 24                                  Informal background (not an ND brand color). A warmer soft yellow.
-#> 25                                             Athletics. Notre Dame Blue, shared with the University.
-#> 26                                                           Athletics. The warmer Standard Dome Gold.
-#> 27                          Athletics. Metallic Dome Gold; a Pantone metallic ink with no digital hex.
-#> 28                                 Athletics. Irish Green, one Pantone step from the University green.
-#> 29                                                                                   Athletics. White.
+#> 21                      Informal background (not an ND brand color). A warm white just off pure white.
+#> 22                                     Informal background (not an ND brand color). A soft warm white.
+#> 23                     Informal background (not an ND brand color). A soft yellow just off pure white.
+#> 24                             Informal background (not an ND brand color). A light, soft warm yellow.
+#> 25                                         Informal background (not an ND brand color). A soft yellow.
+#> 26                                  Informal background (not an ND brand color). A warmer soft yellow.
+#> 27                                             Athletics. Notre Dame Blue, shared with the University.
+#> 28                                                           Athletics. The warmer Standard Dome Gold.
+#> 29                          Athletics. Metallic Dome Gold; a Pantone metallic ink with no digital hex.
+#> 30                                 Athletics. Irish Green, one Pantone step from the University green.
+#> 31                                                                                   Athletics. White.
 ```
 
 ## Former Notre Dame colors
@@ -319,16 +325,19 @@ show_palette(ramp)
 
 <img src="man/figures/README-tints-1.png" width="100%" />
 
-Four informal warm backgrounds are also provided as `nd_informal_tints`,
-from a light warm white to a warmer soft yellow. These are **not** Notre
-Dame brand colors; they are alternatives to a white background for HTML
-reports, vignettes, and Shiny apps (`vignette("NDPalette-shiny")` uses
-them):
+Six informal warm backgrounds are also provided as `nd_informal_tints`,
+from a very light warm white to a warmer soft yellow (the two `faint_*`
+tints sit just off pure white for the lightest touch). These are **not**
+Notre Dame brand colors; they are alternatives to a white background for
+HTML reports, vignettes, and Shiny apps (`vignette("NDPalette-shiny")`
+uses them):
 
 ``` r
 nd_informal_tints
-#>        soft_white soft_yellow_light       soft_yellow  soft_yellow_warm 
-#>         "#faf7f1"         "#fdf9e6"         "#faf3d7"         "#f6edc6"
+#>       faint_white        soft_white      faint_yellow soft_yellow_light 
+#>         "#fdfcfa"         "#faf7f1"         "#fefdf3"         "#fdf9e6" 
+#>       soft_yellow  soft_yellow_warm 
+#>         "#faf3d7"         "#f6edc6"
 ```
 
 ## Color choices

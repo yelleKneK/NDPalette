@@ -5,7 +5,7 @@ test_that("nd_palette() returns the Notre Dame primaries for n <= 6", {
                c("#0c2340", "#d39f10", "#0a843d", "#1c4f8f"))
   expect_equal(nd_palette(6),
                c("#0c2340", "#d39f10", "#0a843d", "#1c4f8f",
-                 "#ae9142", "#c1cddd"))
+                 "#c1cddd", "#ae9142"))
 })
 
 test_that("nd_palette() extends into the former Notre Dame colors", {
@@ -54,10 +54,13 @@ test_that("nd_palette() never emits excluded or non-brand colors", {
   expect_false(any(toupper(emitted) %in% excluded))
 })
 
-test_that("nd_palette() admits Dark Sky Blue as the sixth color", {
-  # The one sky blue that is admissible appears, and only at position 6.
-  expect_equal(nd_palette(6)[6], "#c1cddd")
-  expect_false("#c1cddd" %in% nd_palette(5))
+test_that("nd_palette() holds Metallic Gold to sixth so the golds are not paired early", {
+  # Dark Sky Blue (the one admissible sky blue) is fifth; Metallic Gold sixth.
+  expect_equal(nd_palette(5)[5], "#c1cddd")
+  expect_equal(nd_palette(6)[6], "#ae9142")
+  # The two golds (Bright Gold, Metallic Gold) do not appear together until six.
+  expect_false("#ae9142" %in% nd_palette(5))
+  expect_true(all(c("#d39f10", "#ae9142") %in% nd_palette(6)))
 })
 
 test_that("nd_palette() honors reverse", {
@@ -155,13 +158,14 @@ test_that("nd_tints colors are never emitted by nd_palette()", {
   expect_false(any(toupper(emitted) %in% toupper(unname(nd_tints))))
 })
 
-test_that("nd_informal_tints are four non-brand soft backgrounds", {
-  expect_length(nd_informal_tints, 4L)
+test_that("nd_informal_tints are six non-brand soft backgrounds", {
+  expect_length(nd_informal_tints, 6L)
   expect_named(nd_informal_tints,
-               c("soft_white", "soft_yellow_light", "soft_yellow",
-                 "soft_yellow_warm"))
+               c("faint_white", "soft_white", "faint_yellow",
+                 "soft_yellow_light", "soft_yellow", "soft_yellow_warm"))
   expect_equal(unname(nd_informal_tints),
-               c("#faf7f1", "#fdf9e6", "#faf3d7", "#f6edc6"))
+               c("#fdfcfa", "#faf7f1", "#fefdf3", "#fdf9e6", "#faf3d7",
+                 "#f6edc6"))
   # They are backgrounds only and must never appear as data colors.
   emitted <- unlist(lapply(1:40, function(k)
     c(nd_palette(k), nd_palette(k, "nd_cvd"), nd_palette(k, "former"))))

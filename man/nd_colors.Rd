@@ -39,7 +39,7 @@ approximates, each labeled with the brand system it belongs to
 (University or Athletics) and its role within that system. Where
 \code{\link{nd_palette}} is a curated, white-safe data palette,
 \code{nd_colors} is the full catalog: it lists every color the package
-knows about, including the near-white tints, the informal soft-yellow
+knows about, including the near-white tints, the informal soft
 backgrounds, and the Athletics colors, so a color can be found by name
 and its role understood at a glance.
 }

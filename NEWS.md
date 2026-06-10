@@ -2,11 +2,16 @@
 
 * First stable release.
 
-* `nd_informal_tints` provides four informal soft backgrounds (**not**
-  Notre Dame brand colors), from the softest to the warmest: `soft_white`
-  (`#faf7f1`, a softer warm white), `soft_yellow_light` (`#fdf9e6`, a light
-  soft yellow), `soft_yellow` (`#faf3d7`), and `soft_yellow_warm`
-  (`#f6edc6`).
+* `nd_informal_tints` provides six informal soft backgrounds (**not**
+  Notre Dame brand colors), from the lightest tint to the warmest soft
+  yellow: `faint_white` (`#fdfcfa`), `soft_white` (`#faf7f1`),
+  `faint_yellow` (`#fefdf3`), `soft_yellow_light` (`#fdf9e6`), `soft_yellow`
+  (`#faf3d7`), and `soft_yellow_warm` (`#f6edc6`). The two `faint_*` tints
+  sit just off pure white (CIE L* about 99) for the lightest touch.
+
+* The `"nd"` data palette holds Metallic Gold at the sixth position, after
+  Dark Sky Blue, so the two golds (Bright Gold and Metallic Gold) are not
+  paired until a plot has six or more groups.
 
 * The colorblind palette is now built from Notre Dame's own colors. The
   borrowed Okabe-Ito palette has been **removed** (`palette = "okabe_ito"`
@@ -35,6 +40,11 @@
 
 * The R Markdown stylesheet (`nd_css()`) now uses Warm White (`#efe9d9`)
   as the page background instead of a near-white, for a softer page.
+
+* `nd_css()` gains a `web_fonts` argument. `nd_css(web_fonts = TRUE)` adds a
+  Google Fonts import for two open-source typefaces close in feel to the
+  brand fonts (Montserrat for body text, Zilla Slab for headings); the
+  default stays offline with a system font stack.
 
 * The main vignette now opens with a quick start covering every workflow
   the easy way --- `ggplot2`, base R graphics, R Markdown, and Shiny --- so

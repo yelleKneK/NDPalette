@@ -13,8 +13,9 @@
 # on their own as the "former" palette. The four near-white brand tints
 # that are too light to read as data on white are exported separately as
 # `nd_tints` for backgrounds, fills, and the light end of sequential brand
-# ramps; two informal soft-yellow page/app backgrounds (not Notre Dame
-# brand colors) are exported as `nd_informal_tints`.
+# ramps; six informal soft page/app backgrounds (not Notre Dame brand
+# colors), from a very light warm white to a warm soft yellow, are
+# exported as `nd_informal_tints`.
 #
 # Two design constraints are baked into the data anchors and must be
 # preserved:
@@ -26,17 +27,19 @@
 # None of the four excluded tints appears in the data anchors below, so
 # nd_palette() cannot emit them. They live only in `nd_tints`.
 
-# Six leading Notre Dame brand colors, in white-safe priority order.
-# These lead the "nd" data palette. Two are the University's current
-# primaries (ND Blue, Metallic Gold) and four are secondary brand colors;
-# `nd_colors` carries the full brand-role labels.
+# Six leading Notre Dame brand colors, in white-safe priority order; these
+# lead the "nd" data palette. Two are the University's current primaries
+# (ND Blue, Metallic Gold) and four are secondary brand colors; `nd_colors`
+# carries the full brand-role labels. Metallic Gold is held to sixth, after
+# Dark Sky Blue, so the two golds (Bright Gold at second, Metallic Gold at
+# sixth) are not paired until a plot has six or more groups.
 .nd_leading_colors <- c(
   navy          = "#0c2340",  # ND Blue (primary)
   bright_gold   = "#d39f10",  # Bright Gold (anchor gold, secondary)
   green         = "#0a843d",  # Green (secondary)
   bright_blue   = "#1c4f8f",  # Bright Blue (secondary)
-  metallic_gold = "#ae9142",  # Metallic Gold (primary)
-  dark_sky_blue = "#c1cddd"   # Dark Sky Blue (secondary; one admissible sky blue)
+  dark_sky_blue = "#c1cddd",  # Dark Sky Blue (secondary; one admissible sky blue)
+  metallic_gold = "#ae9142"   # Metallic Gold (primary)
 )
 
 # Seven former Notre Dame brand colors: historical brand colors no
@@ -80,15 +83,18 @@
   light_sky_blue   = "#edf2f9"   # Light Sky Blue
 )
 
-# Four informal tints. These are NOT University of Notre Dame brand colors.
+# Six informal tints. These are NOT University of Notre Dame brand colors.
 # They are warm page/app backgrounds for use where a white screen is not
 # wanted (HTML reports, vignettes, Shiny apps), offered alongside the
 # official Warm Whites. The set runs from a very light warm white through
-# progressively warmer soft yellows. Exported as
+# progressively warmer soft yellows; the two `faint_*` tints sit just off
+# pure white (CIE L* about 99) for the lightest touch. Exported as
 # `nd_informal_tints` and labelled role = "informal" in `nd_colors`.
 .nd_informal_tints_colors <- c(
-  soft_white        = "#faf7f1",  # even softer warm white (informal, non-brand)
-  soft_yellow_light = "#fdf9e6",  # light, soft warm yellow (informal, non-brand)
+  faint_white       = "#fdfcfa",  # very light warm white (informal, non-brand)
+  soft_white        = "#faf7f1",  # soft warm white (informal, non-brand)
+  faint_yellow      = "#fefdf3",  # very light soft yellow (informal, non-brand)
+  soft_yellow_light = "#fdf9e6",  # light soft yellow (informal, non-brand)
   soft_yellow       = "#faf3d7",  # soft yellow (informal, non-brand)
   soft_yellow_warm  = "#f6edc6"   # warmer soft yellow (informal, non-brand)
 )
@@ -186,8 +192,8 @@ nd_palettes <- list(
 #'   \code{medium_sky_blue}, \code{light_sky_blue}) let a tint be selected
 #'   by role.
 #'
-#' @seealso \code{\link{nd_informal_tints}} for two informal (non-brand)
-#'   soft-yellow backgrounds, \code{\link{nd_palette}} for the data
+#' @seealso \code{\link{nd_informal_tints}} for six informal (non-brand)
+#'   soft backgrounds, \code{\link{nd_palette}} for the data
 #'   palette, \code{\link{nd_colors}} for the full color table with role
 #'   labels, and \code{\link{nd_palettes}} for the raw anchors.
 #'
@@ -206,16 +212,18 @@ nd_tints <- .nd_tints_colors
 
 #' Informal soft backgrounds (not Notre Dame brand colors)
 #'
-#' Four warm tints for use as page or app backgrounds where a white screen
+#' Six warm tints for use as page or app backgrounds where a white screen
 #' is not wanted, for example HTML reports, vignettes, and Shiny apps.
 #' \strong{These are not University of Notre Dame brand
 #' colors}; they are informal companions to the official Warm Whites in
 #' \code{\link{nd_tints}}. Use them only as backgrounds, never as data
 #' colors, and do not present them as Notre Dame colors.
 #'
-#' @format A named character vector of four hexadecimal color strings, from
-#'   the softest, nearly-white warm tint to the warmest soft yellow:
-#'   \code{soft_white} (\code{#faf7f1}), \code{soft_yellow_light}
+#' @format A named character vector of six hexadecimal color strings, from
+#'   the lightest tint to the warmest soft yellow. The two \code{faint_*}
+#'   tints sit just off pure white (CIE L* about 99) for the lightest touch:
+#'   \code{faint_white} (\code{#fdfcfa}), \code{soft_white} (\code{#faf7f1}),
+#'   \code{faint_yellow} (\code{#fefdf3}), \code{soft_yellow_light}
 #'   (\code{#fdf9e6}), \code{soft_yellow} (\code{#faf3d7}), and
 #'   \code{soft_yellow_warm} (\code{#f6edc6}).
 #'
@@ -247,7 +255,7 @@ nd_informal_tints <- .nd_informal_tints_colors
 #' (University or Athletics) and its role within that system. Where
 #' \code{\link{nd_palette}} is a curated, white-safe data palette,
 #' \code{nd_colors} is the full catalog: it lists every color the package
-#' knows about, including the near-white tints, the informal soft-yellow
+#' knows about, including the near-white tints, the informal soft
 #' backgrounds, and the Athletics colors, so a color can be found by name
 #' and its role understood at a glance.
 #'
@@ -358,9 +366,13 @@ nd_colors <- rbind(
                 "Former secondary Notre Dame color. A soft chartreuse yellow."),
   .nd_color_row("Black", "black", "#1e1a13", "university", "former", TRUE, NA,
                 "Former secondary Notre Dame color. A warm near-black."),
-  # Informal soft backgrounds (NOT Notre Dame brand colors), softest first.
+  # Informal soft backgrounds (NOT Notre Dame brand colors), lightest first.
+  .nd_color_row("Faint White", "faint_white", "#fdfcfa", "none", "informal", FALSE, NA,
+                "Informal background (not an ND brand color). A warm white just off pure white."),
   .nd_color_row("Soft White", "soft_white", "#faf7f1", "none", "informal", FALSE, NA,
-                "Informal background (not an ND brand color). An even softer warm white."),
+                "Informal background (not an ND brand color). A soft warm white."),
+  .nd_color_row("Faint Yellow", "faint_yellow", "#fefdf3", "none", "informal", FALSE, NA,
+                "Informal background (not an ND brand color). A soft yellow just off pure white."),
   .nd_color_row("Soft Yellow (light)", "soft_yellow_light", "#fdf9e6", "none", "informal", FALSE, NA,
                 "Informal background (not an ND brand color). A light, soft warm yellow."),
   .nd_color_row("Soft Yellow", "soft_yellow", "#faf3d7", "none", "informal", FALSE, NA,
@@ -558,11 +570,13 @@ nd_color <- function(..., role = NULL, brand = NULL) {
 #' the University of Notre Dame brand palette and are ordered as a
 #' qualitative data palette. The first six are leading brand colors:
 #' ND Blue (navy, \code{#0c2340}), Bright Gold (\code{#d39f10}), Green
-#' (\code{#0a843d}), Bright Blue (\code{#1c4f8f}), Metallic Gold
-#' (\code{#ae9142}), and Dark Sky Blue (\code{#c1cddd}). Of these, ND Blue
+#' (\code{#0a843d}), Bright Blue (\code{#1c4f8f}), Dark Sky Blue
+#' (\code{#c1cddd}), and Metallic Gold (\code{#ae9142}). Of these, ND Blue
 #' and Metallic Gold are the University's two current primaries and the
 #' other four are secondary brand colors; \code{\link{nd_colors}} carries
-#' the brand and role labels for the full set. Because six
+#' the brand and role labels for the full set. Metallic Gold is placed
+#' sixth, after Dark Sky Blue, so the two golds are not paired until a plot
+#' has six or more groups. Because six
 #' categories are often too few, the palette then extends through seven
 #' former Notre Dame brand colors (teal, maroon, purple, light olive,
 #' dark olive, pale yellow, and a near-black): historical brand colors,

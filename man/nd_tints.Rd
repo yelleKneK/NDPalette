@@ -35,8 +35,8 @@ grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
 
 }
 \seealso{
-\code{\link{nd_informal_tints}} for two informal (non-brand)
-  soft-yellow backgrounds, \code{\link{nd_palette}} for the data
+\code{\link{nd_informal_tints}} for six informal (non-brand)
+  soft backgrounds, \code{\link{nd_palette}} for the data
   palette, \code{\link{nd_colors}} for the full color table with role
   labels, and \code{\link{nd_palettes}} for the raw anchors.
 }

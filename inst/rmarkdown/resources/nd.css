@@ -27,6 +27,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--nd-navy);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 600;
   margin-top: 1.5em;
   margin-bottom: 0.75em;
@@ -166,6 +167,7 @@ tbody tr:nth-child(even) {
 
 .title {
   color: var(--nd-navy);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 2.5em;
   font-weight: 700;
   margin-bottom: 0.25em;

@@ -378,14 +378,18 @@ barplot(table(mtcars$cyl), col = nd_palette(3), border = NA,
         main = "Three groups, base R", xlab = "cylinders", ylab = "count")
 ```
 
-A sequential ramp from a near-white tint to a brand color shades a heatmap or
-surface; `image()` is the base R counterpart of a filled `ggplot2` raster.
-`volcano` is a grid of elevations on Maungawhau, a volcano in Auckland:
+A sequential ramp shades a heatmap or surface; `image()` is the base R
+counterpart of a filled `ggplot2` raster. A ramp straight from a pale tint
+to navy passes through a washed-out blue-gray in the middle, so the ramp
+here runs light sky blue through Bright Blue to navy, keeping the midtones a
+clear blue. `volcano` is a grid of elevations on Maungawhau, a volcano in
+Auckland:
 
 ```{r base-image, eval = TRUE, fig.height = 4.2, fig.width = 5}
 ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
-                                      nd_palette(1)))(20)
-image(volcano, col = ramp, axes = FALSE, main = "A sequential brand ramp")
+                                      nd_color("bright_blue"),
+                                      nd_color("navy")))(20)
+image(volcano, col = ramp, axes = FALSE, main = "Maungawhau elevation")
 ```
 
 A soft tint works as a base R page background through
@@ -733,10 +737,12 @@ ggplot(mtcars, aes(wt, mpg)) +
   )
 ```
 
-Four informal soft backgrounds are also provided, as `nd_informal_tints`,
-running from a very light warm white to a warmer soft yellow. These are
-**not** Notre Dame brand colors; they are alternatives to a white background
-for HTML reports, vignettes, and Shiny apps, offered alongside
+Six informal soft backgrounds are also provided, as `nd_informal_tints`,
+running from a very light warm white to a warmer soft yellow. The two
+`faint_*` tints sit just off pure white (CIE L\* about 99) for the lightest
+touch, where you want only a hint of warmth rather than plain white. These
+are **not** Notre Dame brand colors; they are alternatives to a white
+background for HTML reports, vignettes, and Shiny apps, offered alongside
 the official Warm Whites:
 
 ```{r informal-tints, eval = TRUE}
@@ -764,11 +770,13 @@ ggplot(mtcars, aes(wt, mpg)) +
 ```
 
 A tint also makes a natural light end for a sequential ramp running to a
-dark brand color, for a continuous (rather than categorical) fill:
+dark brand color, for a continuous (rather than categorical) fill. Putting
+Bright Blue between the pale tint and navy keeps the midtones a clear blue
+instead of a washed-out gray:
 
 ```{r ramp, eval = TRUE, fig.height = 1.6, fig.width = 8}
 ramp <- grDevices::colorRampPalette(
-  c(nd_tints[["light_sky_blue"]], nd_palette(1)))(7)
+  c(nd_tints[["light_sky_blue"]], nd_color("bright_blue"), nd_color("navy")))(7)
 show_palette(ramp)
 ```
 
@@ -779,7 +787,7 @@ eruption length and waiting time:
 ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
   geom_raster() +
   scale_fill_gradientn(colors = ramp) +
-  labs(title = "A sequential brand ramp", x = "waiting", y = "eruptions")
+  labs(title = "Old Faithful eruption density", x = "waiting", y = "eruptions")
 ```
 
 For a **diverging** quantity --- a correlation that runs from negative to
@@ -821,6 +829,20 @@ string if you would rather inline it or edit a copy. The same stylesheet
 drops into Shiny via `shiny::includeCSS(nd_css_path())`, and the *Theming a
 Shiny app with NDPalette* vignette walks through a complete app.
 
+By default the stylesheet uses a system sans-serif font and loads nothing
+from the network. To pull two open-source fonts close in feel to the brand
+typefaces --- Montserrat for body text, Zilla Slab for headings --- generate
+the stylesheet with `web_fonts = TRUE`, which adds a Google Fonts import:
+
+```yaml
+output:
+  html_document:
+    css: !expr NDPalette::nd_css(tempfile(fileext = ".css"), web_fonts = TRUE)
+```
+
+These are independent open-source typefaces, not the licensed Notre Dame
+brand fonts.
+
 # Pairing with a light theme
 
 `NDPalette` is a color system, not a full visual theme: it does not ship
@@ -842,15 +864,15 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
 
 # A note on fonts
 
-Notre Dame's brand typefaces are licensed and cannot be redistributed in
-an R package, so `NDPalette` ships colors only, never fonts. You can,
-however, approximate the feel of the brand typography with free, openly
-licensed fonts and `ggplot2`'s `base_family` argument. Montserrat is a
-geometric sans in a similar spirit to the brand sans, and Zilla Slab or
-Roboto Slab is a slab serif in a similar spirit to the brand display
-face. These are independent open-source typefaces chosen to evoke a
-comparable look, not the Notre Dame brand fonts; any branded use must
-follow the University's brand guidelines.
+Notre Dame's brand typefaces are licensed, so `NDPalette` ships colors
+only, not fonts. You can pair the colors with free, openly licensed fonts
+that have a similar feel through `ggplot2`'s `base_family` argument.
+Montserrat is a geometric sans close to the brand sans, and Zilla Slab or
+Roboto Slab is a slab serif close to the brand display face. These are
+independent open-source typefaces, not the Notre Dame fonts. For an HTML
+report, `nd_css(web_fonts = TRUE)` pulls the same two open-source fonts
+from Google Fonts and applies them to the page (see *Theming R Markdown
+reports* above).
 
 The recipe below uses the `showtext` and `sysfonts` packages to pull two
 free fonts from Google Fonts and render them. It is shown for reference

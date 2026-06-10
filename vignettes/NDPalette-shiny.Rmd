@@ -68,7 +68,7 @@ the clipboard, and a **Download palette (CSV)** button. Three small pieces do
 that work:
 
 ```{r app-extras, eval = FALSE}
-# 1. The three backgrounds (white, plus the two softest informal tints):
+# 1. The three backgrounds (white, plus two soft informal tints):
 bg_choices <- c("White"       = "#ffffff",
                 "Soft white"  = nd_informal_tints[["soft_white"]],
                 "Soft yellow" = nd_informal_tints[["soft_yellow_light"]])
@@ -82,8 +82,9 @@ tags$button("Copy", class = "btn btn-sm btn-primary",
                          document.getElementById('themecode').innerText)")
 ```
 
-The three page backgrounds, side by side --- plain white and the two softest
-informal tints, all carrying navy text:
+The three page backgrounds, side by side --- plain white and two soft
+informal tints, all carrying navy text. (For an even lighter touch, the
+`faint_white` and `faint_yellow` tints sit just off pure white.)
 
 ```{r bg-compare, eval = TRUE, echo = FALSE, fig.height = 2.2, fig.width = 9}
 bgs <- c("White"       = "#ffffff",

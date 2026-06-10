@@ -5,9 +5,11 @@
 \alias{nd_informal_tints}
 \title{Informal soft backgrounds (not Notre Dame brand colors)}
 \format{
-A named character vector of four hexadecimal color strings, from
-  the softest, nearly-white warm tint to the warmest soft yellow:
-  \code{soft_white} (\code{#faf7f1}), \code{soft_yellow_light}
+A named character vector of six hexadecimal color strings, from
+  the lightest tint to the warmest soft yellow. The two \code{faint_*}
+  tints sit just off pure white (CIE L* about 99) for the lightest touch:
+  \code{faint_white} (\code{#fdfcfa}), \code{soft_white} (\code{#faf7f1}),
+  \code{faint_yellow} (\code{#fefdf3}), \code{soft_yellow_light}
   (\code{#fdf9e6}), \code{soft_yellow} (\code{#faf3d7}), and
   \code{soft_yellow_warm} (\code{#f6edc6}).
 }
@@ -15,7 +17,7 @@ A named character vector of four hexadecimal color strings, from
 nd_informal_tints
 }
 \description{
-Four warm tints for use as page or app backgrounds where a white screen
+Six warm tints for use as page or app backgrounds where a white screen
 is not wanted, for example HTML reports, vignettes, and Shiny apps.
 \strong{These are not University of Notre Dame brand
 colors}; they are informal companions to the official Warm Whites in

@@ -52,11 +52,13 @@ any \pkg{ggplot2} or base graphics call.
 the University of Notre Dame brand palette and are ordered as a
 qualitative data palette. The first six are leading brand colors:
 ND Blue (navy, \code{#0c2340}), Bright Gold (\code{#d39f10}), Green
-(\code{#0a843d}), Bright Blue (\code{#1c4f8f}), Metallic Gold
-(\code{#ae9142}), and Dark Sky Blue (\code{#c1cddd}). Of these, ND Blue
+(\code{#0a843d}), Bright Blue (\code{#1c4f8f}), Dark Sky Blue
+(\code{#c1cddd}), and Metallic Gold (\code{#ae9142}). Of these, ND Blue
 and Metallic Gold are the University's two current primaries and the
 other four are secondary brand colors; \code{\link{nd_colors}} carries
-the brand and role labels for the full set. Because six
+the brand and role labels for the full set. Metallic Gold is placed
+sixth, after Dark Sky Blue, so the two golds are not paired until a plot
+has six or more groups. Because six
 categories are often too few, the palette then extends through seven
 former Notre Dame brand colors (teal, maroon, purple, light olive,
 dark olive, pale yellow, and a near-black): historical brand colors,
