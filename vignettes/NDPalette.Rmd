@@ -205,7 +205,8 @@ more than leading with the brand colors.
 map the grouping levels to the Notre Dame colors automatically.
 `scale_colour_nd()` is the British-spelling alias.
 
-Two and three groups, on the color aesthetic:
+Two and three groups, on the color aesthetic. The data are `iris` --- sepal
+and petal measurements of 150 flowers from three species:
 
 ```{r iris, fig.height = 4.5}
 ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
@@ -215,7 +216,8 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
        color = "species")
 ```
 
-Three groups, on the fill aesthetic:
+Three groups, on the fill aesthetic --- the count of the 32 `mtcars` cars by
+number of cylinders:
 
 ```{r mtcars, fig.height = 4.5}
 ggplot(mtcars, aes(factor(cyl), fill = factor(cyl))) +
@@ -225,7 +227,8 @@ ggplot(mtcars, aes(factor(cyl), fill = factor(cyl))) +
        fill = "cylinders")
 ```
 
-Five groups, five well-separated colors:
+Five groups, five well-separated colors --- the count of the roughly 54,000
+`diamonds` by cut quality:
 
 ```{r diamonds, fig.height = 4.5}
 ggplot(diamonds, aes(cut, fill = cut)) +
@@ -235,7 +238,8 @@ ggplot(diamonds, aes(cut, fill = cut)) +
   theme(legend.position = "none")
 ```
 
-Six groups:
+Six groups --- `InsectSprays` counts insects on field plots treated with
+each of six insecticides (A--F):
 
 ```{r sprays, fig.height = 4.5}
 ggplot(InsectSprays, aes(spray, count, fill = spray)) +
@@ -261,7 +265,8 @@ The same scales drop into the chart types people reach for most often.
 Every example below uses a built-in R dataset, so each one runs without
 any extra data.
 
-A line chart with one series per group suits five groups:
+A line chart with one series per group suits five groups. `Orange` records
+the trunk circumference of five orange trees as they age:
 
 ```{r lines, fig.height = 4.5}
 ggplot(Orange, aes(age, circumference, color = Tree)) +
@@ -272,7 +277,9 @@ ggplot(Orange, aes(age, circumference, color = Tree)) +
        y = "trunk circumference (mm)", color = "tree")
 ```
 
-Grouped (dodged) bars color a second factor with `scale_fill_nd()`:
+Grouped (dodged) bars color a second factor with `scale_fill_nd()`.
+`warpbreaks` gives the number of warp breaks on a loom by wool type (A or B)
+and tension (low, medium, high):
 
 ```{r grouped-bars, fig.height = 4.5}
 ggplot(warpbreaks, aes(tension, breaks, fill = wool)) +
@@ -284,7 +291,8 @@ ggplot(warpbreaks, aes(tension, breaks, fill = wool)) +
 ```
 
 Overlapping densities put the palette on a filled area, where a little
-transparency keeps the groups readable:
+transparency keeps the groups readable. `ToothGrowth` is guinea-pig tooth
+length at three doses of vitamin C:
 
 ```{r density, fig.height = 4.5}
 ggplot(ToothGrowth, aes(len, fill = factor(dose))) +
@@ -295,7 +303,8 @@ ggplot(ToothGrowth, aes(len, fill = factor(dose))) +
 ```
 
 A scatter plot with a fitted line per group pairs `geom_smooth()` with
-`scale_color_nd()`:
+`scale_color_nd()`. `ChickWeight` follows the weight of chicks on four diets
+over their first weeks:
 
 ```{r fitted-lines, fig.height = 4.5}
 ggplot(ChickWeight, aes(Time, weight, color = Diet)) +
@@ -322,7 +331,8 @@ ggplot(titanic, aes(Sex, Freq, fill = Class)) +
 ```
 
 A lollipop chart --- a tidy alternative to bars --- colors the stems and heads
-from the palette with `scale_color_nd()`:
+from the palette with `scale_color_nd()`. Here it shows the mean final weight
+of chicks on each of the four `ChickWeight` diets:
 
 ```{r lollipop, fig.height = 4.5}
 chick <- aggregate(weight ~ Diet, data = ChickWeight, FUN = mean)
@@ -335,7 +345,7 @@ ggplot(chick, aes(Diet, weight, color = Diet)) +
 ```
 
 A bar chart in polar coordinates makes a radial chart, painted straight
-from the palette:
+from the palette --- again the count of `diamonds` by cut quality:
 
 ```{r polar, fig.height = 4.6, fig.width = 5}
 ggplot(diamonds, aes(cut, fill = cut)) +
@@ -369,7 +379,8 @@ barplot(table(mtcars$cyl), col = nd_palette(3), border = NA,
 ```
 
 A sequential ramp from a near-white tint to a brand color shades a heatmap or
-surface; `image()` is the base R counterpart of a filled `ggplot2` raster:
+surface; `image()` is the base R counterpart of a filled `ggplot2` raster.
+`volcano` is a grid of elevations on Maungawhau, a volcano in Auckland:
 
 ```{r base-image, eval = TRUE, fig.height = 4.2, fig.width = 5}
 ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
@@ -377,22 +388,39 @@ ramp <- grDevices::colorRampPalette(c(nd_tints[["light_sky_blue"]],
 image(volcano, col = ramp, axes = FALSE, main = "A sequential brand ramp")
 ```
 
-A soft informal tint works as a base R page background through `par(bg = ...)`,
-the base counterpart of setting `plot.background` in `ggplot2`:
+A soft tint works as a base R page background through
+`par(bg = nd_informal_tints[["soft_white"]])`, the base counterpart of
+setting `plot.background` in `ggplot2`; `par(bg = ...)` takes one color for
+the whole page. The grid below compares the options on one plot of `mtcars`
+(fuel economy versus weight for 32 cars from a 1974 issue of *Motor Trend*,
+one point per car): the soft white, soft yellow, and warm soft-yellow tints
+as the background, with navy or bright blue points. To use a tint for a real
+page, pass it to `par(bg = ...)`; to change the point color, change the
+`nd_color(...)` argument.
 
-```{r base-bg, eval = TRUE, fig.height = 4}
-op <- par(bg = nd_informal_tints[["soft_white"]])    # soft, non-white page
-plot(mpg ~ wt, data = mtcars, pch = 19, col = nd_palette(1),
-     main = "A soft-white page, base R", xlab = "weight", ylab = "mpg")
-par(op)                                              # restore
+```{r base-bg, eval = TRUE, fig.height = 6.5, fig.width = 8}
+panel <- function(bg, col, lab) {
+  plot(mpg ~ wt, data = mtcars, type = "n", main = lab,
+       xlab = "weight (1000 lbs)", ylab = "mpg")
+  rect(par("usr")[1], par("usr")[3], par("usr")[2], par("usr")[4],
+       col = bg, border = NA)                  # the tint, shown per panel
+  points(mtcars$wt, mtcars$mpg, pch = 19, col = col)
+  box()
+}
+op <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+panel(nd_informal_tints[["soft_white"]],       nd_color("navy"),        "soft white + navy")
+panel(nd_informal_tints[["soft_yellow"]],      nd_color("navy"),        "soft yellow + navy")
+panel(nd_informal_tints[["soft_yellow_warm"]], nd_color("navy"),        "soft yellow, warm (gold) + navy")
+panel(nd_informal_tints[["soft_white"]],       nd_color("bright_blue"), "soft white + bright blue")
+par(op)
 ```
 
 # Statistical and psychometric visualization
 
 The brand colors are built for plots of data, and they fit the figures
-that recur in statistical and psychometric work especially well. Three
-examples follow: a sequential ramp for a correlation matrix, a two-group
-fill for factor loadings, and a several-color scale for item
+that recur in statistical and psychometric work. The examples that follow
+are a sequential and a diverging ramp on two correlation matrices, a
+two-group fill for factor loadings, and a several-color scale for item
 characteristic curves.
 
 A correlation heatmap puts the near-white-to-navy ramp on a matrix of
@@ -421,6 +449,38 @@ ggplot(dfR, aes(col, row, fill = r)) +
   scale_color_identity() +
   coord_equal() +
   labs(title = "Item intercorrelations", x = NULL, y = NULL, fill = "r")
+```
+
+Because the off-diagonal correlations here are all similar (around 0.42),
+the tiles read as nearly one color. When correlations are all alike, no
+color scale will show much difference among them; the scale does more
+visible work when the values have a wider range, including negative ones, as
+in the next example.
+
+A second matrix, the correlations among several `mtcars` variables (fuel
+economy, cylinders, displacement, horsepower, rear-axle ratio, and weight),
+has a wide range, including strong negative correlations --- fuel economy
+falls as weight, cylinders, and displacement rise. A *diverging* ramp
+anchored at the two Notre Dame primaries (navy for negative, a light tint at
+zero, gold for positive) shows those differences:
+
+```{r corr-diverging, fig.height = 4.8, fig.width = 5.8}
+vars <- c("mpg", "cyl", "disp", "hp", "drat", "wt")
+Rm   <- cor(mtcars[, vars])
+dfm  <- as.data.frame(as.table(Rm)); names(dfm) <- c("row", "col", "r")
+dfm$txt <- ifelse(dfm$r < -0.5, "white", nd_color("navy"))
+
+diverging <- grDevices::colorRampPalette(
+  c(nd_color("navy"), nd_tints[["light_warm_white"]], nd_color("bright_gold")))(100)
+
+ggplot(dfm, aes(col, row, fill = r)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = sprintf("%.2f", r), color = txt), size = 3) +
+  scale_fill_gradientn(colors = diverging, limits = c(-1, 1)) +
+  scale_color_identity() +
+  coord_equal() +
+  labs(title = "mtcars correlations (diverging ramp)", x = NULL, y = NULL,
+       fill = "r")
 ```
 
 Standardized factor loadings are a natural two-group fill: one bar per
@@ -712,6 +772,9 @@ ramp <- grDevices::colorRampPalette(
 show_palette(ramp)
 ```
 
+Applied to `faithfuld`, a smoothed density of Old Faithful eruptions over
+eruption length and waiting time:
+
 ```{r ramp-plot, fig.height = 4.5}
 ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
   geom_raster() +
@@ -721,7 +784,7 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 
 For a **diverging** quantity --- a correlation that runs from negative to
 positive, say --- a ramp anchored at the two Notre Dame primaries (navy and
-gold) with a soft tint in the middle reads cleanly in both directions:
+gold) with a light tint in the middle covers both directions:
 
 ```{r diverging-ramp, eval = TRUE, fig.height = 1.6, fig.width = 9}
 diverging <- grDevices::colorRampPalette(
@@ -729,16 +792,8 @@ diverging <- grDevices::colorRampPalette(
 show_palette(diverging)
 ```
 
-```{r diverging-plot, fig.height = 4.4, fig.width = 5.4}
-set.seed(1)
-m <- cor(matrix(rnorm(8 * 60), ncol = 8))      # an 8-variable correlation matrix
-dfm <- as.data.frame(as.table(m)); names(dfm) <- c("row", "col", "r")
-ggplot(dfm, aes(col, row, fill = r)) +
-  geom_tile(color = "white") +
-  scale_fill_gradientn(colors = diverging, limits = c(-1, 1)) +
-  coord_equal() +
-  labs(title = "A diverging navy-to-gold ramp", x = NULL, y = NULL, fill = "r")
-```
+The *Statistical and psychometric visualization* section above puts this
+ramp on a correlation matrix.
 
 # Theming R Markdown reports
 
