@@ -9,3 +9,6 @@
 # vignette build artifacts
 vignettes/*.html
 vignettes/*.R
+doc/
+Meta/
+inst/doc/
